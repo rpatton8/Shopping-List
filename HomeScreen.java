@@ -29,8 +29,7 @@ public class HomeScreen extends Fragment {
     private boolean developerOptionsVisible;
     private boolean instructionsVisible;
     private Button clearAllData;
-    private Button loadSampleData1;
-    private Button loadSampleData2;
+    private Button loadSampleData;
 
     private Button changeDefaultSortBy;
     private RadioButton sortAlphabetical;
@@ -181,20 +180,12 @@ public class HomeScreen extends Fragment {
         getThis().clearAllData = clearAllData;
     }
 
-    private Button getLoadSampleData1() {
-        return getThis().loadSampleData1;
+    private Button getLoadSampleData() {
+        return getThis().loadSampleData;
     }
 
-    private void setLoadSampleData1(Button loadSampleData1) {
-        getThis().loadSampleData1 = loadSampleData1;
-    }
-
-    private Button getLoadSampleData2() {
-        return getThis().loadSampleData2;
-    }
-
-    private void setLoadSampleData2(Button loadSampleData2) {
-        getThis().loadSampleData2 = loadSampleData2;
+    private void setLoadSampleData(Button loadSampleData) {
+        getThis().loadSampleData = loadSampleData;
     }
 
     private Button getChangeDefaultSortBy() {
@@ -513,8 +504,7 @@ public class HomeScreen extends Fragment {
         setHomeScreenTitle(getView().findViewById(R.id.homeScreenTitle));
         setShoppingSettingsBackground(getView().findViewById(R.id.shoppingSettingsBackground)) ;
         setClearAllData(getView().findViewById(R.id.clearAllData));
-        setLoadSampleData1(getView().findViewById(R.id.loadSampleData1));
-        setLoadSampleData2(getView().findViewById(R.id.loadSampleData2));
+        setLoadSampleData(getView().findViewById(R.id.loadSampleData));
 
         setChangeDefaultSortBy(getView().findViewById(R.id.changeDefaultSortBy));
         setSortAlphabetical(getView().findViewById(R.id.sortAlphabetical));
@@ -569,13 +559,11 @@ public class HomeScreen extends Fragment {
             public void onClick(View v) {
                 if (developerOptionsVisible()) {
                     getClearAllData().setVisibility(View.GONE);
-                    getLoadSampleData1().setVisibility(View.GONE);
-                    getLoadSampleData2().setVisibility(View.GONE);
+                    getLoadSampleData().setVisibility(View.GONE);
                     setDeveloperOptionsVisible(false);
                 } else {
                     getClearAllData().setVisibility(View.VISIBLE);
-                    getLoadSampleData1().setVisibility(View.VISIBLE);
-                    getLoadSampleData2().setVisibility(View.VISIBLE);
+                    getLoadSampleData().setVisibility(View.VISIBLE);
                     setDeveloperOptionsVisible(true);
                 }
             }
@@ -778,21 +766,11 @@ public class HomeScreen extends Fragment {
             }
         });
 
-        getLoadSampleData1().setOnClickListener(new View.OnClickListener() {
+        getLoadSampleData().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 getShopping().loadStoresAndCategories();
-                getShopping().loadCategoryData1();
-                getShopping().loadStoreData1();
-                getShopping().initializeData();
-                getShopping().loadSharedPreferences();
-            }
-        });
-
-        getLoadSampleData2().setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                getShopping().loadStoresAndCategories();
-                getShopping().loadCategoryData2();
-                getShopping().loadStoreData2();
+                getShopping().loadCategoryData();
+                getShopping().loadStoreData();
                 getShopping().initializeData();
                 getShopping().loadSharedPreferences();
             }

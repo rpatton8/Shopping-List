@@ -1117,13 +1117,13 @@ public class Shopping extends AppCompatActivity {
 
     }
 
-    private void startCamera() {
+    public void startCamera() {
         setCameraController(new LifecycleCameraController(getThis()));
         getPreviewView().setController(getCameraController());
         getCameraController().bindToLifecycle(getThis());
     }
 
-    private void takePhoto(Item item) {
+    public void takePhoto(Item item) {
         String itemName = item.getItemName();
         File outputFile = new File(getThis().getFilesDir(), itemName);
         ImageCapture.OutputFileOptions outputFileOptions = new ImageCapture.OutputFileOptions.Builder(outputFile).build();
@@ -1146,7 +1146,7 @@ public class Shopping extends AppCompatActivity {
         });
     }
 
-    private void closeCamera() {
+    public void closeCamera() {
         getCameraController().unbind();
         getPreviewView().setController(null);
     }
@@ -1359,6 +1359,10 @@ public class Shopping extends AppCompatActivity {
 
     }
 
+//------------------------------------------------------------------------------------------------//
+//----------------------------------Stores and Categories-----------------------------------------//
+//------------------------------------------------------------------------------------------------//
+
     void loadStoresAndCategories() {
 
         getDbCategoryHelper().addNewCategory(getString(R.string.meals), 0);
@@ -1400,1732 +1404,12 @@ public class Shopping extends AppCompatActivity {
         getDbStoreHelper().addNewStore(getString(R.string.yorbaLindaFeedStore), 16);
 
     }
-
+    
 //------------------------------------------------------------------------------------------------//
 //-------------------------------------Sort By Category-------------------------------------------//
 //------------------------------------------------------------------------------------------------//
 
-    void loadCategoryData1() {
-
-        //------------------------------------Meals-------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sausageBiscuits), getString(R.string.jimmyDeanFrozen), getString(R.string.meals), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.sausageBiscuits), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hamburgerHelper), getString(R.string.cheeseburgerMacaroni), getString(R.string.meals), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.hamburgerHelper), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.buffaloChickenBites), getString(R.string.tGIForFranks), getString(R.string.meals), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.buffaloChickenBites), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.terriyakiChickenBites), getString(R.string.innovAsian), getString(R.string.meals), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.terriyakiChickenBites), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.crispyBuffaloWings), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.costco), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.crispyBuffaloWings), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tgifCheeseSticks), getString(R.string.tgifSmall10pc), getString(R.string.meals), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.tgifCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.mozarellaCheeseSticks), getString(R.string.farmRich), getString(R.string.meals), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.mozarellaCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.frozenPizza), getString(R.string.thinPepperoni), getString(R.string.meals), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.frozenPizza), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cornDogs), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.vons), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.cornDogs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hotDogs), getString(R.string.bunSize), getString(R.string.meals), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.hotDogs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hotDogBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.hotDogBuns), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hamburgerPatties), getString(R.string.toDo), getString(R.string.meals), getString(R.string.vons), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.hamburgerPatties), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hamburgerBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.hamburgerBuns), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.pastaRoni1), getString(R.string.angelHairPasta), getString(R.string.meals), getString(R.string.vons), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni1), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.pastaRoni2), getString(R.string.fettuccineAlfredo), getString(R.string.meals), getString(R.string.vons), 14);
-        getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni2), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.macAndCheese), getString(R.string.annies), getString(R.string.meals), getString(R.string.vons), 15);
-        getDbStatusHelper().addNewStatus(getString(R.string.macAndCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.gnocci), getString(R.string.signatureSelect), getString(R.string.meals), getString(R.string.vons), 16);
-        getDbStatusHelper().addNewStatus(getString(R.string.gnocci), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tortellini), getString(R.string.barilla3Cheese), getString(R.string.meals), getString(R.string.vons), 17);
-        getDbStatusHelper().addNewStatus(getString(R.string.tortellini), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.meals), 18);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.meals), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.meals), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.meals), 18);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.meals), 18, 0, 0, 18);
-
-        //------------------------------------Soups-------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.spaghettiOs), getString(R.string.wMeatballs), getString(R.string.soups), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.spaghettiOs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chickenNoodleSoup), getString(R.string.campbells), getString(R.string.soups), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.chickenNoodleSoup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.minestroneSoup), getString(R.string.amys), getString(R.string.soups), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.minestroneSoup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.vegetableBarleySoup), getString(R.string.amys), getString(R.string.soups), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.vegetableBarleySoup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.beefNoodles), getString(R.string.yakisoba), getString(R.string.soups), getString(R.string.staterBros), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.beefNoodles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cupOfNoodles), getString(R.string.nissin), getString(R.string.soups), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.cupOfNoodles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.ramenNoodles), getString(R.string.nissin), getString(R.string.soups), getString(R.string.dollarTree), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.ramenNoodles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.soups), 7);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.soups), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.soups), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.soups), 7);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.soups), 7, 0, 0, 7);
-
-        //------------------------------------Sides-------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.frozenFrenchFries), getString(R.string.oreIda), getString(R.string.sides), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.frozenFrenchFries), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.texasCheesyBread), getString(R.string.newYorkBakery), getString(R.string.sides), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.texasCheesyBread), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.garlicBreadsticks), getString(R.string.newYorkBakery), getString(R.string.sides), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.garlicBreadsticks), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chickenRice), getString(R.string.knorr), getString(R.string.sides), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.chickenRice), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cannedCorn), getString(R.string.delMonte), getString(R.string.sides), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.cannedCorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.crescentRolls), getString(R.string.signatureSelect), getString(R.string.sides), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.crescentRolls), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.sides), 6);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.sides), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.sides), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.sides), 6);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.sides), 6, 0, 0, 6);
-
-        //------------------------------------Meat--------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.steak), getString(R.string.usda), getString(R.string.meat), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.steak), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.groundBeef), getString(R.string.pound1), getString(R.string.meat), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.groundBeef), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.frozenMeatballs), getString(R.string.rosinaHomestyle), getString(R.string.meat), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.frozenMeatballs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.pepperoniSlices), getString(R.string.hormel300Slices), getString(R.string.meat), getString(R.string.smartFinal), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.pepperoniSlices), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.quickSteak), getString(R.string.garys), getString(R.string.meat), getString(R.string.samsClub), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.quickSteak), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chickenBreast), getString(R.string.na), getString(R.string.meat), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.chickenBreast), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.dicedChicken), getString(R.string.bonelessSkinless), getString(R.string.meat), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.dicedChicken), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.slicedTurkey), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.slicedTurkey), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.slicedHam), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.slicedHam), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hamSteak), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.hamSteak), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.beefLitlSmokies), getString(R.string.hillshireFarm), getString(R.string.meat), getString(R.string.vons), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.beefLitlSmokies), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.meat), 11);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.meat), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.meat), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.meat), 11);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.meat), 11, 0, 0, 11);
-
-        //------------------------------------Fruit-------------------------------------------------
-
-        // ----- no items -----
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.fruit), 0);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.fruit), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.fruit), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.fruit), 0);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.fruit), 0, 0, 0, 0);
-
-        //------------------------------------Vegetables--------------------------------------------
-
-        // ----- no items -----
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.vegetables), 0);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.vegetables), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.vegetables), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.vegetables), 0);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.vegetables), 0, 0, 0, 0);
-
-        //------------------------------------Bread/Grains/Cereal-----------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.thinSpaghetti), getString(R.string.barillaWholeGrain), getString(R.string.breadGrainsCereal), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.thinSpaghetti), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.spiralPasta), getString(R.string.barillaRotini), getString(R.string.breadGrainsCereal), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.spiralPasta), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.wheatBread), getString(R.string.naturesOwn), getString(R.string.breadGrainsCereal), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.wheatBread), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.baguette), getString(R.string.frenchOrSourdough), getString(R.string.breadGrainsCereal), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.baguette), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sourdoughBread), getString(R.string.sanLuis), getString(R.string.breadGrainsCereal), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.sourdoughBread), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hardRolls), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.hardRolls), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.thomasMuffins), getString(R.string.original), getString(R.string.breadGrainsCereal), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.thomasMuffins), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.reesesPuffsCereal), getString(R.string.generalMills), getString(R.string.breadGrainsCereal), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.reesesPuffsCereal), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cookieCrispCereal), getString(R.string.generalMills), getString(R.string.breadGrainsCereal), getString(R.string.vons), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.cookieCrispCereal), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.frostedMiniWheatCereal), getString(R.string.kelloggs), getString(R.string.breadGrainsCereal), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.frostedMiniWheatCereal), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.honeySmacksCereal), getString(R.string.kelloggs), getString(R.string.breadGrainsCereal), getString(R.string.vons), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.honeySmacksCereal), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cocoaPebbles), getString(R.string.post), getString(R.string.breadGrainsCereal), getString(R.string.vons), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.cocoaPebbles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.eggoWaffles), getString(R.string.homestyle), getString(R.string.breadGrainsCereal), getString(R.string.vons), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.eggoWaffles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.smallFlourTortillas), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.smallFlourTortillas), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.largeFlourTortillas), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 14);
-        getDbStatusHelper().addNewStatus(getString(R.string.largeFlourTortillas), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.wholeWheatBread), getString(R.string.oneMightyMill), getString(R.string.breadGrainsCereal), getString(R.string.target), 15);
-        getDbStatusHelper().addNewStatus(getString(R.string.wholeWheatBread), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.breadGrainsCereal), 16);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.breadGrainsCereal), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.breadGrainsCereal), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.breadGrainsCereal), 16);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.breadGrainsCereal), 16, 0, 0, 16);
-
-        //----------------------------------------Eggs/Dairy----------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.milk), getString(R.string.vitaminD), getString(R.string.eggsDairy), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.milk), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.eggs), getString(R.string.gradeAAxLarge), getString(R.string.eggsDairy), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.eggs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.honeyYogurt), getString(R.string.greekGods), getString(R.string.eggsDairy), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.honeyYogurt), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sourCream), getString(R.string.toDo), getString(R.string.eggsDairy), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.sourCream), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.saltedButter), getString(R.string.challenge), getString(R.string.eggsDairy), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.saltedButter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.clarifiedButter), getString(R.string.challenge), getString(R.string.eggsDairy), getString(R.string.ralphs), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.clarifiedButter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.shreddedCheese), getString(R.string.mexicanBlend), getString(R.string.eggsDairy), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.shreddedCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.stringCheese), getString(R.string.mozarella), getString(R.string.eggsDairy), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.stringCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.bdCheese), getString(R.string.blackDiamond), getString(R.string.eggsDairy), getString(R.string.vons), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.bdCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.slicedCheese), getString(R.string.kraftSingles), getString(R.string.eggsDairy), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.slicedCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.halfAndHalf), getString(R.string.lucerne), getString(R.string.eggsDairy), getString(R.string.vons), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.halfAndHalf), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.eggsDairy), 11);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.eggsDairy), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.eggsDairy), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.eggsDairy), 11);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.eggsDairy), 11, 0, 0, 11);
-
-        //------------------------------------Condiments--------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.parmesanCheese), getString(R.string.kraft), getString(R.string.condiments), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.parmesanCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.a1sauce), getString(R.string.original), getString(R.string.condiments), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.a1sauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.ketchup), getString(R.string.heinz), getString(R.string.condiments), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.ketchup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.mustard), getString(R.string.heinz), getString(R.string.condiments), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.mustard), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.pastaSauce), getString(R.string.raguMeat), getString(R.string.condiments), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.pastaSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.marinaraSauce), getString(R.string.signatureTraditional), getString(R.string.condiments), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.marinaraSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tacoSauce), getString(R.string.victoriasMild), getString(R.string.condiments), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.tacoSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.buffaloSauce), getString(R.string.franksWings), getString(R.string.condiments), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.buffaloSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocolateSyrup), getString(R.string.ghirardelliOrHersheys), getString(R.string.condiments), getString(R.string.target), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocolateSyrup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.caramelSyrup), getString(R.string.ghirardelliOrHersheys), getString(R.string.condiments), getString(R.string.target), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.caramelSyrup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.mapleSyrup), getString(R.string.pearlMilling), getString(R.string.condiments), getString(R.string.vons), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.mapleSyrup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.honey), getString(R.string.localHiveClover), getString(R.string.condiments), getString(R.string.vons), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.honey), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.peanutButter), getString(R.string.skippyCreamy), getString(R.string.condiments), getString(R.string.vons), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.peanutButter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.soySauce), getString(R.string.kikoman), getString(R.string.condiments), getString(R.string.vons), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.soySauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.woodranchBBQSauce), getString(R.string.pint1), getString(R.string.condiments), getString(R.string.woodranch), 14);
-        getDbStatusHelper().addNewStatus(getString(R.string.woodranchBBQSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.condiments), 15);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.condiments), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.condiments), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.condiments), 15);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.condiments), 15, 0, 0, 15);
-
-        //------------------------------------Seasonings--------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.saltAndPepper), getString(R.string.na), getString(R.string.seasonings), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.saltAndPepper), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.garlicSalt), getString(R.string.lawrys), getString(R.string.seasonings), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.garlicSalt), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.lawrysSeasoningSalt), getString(R.string.lawrys), getString(R.string.seasonings), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.lawrysSeasoningSalt), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tacoSeasoning), getString(R.string.any), getString(R.string.seasonings), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.tacoSeasoning), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.ranchDipMix), getString(R.string.lauraScudders), getString(R.string.seasonings), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.ranchDipMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.vanillaExtract), getString(R.string.signatureSelect), getString(R.string.seasonings), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.vanillaExtract), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cinnamonSugar), getString(R.string.mcCormicks), getString(R.string.seasonings), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.cinnamonSugar), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sprinkles), getString(R.string.types3), getString(R.string.seasonings), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.sprinkles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.seasonings), 8);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.seasonings), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.seasonings), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.seasonings), 8);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.seasonings), 8, 0, 0, 8);
-
-        //---------------------------------Misc/Ingredients----------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.brownSugar), getString(R.string.toDo), getString(R.string.miscIngredients), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.brownSugar), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tacoShells), getString(R.string.toDo), getString(R.string.miscIngredients), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.tacoShells), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.saltineCrackers), getString(R.string.premiumOriginal), getString(R.string.miscIngredients), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.saltineCrackers), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.semiSweetChocChips), getString(R.string.nestle), getString(R.string.miscIngredients), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.semiSweetChocChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.vegetableOil), getString(R.string.crisco), getString(R.string.miscIngredients), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.vegetableOil), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.extraVirginOliveOil), getString(R.string.bertolliSauteing), getString(R.string.miscIngredients), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.extraVirginOliveOil), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.nonStickSpray), getString(R.string.pamOriginal), getString(R.string.miscIngredients), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.nonStickSpray), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.movieTheaterButter), getString(R.string.kernelSeasons), getString(R.string.miscIngredients), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.movieTheaterButter), getString(R.string.paused), getString(R.string.unchecked));
-        
-        getDbItemHelper().addNewItemByCategory(getString(R.string.pancakeMix), getString(R.string.krusteazButtermilk), getString(R.string.miscIngredients), getString(R.string.target), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.pancakeMix), getString(R.string.paused), getString(R.string.unchecked));
-        
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.miscIngredients), 9);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.miscIngredients), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.miscIngredients), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.miscIngredients), 9);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.miscIngredients), 9, 0, 0, 9);
-
-        //------------------------------------Drinks------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sodaBottles2L), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles2L), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sodaBottles16oz), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.costco), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles16oz), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hotChocolateMix), getString(R.string.swissMissDark), getString(R.string.drinks), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.hotChocolateMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.bottledWater), getString(R.string.refreshe40pack), getString(R.string.drinks), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.bottledWater), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.drinks), 4);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.drinks), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.drinks), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.drinks), 4);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.drinks), 4, 0, 0, 4);
-
-        //------------------------------------Snacks------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.beefJerky), getString(R.string.archerTerriyaki), getString(R.string.snacks), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.beefJerky), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.peanuts), getString(R.string.honeyRoasted), getString(R.string.snacks), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.peanuts), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.shellPeanuts), getString(R.string.salted), getString(R.string.snacks), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.shellPeanuts), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sunflowerSeeds), getString(R.string.salted), getString(R.string.snacks), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.sunflowerSeeds), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.vinegarChips), getString(R.string.kettle), getString(R.string.snacks), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.vinegarChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.bbqChips), getString(R.string.kettle), getString(R.string.snacks), getString(R.string.vons), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.bbqChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.doritos), getString(R.string.coolRanch), getString(R.string.snacks), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.doritos), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.laysChips), getString(R.string.classic), getString(R.string.snacks), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.laysChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.naanCrisps), getString(R.string.stonefire), getString(R.string.snacks), getString(R.string.vons), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.naanCrisps), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.ritzCrackers), getString(R.string.original), getString(R.string.snacks), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.ritzCrackers), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.goldfish), getString(R.string.cheddar), getString(R.string.snacks), getString(R.string.vons), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.goldfish), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cheezIts), getString(R.string.original), getString(R.string.snacks), getString(R.string.vons), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.cheezIts), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.famousAmosCookies), getString(R.string.resealableBag), getString(R.string.snacks), getString(R.string.vons), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.famousAmosCookies), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.darkChocolatePretzels), getString(R.string.flipz), getString(R.string.snacks), getString(R.string.cvs), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.darkChocolatePretzels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocFudgePudding), getString(R.string.snackPack), getString(R.string.snacks), getString(R.string.staterBros), 14);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocFudgePudding), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocFudgePirouette), getString(R.string.pepperidgeFarm), getString(R.string.snacks), getString(R.string.vons), 15);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocFudgePirouette), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.muddyBuddies), getString(R.string.brownieSupreme), getString(R.string.snacks), getString(R.string.amazon), 16);
-        getDbStatusHelper().addNewStatus(getString(R.string.muddyBuddies), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.fortuneCookies), getString(R.string.toDo), getString(R.string.snacks), getString(R.string.amazon), 17);
-        getDbStatusHelper().addNewStatus(getString(R.string.fortuneCookies), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.communionWafers), getString(R.string.cavanaghAltarBread), getString(R.string.snacks), getString(R.string.amazon), 18);
-        getDbStatusHelper().addNewStatus(getString(R.string.communionWafers), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.butteredPopcorn), getString(R.string.popSecretMiniBags), getString(R.string.snacks), getString(R.string.vons), 19);
-        getDbStatusHelper().addNewStatus(getString(R.string.butteredPopcorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.caramelPopcorn), getString(R.string.cretors), getString(R.string.snacks), getString(R.string.vons), 20);
-        getDbStatusHelper().addNewStatus(getString(R.string.caramelPopcorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocCaramelSwirlPopcorn), getString(R.string.cretors), getString(R.string.snacks), getString(R.string.vons), 21);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocCaramelSwirlPopcorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.gingerSnaps), getString(R.string.firstStreet), getString(R.string.snacks), getString(R.string.smartFinal), 22);
-        getDbStatusHelper().addNewStatus(getString(R.string.gingerSnaps), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tortillaChips), getString(R.string.missionTriangles), getString(R.string.snacks), getString(R.string.vons), 23);
-        getDbStatusHelper().addNewStatus(getString(R.string.tortillaChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.darkChocPirouline), getString(R.string.cremeFilledWafers), getString(R.string.snacks), getString(R.string.dollarTree), 24);
-        getDbStatusHelper().addNewStatus(getString(R.string.darkChocPirouline), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.softPretzels), getString(R.string.superPretzel6pack), getString(R.string.snacks), getString(R.string.vons), 25);
-        getDbStatusHelper().addNewStatus(getString(R.string.softPretzels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.popTarts), getString(R.string.chocolateFudge), getString(R.string.snacks), getString(R.string.dollarTree), 26);
-        getDbStatusHelper().addNewStatus(getString(R.string.popTarts), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.snacks), 27);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.snacks), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.snacks), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.snacks), 27);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.snacks), 27, 0, 0, 27);
-
-        //------------------------------------Desserts----------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocMaltedCrunchIceCream), getString(R.string.thrifty), getString(R.string.desserts), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocMaltedCrunchIceCream), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocTruffleIceCream), getString(R.string.breyers), getString(R.string.desserts), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocTruffleIceCream), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.holdTheCone), getString(R.string.chocolate), getString(R.string.desserts), getString(R.string.traderJoes), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.holdTheCone), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.churros), getString(R.string.tioPepesOrHola), getString(R.string.desserts), getString(R.string.smartFinal), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.churros), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocChipMuffinMix), getString(R.string.bettyCrocker), getString(R.string.desserts), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocChipMuffinMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocChipCookieMix), getString(R.string.bettyCrockerGlutenFree), getString(R.string.desserts), getString(R.string.staterBros), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocChipCookieMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.gingerbreadCookieMix), getString(R.string.bettyCrocker), getString(R.string.desserts), getString(R.string.amazon), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.gingerbreadCookieMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.oreos), getString(R.string.forCrumbs), getString(R.string.desserts), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.oreos), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.oreoMuffins), getString(R.string.pack12), getString(R.string.desserts), getString(R.string.costco), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.oreoMuffins), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.oreoCakesters), getString(R.string.nabisco), getString(R.string.desserts), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.oreoCakesters), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.oreoPieMix), getString(R.string.noBakeDessert), getString(R.string.desserts), getString(R.string.target), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.oreoPieMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chocMaltMix), getString(R.string.nestle), getString(R.string.desserts), getString(R.string.staterBros), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.chocMaltMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.doubleChocMuffins), getString(R.string.count4), getString(R.string.desserts), getString(R.string.vons), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.doubleChocMuffins), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.pieFilling), getString(R.string.jelloChocFudge), getString(R.string.desserts), getString(R.string.target), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.pieFilling), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.desserts), 14);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.desserts), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.desserts), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.desserts), 14);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.desserts), 14, 0, 0, 14);
-
-        //------------------------------------Candy-------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.darkChocolateCaramelSquares), getString(R.string.ghiradelli), getString(R.string.candy), getString(R.string.walmart), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.darkChocolateCaramelSquares), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.reesesPBCups), getString(R.string.individuallyWrapped), getString(R.string.candy), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.reesesPBCups), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.candyCorn), getString(R.string.brachs), getString(R.string.candy), getString(R.string.cvs), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.candyCorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hotTamales), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.hotTamales), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.smarties), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.smarties), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.snoCaps), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.snoCaps), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.goodAndPlenty), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.goodAndPlenty), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.miniMAndMs), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.miniMAndMs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.darkChocMandMs), getString(R.string.na), getString(R.string.candy), getString(R.string.target), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.darkChocMandMs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.seaSaltCaramels), getString(R.string.favoriteDay), getString(R.string.candy), getString(R.string.target), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.seaSaltCaramels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.jellyBeans), getString(R.string.sizzlingCinnamon), getString(R.string.candy), getString(R.string.amazon), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.jellyBeans), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tootsieRolls), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.tootsieRolls), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.funDipSticks), getString(R.string.na), getString(R.string.candy), getString(R.string.smartFinal), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.funDipSticks), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.intenseDarkChocolate), getString(R.string.ghiradelli), getString(R.string.candy), getString(R.string.walmart), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.intenseDarkChocolate), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.orangeTicTacs), getString(R.string.na), getString(R.string.candy), getString(R.string.smartFinal), 14);
-        getDbStatusHelper().addNewStatus(getString(R.string.orangeTicTacs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.orangePez), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 15);
-        getDbStatusHelper().addNewStatus(getString(R.string.orangePez), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.vanillaTaffy), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 16);
-        getDbStatusHelper().addNewStatus(getString(R.string.vanillaTaffy), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.vanillaTootsieRolls), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 17);
-        getDbStatusHelper().addNewStatus(getString(R.string.vanillaTootsieRolls), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sixlets), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 18);
-        getDbStatusHelper().addNewStatus(getString(R.string.sixlets), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.redHots), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 19);
-        getDbStatusHelper().addNewStatus(getString(R.string.redHots), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.darkChocCaramels), getString(R.string.traderJoes), getString(R.string.candy), getString(R.string.traderJoes), 20);
-        getDbStatusHelper().addNewStatus(getString(R.string.darkChocCaramels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.darkChocPeanutButterCups), getString(R.string.traderJoes), getString(R.string.candy), getString(R.string.traderJoes), 21);
-        getDbStatusHelper().addNewStatus(getString(R.string.darkChocPeanutButterCups), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.candy), 22);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.candy), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.candy), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.candy), 22);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.candy), 22, 0, 0, 22);
-
-        //------------------------------------Pet Supplies-------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.catFoodWet), getString(R.string.fancyFeast), getString(R.string.petSupplies), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.catFoodWet), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.catFoodDry), getString(R.string.purinaProPlan), getString(R.string.petSupplies), getString(R.string.petSuppliesPlus), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.catFoodDry), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.delectables), getString(R.string.squeezeUp20pack), getString(R.string.petSupplies), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.delectables), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.catTreats), getString(R.string.temptations), getString(R.string.petSupplies), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.catTreats), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.kittyLitter), getString(R.string.scoopAwayComplete), getString(R.string.petSupplies), getString(R.string.costco), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.kittyLitter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.dogFoodDry), getString(R.string.canidaeAllLifeStages), getString(R.string.petSupplies), getString(R.string.yorbaLindaFeedStore), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.dogFoodDry), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.chickenBroth), getString(R.string.kirklandOrganic), getString(R.string.petSupplies), getString(R.string.costco), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.chickenBroth), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.mashedPotatoes), getString(R.string.mainStBistro), getString(R.string.petSupplies), getString(R.string.costco), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.mashedPotatoes), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.freshpet), getString(R.string.chickenRecipe), getString(R.string.petSupplies), getString(R.string.costco), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.freshpet), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.purePumpkin), getString(R.string.libbys), getString(R.string.petSupplies), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.purePumpkin), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.poopBags), getString(R.string.amazonBasics), getString(R.string.petSupplies), getString(R.string.amazon), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.poopBags), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.nitrileGloves), getString(R.string.gmg100Pack), getString(R.string.petSupplies), getString(R.string.amazon), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.nitrileGloves), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.dogTreats), getString(R.string.milkBoneMedium), getString(R.string.petSupplies), getString(R.string.target), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.dogTreats), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.poopPailBagsDog), getString(R.string.choiceRefill4pack), getString(R.string.petSupplies), getString(R.string.amazon), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.poopPailBagsDog), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.poopPailBagsCat), getString(R.string.squeezeUp20pack), getString(R.string.petSupplies), getString(R.string.amazon), 14);
-        getDbStatusHelper().addNewStatus(getString(R.string.poopPailBagsCat), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.petSupplies), 15);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.petSupplies), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.petSupplies), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.petSupplies), 15);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.petSupplies), 15, 0, 0, 15);
-
-        //------------------------------------Toiletries--------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.handSoap), getString(R.string.aloeAndChamomile), getString(R.string.toiletries), getString(R.string.dollarTree), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.handSoap), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.bodyWash), getString(R.string.suaveMoisturizing), getString(R.string.toiletries), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.bodyWash), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.shampoo), getString(R.string.suave2in1), getString(R.string.toiletries), getString(R.string.vons), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.shampoo), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.barSoap), getString(R.string.zumBarSeaSalt), getString(R.string.toiletries), getString(R.string.sprouts), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.barSoap), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.deodorant), getString(R.string.oldSpice), getString(R.string.toiletries), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.deodorant), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.toothpaste), getString(R.string.ultrabrite), getString(R.string.toiletries), getString(R.string.amazon), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.toothpaste), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.floss), getString(R.string.reachMintWaxed), getString(R.string.toiletries), getString(R.string.amazon), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.floss), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.shavingCream), getString(R.string.sandalwood), getString(R.string.toiletries), getString(R.string.amazon), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.shavingCream), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.shavingRazors), getString(R.string.gilletteProGlide), getString(R.string.toiletries), getString(R.string.amazon), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.shavingRazors), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.mouthwash), getString(R.string.crestWhitening), getString(R.string.toiletries), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.mouthwash), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cottonSwabs), getString(R.string.qTips), getString(R.string.toiletries), getString(R.string.vons), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.cottonSwabs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.toothbrushHeads), getString(R.string.radiusSoft), getString(R.string.toiletries), getString(R.string.sprouts), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.toothbrushHeads), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sunscreen), getString(R.string.hawaiianTropicSheer50spf), getString(R.string.toiletries), getString(R.string.amazon), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.sunscreen), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.moisturizingLotion), getString(R.string.cvsHealthHyaluronicAcid), getString(R.string.toiletries), getString(R.string.cvs), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.moisturizingLotion), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.faceSunscreen), getString(R.string.aveenoProtectHydrate), getString(R.string.toiletries), getString(R.string.cvs), 14);
-        getDbStatusHelper().addNewStatus(getString(R.string.faceSunscreen), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.toiletries), 15);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.toiletries), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.toiletries), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.toiletries), 15);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.toiletries), 15, 0, 0, 15);
-
-        //------------------------------------Household-------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.febreezeAirSpray), getString(R.string.heavyDuty), getString(R.string.household), getString(R.string.vons), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.febreezeAirSpray), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.allPurposeCleaner), getString(R.string.meyersLavender), getString(R.string.household), getString(R.string.vons), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.allPurposeCleaner), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.petStainCleaner), getString(R.string.roccoAndRoxie), getString(R.string.household), getString(R.string.amazon), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.petStainCleaner), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.laundryDetergent), getString(R.string.woolite), getString(R.string.household), getString(R.string.vons), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.laundryDetergent), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.laundrySanitizer), getString(R.string.lysol), getString(R.string.household), getString(R.string.vons), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.laundrySanitizer), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.dryerSheets), getString(R.string.simplyDoneFreshLinen), getString(R.string.household), getString(R.string.staterBros), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.dryerSheets), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.littleTreesAirFresheners), getString(R.string.trueNorth), getString(R.string.household), getString(R.string.amazon), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.littleTreesAirFresheners), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.aluminumFoil), getString(R.string.reynoldsWrap), getString(R.string.household), getString(R.string.vons), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.aluminumFoil), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.zipLockBagsSmall), getString(R.string.sandwich), getString(R.string.household), getString(R.string.vons), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.zipLockBagsSmall), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.zipLockBagsLarge), getString(R.string.freezerGallon), getString(R.string.household), getString(R.string.vons), 9);
-        getDbStatusHelper().addNewStatus(getString(R.string.zipLockBagsLarge), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.saranWrap), getString(R.string.plasticWrap), getString(R.string.household), getString(R.string.vons), 10);
-        getDbStatusHelper().addNewStatus(getString(R.string.saranWrap), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.rubbingAlcohol), getString(R.string.isopropyl), getString(R.string.household), getString(R.string.cvs), 11);
-        getDbStatusHelper().addNewStatus(getString(R.string.rubbingAlcohol), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hydrogenPeroxide), getString(R.string.na), getString(R.string.household), getString(R.string.cvs), 12);
-        getDbStatusHelper().addNewStatus(getString(R.string.hydrogenPeroxide), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.nightLightBulbs), getString(R.string.c7E12), getString(R.string.household), getString(R.string.amazon), 13);
-        getDbStatusHelper().addNewStatus(getString(R.string.nightLightBulbs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.scrubSponges), getString(R.string.nonScratch), getString(R.string.household), getString(R.string.vons), 14);
-        getDbStatusHelper().addNewStatus(getString(R.string.scrubSponges), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.dishwashingBrush), getString(R.string.greatValue), getString(R.string.household), getString(R.string.walmart), 15);
-        getDbStatusHelper().addNewStatus(getString(R.string.dishwashingBrush), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.smallTrashBags), getString(R.string.gallon13), getString(R.string.household), getString(R.string.walmart), 16);
-        getDbStatusHelper().addNewStatus(getString(R.string.smallTrashBags), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.largeTrashBags), getString(R.string.gallon33), getString(R.string.household), getString(R.string.walmart), 17);
-        getDbStatusHelper().addNewStatus(getString(R.string.largeTrashBags), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.compactorBags), getString(R.string.gallon18), getString(R.string.household), getString(R.string.walmart), 18);
-        getDbStatusHelper().addNewStatus(getString(R.string.compactorBags), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.dawnPowerwash), getString(R.string.dishCleaner), getString(R.string.household), getString(R.string.vons), 19);
-        getDbStatusHelper().addNewStatus(getString(R.string.dawnPowerwash), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.dishSoap), getString(R.string.dawnPlatinum), getString(R.string.household), getString(R.string.vons), 20);
-        getDbStatusHelper().addNewStatus(getString(R.string.dishSoap), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.paperPlates), getString(R.string.toDo), getString(R.string.household), getString(R.string.samsClub), 21);
-        getDbStatusHelper().addNewStatus(getString(R.string.paperPlates), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.paperTowels), getString(R.string.kirklandPremium), getString(R.string.household), getString(R.string.costco), 22);
-        getDbStatusHelper().addNewStatus(getString(R.string.paperTowels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.toiletPaper), getString(R.string.kirklandUltraSoft), getString(R.string.household), getString(R.string.costco), 23);
-        getDbStatusHelper().addNewStatus(getString(R.string.toiletPaper), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.multipurposePaper), getString(R.string.truRed), getString(R.string.household), getString(R.string.staples), 24);
-        getDbStatusHelper().addNewStatus(getString(R.string.multipurposePaper), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.packagingTape), getString(R.string.scotchHeavyDuty), getString(R.string.household), getString(R.string.cvs), 25);
-        getDbStatusHelper().addNewStatus(getString(R.string.packagingTape), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.toiletBrushRefills), getString(R.string.cloroxToiletwand), getString(R.string.household), getString(R.string.target), 26);
-        getDbStatusHelper().addNewStatus(getString(R.string.toiletBrushRefills), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.household), 27);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.household), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.household), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.household), 27);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.household), 27, 0, 0, 27);
-
-        //------------------------------------Supplements-------------------------------------------------
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tripleOmega), getString(R.string.natureMade), getString(R.string.supplements), getString(R.string.amazon), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.tripleOmega), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.multivitamin), getString(R.string.oneADayMens), getString(R.string.supplements), getString(R.string.amazon), 1);
-        getDbStatusHelper().addNewStatus(getString(R.string.multivitamin), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.vitaminC), getString(R.string.amazonElements1000mg), getString(R.string.supplements), getString(R.string.amazon), 2);
-        getDbStatusHelper().addNewStatus(getString(R.string.vitaminC), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.magnesium), getString(R.string.natureMade400mg), getString(R.string.supplements), getString(R.string.amazon), 3);
-        getDbStatusHelper().addNewStatus(getString(R.string.magnesium), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.zinc), getString(R.string.sandhuHerbals50mg), getString(R.string.supplements), getString(R.string.amazon), 4);
-        getDbStatusHelper().addNewStatus(getString(R.string.zinc), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.calcium), getString(R.string.naturesTruth1200mg), getString(R.string.supplements), getString(R.string.amazon), 5);
-        getDbStatusHelper().addNewStatus(getString(R.string.calcium), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.biotin), getString(R.string.natrol10000mcg), getString(R.string.supplements), getString(R.string.amazon), 6);
-        getDbStatusHelper().addNewStatus(getString(R.string.biotin), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.vitaminD3), getString(R.string.natureMade5000IU), getString(R.string.supplements), getString(R.string.amazon), 7);
-        getDbStatusHelper().addNewStatus(getString(R.string.vitaminD3), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hyaluronicAcid), getString(R.string.horbaach1000mg), getString(R.string.supplements), getString(R.string.amazon), 8);
-        getDbStatusHelper().addNewStatus(getString(R.string.hyaluronicAcid), getString(R.string.paused), getString(R.string.unchecked));
-
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.supplements), 9);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.supplements), 0);
-        getCategoryData().getCategoryViewNeededMap().put(getString(R.string.supplements), 0);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.supplements), 9);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.supplements), 9, 0, 0, 9);
-
-        //------------------------------------------------------------------------------------------
-
-        // total category items = 234
-
-    }
-
-//------------------------------------------------------------------------------------------------//
-//----------------------------------------Sort By Store-------------------------------------------//
-//------------------------------------------------------------------------------------------------//
-
-    void loadStoreData1() {
-
-        //------------------------------------Vons--------------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sausageBiscuits), getString(R.string.jimmyDeanFrozen), getString(R.string.meals), getString(R.string.vons), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sausageBiscuits), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hamburgerHelper), getString(R.string.cheeseburgerMacaroni), getString(R.string.meals), getString(R.string.vons), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hamburgerHelper), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.buffaloChickenBites), getString(R.string.tGIForFranks), getString(R.string.meals), getString(R.string.vons), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.buffaloChickenBites), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.terriyakiChickenBites), getString(R.string.innovAsian), getString(R.string.meals), getString(R.string.vons), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.terriyakiChickenBites), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.tgifCheeseSticks), getString(R.string.tgifSmall10pc), getString(R.string.meals), getString(R.string.vons), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tgifCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.mozarellaCheeseSticks), getString(R.string.farmRich), getString(R.string.meals), getString(R.string.vons), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mozarellaCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.frozenPizza), getString(R.string.thinPepperoni), getString(R.string.meals), getString(R.string.vons), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.frozenPizza), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.cornDogs), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.vons), 7);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cornDogs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hotDogs), getString(R.string.bunSize), getString(R.string.meals), getString(R.string.vons), 8);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hotDogs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hotDogBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 9);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hotDogBuns), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hamburgerPatties), getString(R.string.toDo), getString(R.string.meals), getString(R.string.vons), 10);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hamburgerPatties), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hamburgerBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 11);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hamburgerBuns), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.pastaRoni1), getString(R.string.angelHairPasta), getString(R.string.meals), getString(R.string.vons), 12);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni1), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.pastaRoni2), getString(R.string.fettuccineAlfredo), getString(R.string.meals), getString(R.string.vons), 13);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni2), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.macAndCheese), getString(R.string.annies), getString(R.string.meals), getString(R.string.vons), 14);
-        //getDbStatusHelper().addNewStatus(getString(R.string.macAndCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.gnocci), getString(R.string.signatureSelect), getString(R.string.meals), getString(R.string.vons), 15);
-        //getDbStatusHelper().addNewStatus(getString(R.string.gnocci), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.spaghettiOs), getString(R.string.wMeatballs), getString(R.string.soups), getString(R.string.vons), 16);
-        //getDbStatusHelper().addNewStatus(getString(R.string.spaghettiOs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chickenNoodleSoup), getString(R.string.campbells), getString(R.string.soups), getString(R.string.vons), 17);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chickenNoodleSoup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.minestroneSoup), getString(R.string.amys), getString(R.string.soups), getString(R.string.vons), 18);
-        //getDbStatusHelper().addNewStatus(getString(R.string.minestroneSoup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.vegetableBarleySoup), getString(R.string.amys), getString(R.string.soups), getString(R.string.vons), 19);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vegetableBarleySoup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.cupOfNoodles), getString(R.string.nissin), getString(R.string.soups), getString(R.string.vons), 20);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cupOfNoodles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.frozenFrenchFries), getString(R.string.oreIda), getString(R.string.sides), getString(R.string.vons), 21);
-        //getDbStatusHelper().addNewStatus(getString(R.string.frozenFrenchFries), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.texasCheesyBread), getString(R.string.newYorkBakery), getString(R.string.sides), getString(R.string.vons), 22);
-        //getDbStatusHelper().addNewStatus(getString(R.string.texasCheesyBread), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chickenRice), getString(R.string.knorr), getString(R.string.sides), getString(R.string.vons), 23);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chickenRice), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.cannedCorn), getString(R.string.delMonte), getString(R.string.sides), getString(R.string.vons), 24);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cannedCorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.steak), getString(R.string.usda), getString(R.string.meat), getString(R.string.vons), 25);
-        //getDbStatusHelper().addNewStatus(getString(R.string.steak), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.groundBeef), getString(R.string.pound1), getString(R.string.meat), getString(R.string.vons), 26);
-        //getDbStatusHelper().addNewStatus(getString(R.string.groundBeef), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.frozenMeatballs), getString(R.string.rosinaHomestyle), getString(R.string.meat), getString(R.string.vons), 27);
-        //getDbStatusHelper().addNewStatus(getString(R.string.frozenMeatballs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chickenBreast), getString(R.string.na), getString(R.string.meat), getString(R.string.vons), 28);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chickenBreast), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.slicedTurkey), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 29);
-        //getDbStatusHelper().addNewStatus(getString(R.string.slicedTurkey), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.slicedHam), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 30);
-        //getDbStatusHelper().addNewStatus(getString(R.string.slicedHam), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hamSteak), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 31);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hamSteak), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.thinSpaghetti), getString(R.string.barillaWholeGrain), getString(R.string.breadGrainsCereal), getString(R.string.vons), 32);
-        //getDbStatusHelper().addNewStatus(getString(R.string.thinSpaghetti), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.spiralPasta), getString(R.string.barillaRotini), getString(R.string.breadGrainsCereal), getString(R.string.vons), 33);
-        //getDbStatusHelper().addNewStatus(getString(R.string.spiralPasta), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.wheatBread), getString(R.string.naturesOwn), getString(R.string.breadGrainsCereal), getString(R.string.vons), 34);
-        //getDbStatusHelper().addNewStatus(getString(R.string.wheatBread), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.baguette), getString(R.string.frenchOrSourdough), getString(R.string.breadGrainsCereal), getString(R.string.vons), 35);
-        //getDbStatusHelper().addNewStatus(getString(R.string.baguette), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sourdoughBread), getString(R.string.sanLuis), getString(R.string.breadGrainsCereal), getString(R.string.vons), 36);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sourdoughBread), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hardRolls), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 37);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hardRolls), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.thomasMuffins), getString(R.string.original), getString(R.string.breadGrainsCereal), getString(R.string.vons), 38);
-        //getDbStatusHelper().addNewStatus(getString(R.string.thomasMuffins), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.reesesPuffsCereal), getString(R.string.generalMills), getString(R.string.breadGrainsCereal), getString(R.string.vons), 39);
-        //getDbStatusHelper().addNewStatus(getString(R.string.reesesPuffsCereal), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.cookieCrispCereal), getString(R.string.generalMills), getString(R.string.breadGrainsCereal), getString(R.string.vons), 40);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cookieCrispCereal), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.frostedMiniWheatCereal), getString(R.string.kelloggs), getString(R.string.breadGrainsCereal), getString(R.string.vons), 41);
-        //getDbStatusHelper().addNewStatus(getString(R.string.frostedMiniWheatCereal), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.honeySmacksCereal), getString(R.string.kelloggs), getString(R.string.breadGrainsCereal), getString(R.string.vons), 42);
-        //getDbStatusHelper().addNewStatus(getString(R.string.honeySmacksCereal), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.eggoWaffles), getString(R.string.homestyle), getString(R.string.breadGrainsCereal), getString(R.string.vons), 43);
-        //getDbStatusHelper().addNewStatus(getString(R.string.eggoWaffles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.milk), getString(R.string.vitaminD), getString(R.string.eggsDairy), getString(R.string.vons), 44);
-        //getDbStatusHelper().addNewStatus(getString(R.string.milk), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.eggs), getString(R.string.gradeAAxLarge), getString(R.string.eggsDairy), getString(R.string.vons), 45);
-        //getDbStatusHelper().addNewStatus(getString(R.string.eggs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.honeyYogurt), getString(R.string.greekGods), getString(R.string.eggsDairy), getString(R.string.vons), 46);
-        //getDbStatusHelper().addNewStatus(getString(R.string.honeyYogurt), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.saltedButter), getString(R.string.challenge), getString(R.string.eggsDairy), getString(R.string.vons), 47);
-        //getDbStatusHelper().addNewStatus(getString(R.string.saltedButter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.shreddedCheese), getString(R.string.mexicanBlend), getString(R.string.eggsDairy), getString(R.string.vons), 48);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shreddedCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.stringCheese), getString(R.string.mozarella), getString(R.string.eggsDairy), getString(R.string.vons), 49);
-        //getDbStatusHelper().addNewStatus(getString(R.string.stringCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.bdCheese), getString(R.string.blackDiamond), getString(R.string.eggsDairy), getString(R.string.vons), 50);
-        //getDbStatusHelper().addNewStatus(getString(R.string.bdCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.nonStickSpray), getString(R.string.pamOriginal), getString(R.string.miscIngredients), getString(R.string.vons), 51);
-        //getDbStatusHelper().addNewStatus(getString(R.string.nonStickSpray), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.parmesanCheese), getString(R.string.kraft), getString(R.string.condiments), getString(R.string.vons), 52);
-        //getDbStatusHelper().addNewStatus(getString(R.string.parmesanCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.a1sauce), getString(R.string.original), getString(R.string.condiments), getString(R.string.vons), 53);
-        //getDbStatusHelper().addNewStatus(getString(R.string.a1sauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.ketchup), getString(R.string.heinz), getString(R.string.condiments), getString(R.string.vons), 54);
-        //getDbStatusHelper().addNewStatus(getString(R.string.ketchup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.mustard), getString(R.string.heinz), getString(R.string.condiments), getString(R.string.vons), 55);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mustard), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.pastaSauce), getString(R.string.raguMeat), getString(R.string.condiments), getString(R.string.vons), 56);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pastaSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.marinaraSauce), getString(R.string.signatureTraditional), getString(R.string.condiments), getString(R.string.vons), 57);
-        //getDbStatusHelper().addNewStatus(getString(R.string.marinaraSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.mapleSyrup), getString(R.string.pearlMilling), getString(R.string.condiments), getString(R.string.vons), 58);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mapleSyrup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.honey), getString(R.string.localHiveClover), getString(R.string.condiments), getString(R.string.vons), 59);
-        //getDbStatusHelper().addNewStatus(getString(R.string.honey), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.peanutButter), getString(R.string.skippyCreamy), getString(R.string.condiments), getString(R.string.vons), 60);
-        //getDbStatusHelper().addNewStatus(getString(R.string.peanutButter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.soySauce), getString(R.string.kikoman), getString(R.string.condiments), getString(R.string.vons), 61);
-        //getDbStatusHelper().addNewStatus(getString(R.string.soySauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.brownSugar), getString(R.string.toDo), getString(R.string.miscIngredients), getString(R.string.vons), 62);
-        //getDbStatusHelper().addNewStatus(getString(R.string.brownSugar), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.saltAndPepper), getString(R.string.na), getString(R.string.seasonings), getString(R.string.vons), 63);
-        //getDbStatusHelper().addNewStatus(getString(R.string.saltAndPepper), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.garlicSalt), getString(R.string.lawrys), getString(R.string.seasonings), getString(R.string.vons), 64);
-        //getDbStatusHelper().addNewStatus(getString(R.string.garlicSalt), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.lawrysSeasoningSalt), getString(R.string.lawrys), getString(R.string.seasonings), getString(R.string.vons), 65);
-        //getDbStatusHelper().addNewStatus(getString(R.string.lawrysSeasoningSalt), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.ranchDipMix), getString(R.string.lauraScudders), getString(R.string.seasonings), getString(R.string.vons), 66);
-        //getDbStatusHelper().addNewStatus(getString(R.string.ranchDipMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.vanillaExtract), getString(R.string.signatureSelect), getString(R.string.seasonings), getString(R.string.vons), 67);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vanillaExtract), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.cinnamonSugar), getString(R.string.mcCormicks), getString(R.string.seasonings), getString(R.string.vons), 68);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cinnamonSugar), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sprinkles), getString(R.string.types3), getString(R.string.seasonings), getString(R.string.vons), 69);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sprinkles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sodaBottles2L), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.vons), 70);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles2L), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hotChocolateMix), getString(R.string.swissMissDark), getString(R.string.drinks), getString(R.string.vons), 71);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hotChocolateMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.bottledWater), getString(R.string.refreshe40pack), getString(R.string.drinks), getString(R.string.vons), 72);
-        //getDbStatusHelper().addNewStatus(getString(R.string.bottledWater), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.beefJerky), getString(R.string.archerTerriyaki), getString(R.string.snacks), getString(R.string.vons), 73);
-        //getDbStatusHelper().addNewStatus(getString(R.string.beefJerky), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.peanuts), getString(R.string.honeyRoasted), getString(R.string.snacks), getString(R.string.vons), 74);
-        //getDbStatusHelper().addNewStatus(getString(R.string.peanuts), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.shellPeanuts), getString(R.string.salted), getString(R.string.snacks), getString(R.string.vons), 75);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shellPeanuts), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sunflowerSeeds), getString(R.string.salted), getString(R.string.snacks), getString(R.string.vons), 76);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sunflowerSeeds), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.vinegarChips), getString(R.string.kettle), getString(R.string.snacks), getString(R.string.vons), 77);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vinegarChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.bbqChips), getString(R.string.kettle), getString(R.string.snacks), getString(R.string.vons), 78);
-        //getDbStatusHelper().addNewStatus(getString(R.string.bbqChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.doritos), getString(R.string.coolRanch), getString(R.string.snacks), getString(R.string.vons), 79);
-        //getDbStatusHelper().addNewStatus(getString(R.string.doritos), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.laysChips), getString(R.string.classic), getString(R.string.snacks), getString(R.string.vons), 80);
-        //getDbStatusHelper().addNewStatus(getString(R.string.laysChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.naanCrisps), getString(R.string.stonefire), getString(R.string.snacks), getString(R.string.vons), 81);
-        //getDbStatusHelper().addNewStatus(getString(R.string.naanCrisps), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.oreoCakesters), getString(R.string.nabisco), getString(R.string.snacks), getString(R.string.vons), 82);
-        //getDbStatusHelper().addNewStatus(getString(R.string.oreoCakesters), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.goldfish), getString(R.string.cheddar), getString(R.string.snacks), getString(R.string.vons), 83);
-        //getDbStatusHelper().addNewStatus(getString(R.string.goldfish), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.cheezIts), getString(R.string.original), getString(R.string.snacks), getString(R.string.vons), 84);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cheezIts), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.famousAmosCookies), getString(R.string.resealableBag), getString(R.string.snacks), getString(R.string.vons), 85);
-        //getDbStatusHelper().addNewStatus(getString(R.string.famousAmosCookies), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocFudgePirouette), getString(R.string.pepperidgeFarm), getString(R.string.snacks), getString(R.string.vons), 86);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocFudgePirouette), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocChipMuffinMix), getString(R.string.bettyCrocker), getString(R.string.desserts), getString(R.string.vons), 87);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocChipMuffinMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.oreos), getString(R.string.forCrumbs), getString(R.string.desserts), getString(R.string.vons), 88);
-        //getDbStatusHelper().addNewStatus(getString(R.string.oreos), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocMaltedCrunchIceCream), getString(R.string.thrifty), getString(R.string.desserts), getString(R.string.vons), 89);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocMaltedCrunchIceCream), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocTruffleIceCream), getString(R.string.breyers), getString(R.string.desserts), getString(R.string.vons), 90);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocTruffleIceCream), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.reesesPBCups), getString(R.string.individuallyWrapped), getString(R.string.candy), getString(R.string.vons), 91);
-        //getDbStatusHelper().addNewStatus(getString(R.string.reesesPBCups), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hotTamales), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 92);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hotTamales), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.miniMAndMs), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 93);
-        //getDbStatusHelper().addNewStatus(getString(R.string.miniMAndMs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.tootsieRolls), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 94);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tootsieRolls), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.catFoodWet), getString(R.string.fancyFeast), getString(R.string.petSupplies), getString(R.string.vons), 95);
-        //getDbStatusHelper().addNewStatus(getString(R.string.catFoodWet), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.purePumpkin), getString(R.string.libbys), getString(R.string.petSupplies), getString(R.string.vons), 96);
-        //getDbStatusHelper().addNewStatus(getString(R.string.purePumpkin), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.delectables), getString(R.string.squeezeUp20pack), getString(R.string.petSupplies), getString(R.string.vons), 97);
-        //getDbStatusHelper().addNewStatus(getString(R.string.delectables), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.bodyWash), getString(R.string.suaveMoisturizing), getString(R.string.toiletries), getString(R.string.vons), 98);
-        //getDbStatusHelper().addNewStatus(getString(R.string.bodyWash), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.shampoo), getString(R.string.suave2in1), getString(R.string.toiletries), getString(R.string.vons), 99);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shampoo), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.deodorant), getString(R.string.oldSpice), getString(R.string.toiletries), getString(R.string.vons), 100);
-        //getDbStatusHelper().addNewStatus(getString(R.string.deodorant), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.mouthwash), getString(R.string.crestWhitening), getString(R.string.toiletries), getString(R.string.vons), 101);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mouthwash), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.cottonSwabs), getString(R.string.qTips), getString(R.string.toiletries), getString(R.string.vons), 102);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cottonSwabs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.febreezeAirSpray), getString(R.string.heavyDuty), getString(R.string.household), getString(R.string.vons), 103);
-        //getDbStatusHelper().addNewStatus(getString(R.string.febreezeAirSpray), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.allPurposeCleaner), getString(R.string.meyersLavender), getString(R.string.household), getString(R.string.vons), 104);
-        //getDbStatusHelper().addNewStatus(getString(R.string.allPurposeCleaner), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.laundryDetergent), getString(R.string.woolite), getString(R.string.household), getString(R.string.vons), 105);
-        //getDbStatusHelper().addNewStatus(getString(R.string.laundryDetergent), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.laundrySanitizer), getString(R.string.lysol), getString(R.string.household), getString(R.string.vons), 106);
-        //getDbStatusHelper().addNewStatus(getString(R.string.laundrySanitizer), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.aluminumFoil), getString(R.string.reynoldsWrap), getString(R.string.household), getString(R.string.vons), 107);
-        //getDbStatusHelper().addNewStatus(getString(R.string.aluminumFoil), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.zipLockBagsSmall), getString(R.string.sandwich), getString(R.string.household), getString(R.string.vons), 108);
-        //getDbStatusHelper().addNewStatus(getString(R.string.zipLockBagsSmall), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.zipLockBagsLarge), getString(R.string.freezerGallon), getString(R.string.household), getString(R.string.vons), 109);
-        //getDbStatusHelper().addNewStatus(getString(R.string.zipLockBagsLarge), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.saranWrap), getString(R.string.plasticWrap), getString(R.string.household), getString(R.string.vons), 110);
-        //getDbStatusHelper().addNewStatus(getString(R.string.saranWrap), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.scrubSponges), getString(R.string.nonScratch), getString(R.string.household), getString(R.string.vons), 111);
-        //getDbStatusHelper().addNewStatus(getString(R.string.scrubSponges), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.dawnPowerwash), getString(R.string.dishCleaner), getString(R.string.household), getString(R.string.vons), 112);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dawnPowerwash), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.dishSoap), getString(R.string.dawnPlatinum), getString(R.string.household), getString(R.string.vons), 113);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dishSoap), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.smallFlourTortillas), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 114);
-        //getDbStatusHelper().addNewStatus(getString(R.string.smallFlourTortillas), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.largeFlourTortillas), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 115);
-        //getDbStatusHelper().addNewStatus(getString(R.string.largeFlourTortillas), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sourCream), getString(R.string.toDo), getString(R.string.eggsDairy), getString(R.string.vons), 116);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sourCream), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.buffaloSauce), getString(R.string.franksWings), getString(R.string.condiments), getString(R.string.vons), 117);
-        //getDbStatusHelper().addNewStatus(getString(R.string.buffaloSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.tacoSauce), getString(R.string.victoriasMild), getString(R.string.condiments), getString(R.string.vons), 118);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tacoSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.tacoSeasoning), getString(R.string.any), getString(R.string.seasonings), getString(R.string.vons), 119);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tacoSeasoning), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.tacoShells), getString(R.string.toDo), getString(R.string.miscIngredients), getString(R.string.vons), 120);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tacoShells), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.tortellini), getString(R.string.barilla3Cheese), getString(R.string.meals), getString(R.string.vons), 121);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tortellini), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.garlicBreadsticks), getString(R.string.newYorkBakery), getString(R.string.sides), getString(R.string.vons), 122);
-        //getDbStatusHelper().addNewStatus(getString(R.string.garlicBreadsticks), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.goodAndPlenty), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 123);
-        //getDbStatusHelper().addNewStatus(getString(R.string.goodAndPlenty), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.slicedCheese), getString(R.string.kraftSingles), getString(R.string.eggsDairy), getString(R.string.vons), 124);
-        //getDbStatusHelper().addNewStatus(getString(R.string.slicedCheese), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.catTreats), getString(R.string.temptations), getString(R.string.petSupplies), getString(R.string.vons), 125);
-        //getDbStatusHelper().addNewStatus(getString(R.string.catTreats), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.saltineCrackers), getString(R.string.premiumOriginal), getString(R.string.miscIngredients), getString(R.string.vons), 126);
-        //getDbStatusHelper().addNewStatus(getString(R.string.saltineCrackers), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.semiSweetChocChips), getString(R.string.nestle), getString(R.string.miscIngredients), getString(R.string.vons), 127);
-        //getDbStatusHelper().addNewStatus(getString(R.string.semiSweetChocChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.vegetableOil), getString(R.string.crisco), getString(R.string.miscIngredients), getString(R.string.vons), 128);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vegetableOil), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.extraVirginOliveOil), getString(R.string.bertolliSauteing), getString(R.string.miscIngredients), getString(R.string.vons), 129);
-        //getDbStatusHelper().addNewStatus(getString(R.string.extraVirginOliveOil), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.butteredPopcorn), getString(R.string.popSecretMiniBags), getString(R.string.snacks), getString(R.string.vons), 130);
-        //getDbStatusHelper().addNewStatus(getString(R.string.butteredPopcorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.caramelPopcorn), getString(R.string.cretors), getString(R.string.snacks), getString(R.string.vons), 131);
-        //getDbStatusHelper().addNewStatus(getString(R.string.caramelPopcorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocCaramelSwirlPopcorn), getString(R.string.cretors), getString(R.string.snacks), getString(R.string.vons), 132);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocCaramelSwirlPopcorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.ritzCrackers), getString(R.string.original), getString(R.string.snacks), getString(R.string.vons), 133);
-        //getDbStatusHelper().addNewStatus(getString(R.string.ritzCrackers), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.halfAndHalf), getString(R.string.lucerne), getString(R.string.eggsDairy), getString(R.string.vons), 134);
-        //getDbStatusHelper().addNewStatus(getString(R.string.halfAndHalf), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.movieTheaterButter), getString(R.string.kernelSeasons), getString(R.string.miscIngredients), getString(R.string.vons), 135);
-        //getDbStatusHelper().addNewStatus(getString(R.string.movieTheaterButter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.crescentRolls), getString(R.string.signatureSelect), getString(R.string.sides), getString(R.string.vons), 136);
-        //getDbStatusHelper().addNewStatus(getString(R.string.crescentRolls), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.beefLitlSmokies), getString(R.string.hillshireFarm), getString(R.string.meat), getString(R.string.vons), 137);
-        //getDbStatusHelper().addNewStatus(getString(R.string.beefLitlSmokies), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.doubleChocMuffins), getString(R.string.count4), getString(R.string.desserts), getString(R.string.vons), 138);
-        //getDbStatusHelper().addNewStatus(getString(R.string.doubleChocMuffins), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.tortillaChips), getString(R.string.missionTriangles), getString(R.string.snacks), getString(R.string.vons), 139);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tortillaChips), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.cocoaPebbles), getString(R.string.post), getString(R.string.breadGrainsCereal), getString(R.string.vons), 140);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cocoaPebbles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.dicedChicken), getString(R.string.bonelessSkinless), getString(R.string.meat), getString(R.string.vons), 141);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dicedChicken), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.softPretzels), getString(R.string.superPretzel6pack), getString(R.string.snacks), getString(R.string.vons), 142);
-        //getDbStatusHelper().addNewStatus(getString(R.string.softPretzels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.vons), 143);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.vons), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.vons), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.vons), 143);
-        getDbStoreHelper().setStoreViews(getString(R.string.vons), 143, 0, 0, 143);
-
-        //------------------------------------Smart & Final-----------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.churros), getString(R.string.tioPepesOrHola), getString(R.string.desserts), getString(R.string.smartFinal), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.churros), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.pepperoniSlices), getString(R.string.hormel300Slices), getString(R.string.meat), getString(R.string.smartFinal), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pepperoniSlices), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.funDipSticks), getString(R.string.na), getString(R.string.candy), getString(R.string.smartFinal), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.funDipSticks), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.orangeTicTacs), getString(R.string.na), getString(R.string.candy), getString(R.string.smartFinal), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.orangeTicTacs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.gingerSnaps), getString(R.string.firstStreet), getString(R.string.snacks), getString(R.string.smartFinal), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.gingerSnaps), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.smartFinal), 5);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.smartFinal), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.smartFinal), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.smartFinal), 5);
-        getDbStoreHelper().setStoreViews(getString(R.string.smartFinal), 5, 0, 0, 5);
-
-        //------------------------------------Costco------------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sodaBottles16oz), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.costco), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles16oz), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.kittyLitter), getString(R.string.scoopAwayComplete), getString(R.string.petSupplies), getString(R.string.costco), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.kittyLitter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chickenBroth), getString(R.string.kirklandOrganic), getString(R.string.petSupplies), getString(R.string.costco), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chickenBroth), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.mashedPotatoes), getString(R.string.mainStBistro), getString(R.string.petSupplies), getString(R.string.costco), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mashedPotatoes), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.freshpet), getString(R.string.chickenRecipe), getString(R.string.petSupplies), getString(R.string.costco), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.freshpet), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.oreoMuffins), getString(R.string.pack12), getString(R.string.desserts), getString(R.string.costco), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.oreoMuffins), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.crispyBuffaloWings), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.costco), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.crispyBuffaloWings), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.paperTowels), getString(R.string.kirklandPremium), getString(R.string.household), getString(R.string.costco), 7);
-        //getDbStatusHelper().addNewStatus(getString(R.string.paperTowels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.toiletPaper), getString(R.string.kirklandUltraSoft), getString(R.string.household), getString(R.string.costco), 8);
-        //getDbStatusHelper().addNewStatus(getString(R.string.toiletPaper), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.costco), 9);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.costco), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.costco), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.costco), 9);
-        getDbStoreHelper().setStoreViews(getString(R.string.costco), 9, 0, 0, 9);
-
-        //------------------------------------Walmart-----------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.darkChocolateCaramelSquares), getString(R.string.ghiradelli), getString(R.string.candy), getString(R.string.walmart), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocolateCaramelSquares), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.dishwashingBrush), getString(R.string.greatValue), getString(R.string.household), getString(R.string.walmart), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dishwashingBrush), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.smallTrashBags), getString(R.string.gallon13), getString(R.string.household), getString(R.string.walmart), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.smallTrashBags), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.largeTrashBags), getString(R.string.gallon33), getString(R.string.household), getString(R.string.walmart), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.largeTrashBags), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.compactorBags), getString(R.string.gallon18), getString(R.string.household), getString(R.string.walmart), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.compactorBags), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.intenseDarkChocolate), getString(R.string.ghiradelli), getString(R.string.candy), getString(R.string.walmart), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.intenseDarkChocolate), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.popTarts), getString(R.string.chocolateFudge), getString(R.string.snacks), getString(R.string.walmart), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.popTarts), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.walmart), 7);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.walmart), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.walmart), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.walmart), 7);
-        getDbStoreHelper().setStoreViews(getString(R.string.walmart), 7, 0, 0, 7);
-
-        //------------------------------------Amazon------------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.muddyBuddies), getString(R.string.brownieSupreme), getString(R.string.snacks), getString(R.string.amazon), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.muddyBuddies), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.gingerbreadCookieMix), getString(R.string.bettyCrocker), getString(R.string.desserts), getString(R.string.amazon), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.gingerbreadCookieMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.jellyBeans), getString(R.string.sizzlingCinnamon), getString(R.string.candy), getString(R.string.amazon), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.jellyBeans), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.orangePez), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.orangePez), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.vanillaTaffy), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vanillaTaffy), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.vanillaTootsieRolls), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vanillaTootsieRolls), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.poopBags), getString(R.string.amazonBasics), getString(R.string.petSupplies), getString(R.string.amazon), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.poopBags), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.nitrileGloves), getString(R.string.gmg100Pack), getString(R.string.petSupplies), getString(R.string.amazon), 7);
-        //getDbStatusHelper().addNewStatus(getString(R.string.nitrileGloves), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.toothpaste), getString(R.string.ultrabrite), getString(R.string.toiletries), getString(R.string.amazon), 8);
-        //getDbStatusHelper().addNewStatus(getString(R.string.toothpaste), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.floss), getString(R.string.reachMintWaxed), getString(R.string.toiletries), getString(R.string.amazon), 9);
-        //getDbStatusHelper().addNewStatus(getString(R.string.floss), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.shavingCream), getString(R.string.sandalwood), getString(R.string.toiletries), getString(R.string.amazon), 10);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shavingCream), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.shavingRazors), getString(R.string.gilletteProGlide), getString(R.string.toiletries), getString(R.string.amazon), 11);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shavingRazors), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sunscreen), getString(R.string.hawaiianTropicSheer50spf), getString(R.string.toiletries), getString(R.string.amazon), 12);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sunscreen), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.petStainCleaner), getString(R.string.roccoAndRoxie), getString(R.string.household), getString(R.string.amazon), 13);
-        //getDbStatusHelper().addNewStatus(getString(R.string.petStainCleaner), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.nightLightBulbs), getString(R.string.c7E12), getString(R.string.household), getString(R.string.amazon), 14);
-        //getDbStatusHelper().addNewStatus(getString(R.string.nightLightBulbs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.fortuneCookies), getString(R.string.toDo), getString(R.string.snacks), getString(R.string.amazon), 15);
-        //getDbStatusHelper().addNewStatus(getString(R.string.fortuneCookies), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.communionWafers), getString(R.string.cavanaghAltarBread), getString(R.string.snacks), getString(R.string.amazon), 16);
-        //getDbStatusHelper().addNewStatus(getString(R.string.communionWafers), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.sixlets), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 17);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sixlets), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.littleTreesAirFresheners), getString(R.string.trueNorth), getString(R.string.household), getString(R.string.amazon), 18);
-        //getDbStatusHelper().addNewStatus(getString(R.string.littleTreesAirFresheners), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.tripleOmega), getString(R.string.natureMade), getString(R.string.supplements), getString(R.string.amazon), 19);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tripleOmega), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.multivitamin), getString(R.string.oneADayMens), getString(R.string.supplements), getString(R.string.amazon), 20);
-        //getDbStatusHelper().addNewStatus(getString(R.string.multivitamin), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.vitaminC), getString(R.string.amazonElements1000mg), getString(R.string.supplements), getString(R.string.amazon), 21);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vitaminC), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.magnesium), getString(R.string.natureMade400mg), getString(R.string.supplements), getString(R.string.amazon), 22);
-        //getDbStatusHelper().addNewStatus(getString(R.string.magnesium), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.zinc), getString(R.string.sandhuHerbals50mg), getString(R.string.supplements), getString(R.string.amazon), 23);
-        //getDbStatusHelper().addNewStatus(getString(R.string.zinc), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.calcium), getString(R.string.naturesTruth1200mg), getString(R.string.supplements), getString(R.string.amazon), 24);
-        //getDbStatusHelper().addNewStatus(getString(R.string.calcium), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.biotin), getString(R.string.natrol10000mcg), getString(R.string.supplements), getString(R.string.amazon), 25);
-        //getDbStatusHelper().addNewStatus(getString(R.string.biotin), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.vitaminD3), getString(R.string.natureMade5000IU), getString(R.string.supplements), getString(R.string.amazon), 26);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vitaminD3), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hyaluronicAcid), getString(R.string.horbaach1000mg), getString(R.string.supplements), getString(R.string.amazon), 27);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hyaluronicAcid), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.poopPailBagsDog), getString(R.string.choiceRefill4pack), getString(R.string.petSupplies), getString(R.string.amazon), 28);
-        //getDbStatusHelper().addNewStatus(getString(R.string.poopPailBagsDog), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.poopPailBagsCat), getString(R.string.squeezeUp20pack), getString(R.string.petSupplies), getString(R.string.amazon), 29);
-        //getDbStatusHelper().addNewStatus(getString(R.string.poopPailBagsCat), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.amazon), 30);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.amazon), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.amazon), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.amazon), 30);
-        getDbStoreHelper().setStoreViews(getString(R.string.amazon), 30, 0, 0, 30);
-
-        //------------------------------------Stater Bros-------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.beefNoodles), getString(R.string.yakisoba), getString(R.string.soups), getString(R.string.staterBros), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.beefNoodles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocChipCookieMix), getString(R.string.bettyCrockerGlutenFree), getString(R.string.desserts), getString(R.string.staterBros), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocChipCookieMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocMaltMix), getString(R.string.nestle), getString(R.string.desserts), getString(R.string.staterBros), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocMaltMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocFudgePudding), getString(R.string.snackPack), getString(R.string.snacks), getString(R.string.staterBros), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocFudgePudding), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.dryerSheets), getString(R.string.simplyDoneFreshLinen), getString(R.string.household), getString(R.string.staterBros), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dryerSheets), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.staterBros), 5);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.staterBros), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.staterBros), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.staterBros), 5);
-        getDbStoreHelper().setStoreViews(getString(R.string.staterBros), 5, 0, 0, 5);
-
-        //------------------------------------Trader Joe's-------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.holdTheCone), getString(R.string.chocolate), getString(R.string.desserts), getString(R.string.traderJoes), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.holdTheCone), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.darkChocCaramels), getString(R.string.traderJoes), getString(R.string.candy), getString(R.string.traderJoes), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocCaramels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.darkChocPeanutButterCups), getString(R.string.traderJoes), getString(R.string.candy), getString(R.string.traderJoes), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocPeanutButterCups), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.traderJoes), 3);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.traderJoes), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.traderJoes), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.traderJoes), 3);
-        getDbStoreHelper().setStoreViews(getString(R.string.traderJoes), 3, 0, 0, 3);
-
-        //------------------------------------CVS---------------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.darkChocolatePretzels), getString(R.string.flipz), getString(R.string.snacks), getString(R.string.cvs), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocolatePretzels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.candyCorn), getString(R.string.brachs), getString(R.string.candy), getString(R.string.cvs), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.candyCorn), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.rubbingAlcohol), getString(R.string.isopropyl), getString(R.string.household), getString(R.string.cvs), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.rubbingAlcohol), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.hydrogenPeroxide), getString(R.string.na), getString(R.string.household), getString(R.string.cvs), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hydrogenPeroxide), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.moisturizingLotion), getString(R.string.cvsHealthHyaluronicAcid), getString(R.string.toiletries), getString(R.string.cvs), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.moisturizingLotion), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.packagingTape), getString(R.string.scotchHeavyDuty), getString(R.string.household), getString(R.string.cvs), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.packagingTape), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.faceSunscreen), getString(R.string.aveenoProtectHydrate), getString(R.string.toiletries), getString(R.string.cvs), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.faceSunscreen), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.cvs), 7);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.cvs), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.cvs), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.cvs), 7);
-        getDbStoreHelper().setStoreViews(getString(R.string.cvs), 7, 0, 0, 7);
-
-        //------------------------------------Dollar Tree-------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.snoCaps), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.snoCaps), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.smarties), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.smarties), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.redHots), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.redHots), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.handSoap), getString(R.string.aloeAndChamomile), getString(R.string.toiletries), getString(R.string.dollarTree), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.handSoap), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.ramenNoodles), getString(R.string.nissin), getString(R.string.soups), getString(R.string.dollarTree), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.ramenNoodles), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.darkChocPirouline), getString(R.string.cremeFilledWafers), getString(R.string.snacks), getString(R.string.dollarTree), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocPirouline), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.dollarTree), 6);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.dollarTree), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.dollarTree), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.dollarTree), 6);
-        getDbStoreHelper().setStoreViews(getString(R.string.dollarTree), 6, 0, 0, 6);
-
-        //------------------------------------Ralphs------------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.clarifiedButter), getString(R.string.challenge), getString(R.string.eggsDairy), getString(R.string.ralphs), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.clarifiedButter), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.ralphs), 1);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.ralphs), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.ralphs), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.ralphs), 1);
-        getDbStoreHelper().setStoreViews(getString(R.string.ralphs), 1, 0, 0, 1);
-
-        //------------------------------------Target------------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.chocolateSyrup), getString(R.string.ghirardelliOrHersheys), getString(R.string.condiments), getString(R.string.target), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocolateSyrup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.caramelSyrup), getString(R.string.ghirardelliOrHersheys), getString(R.string.condiments), getString(R.string.target), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.caramelSyrup), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.darkChocMandMs), getString(R.string.na), getString(R.string.candy), getString(R.string.target), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocMandMs), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.seaSaltCaramels), getString(R.string.favoriteDay), getString(R.string.candy), getString(R.string.target), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.seaSaltCaramels), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.oreoPieMix), getString(R.string.noBakeDessert), getString(R.string.desserts), getString(R.string.target), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.oreoPieMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.pieFilling), getString(R.string.jelloChocFudge), getString(R.string.desserts), getString(R.string.target), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pieFilling), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.wholeWheatBread), getString(R.string.oneMightyMill), getString(R.string.breadGrainsCereal), getString(R.string.target), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.wholeWheatBread), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.dogTreats), getString(R.string.milkBoneMedium), getString(R.string.petSupplies), getString(R.string.target), 7);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dogTreats), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.toiletBrushRefills), getString(R.string.cloroxToiletwand), getString(R.string.household), getString(R.string.target), 8);
-        //getDbStatusHelper().addNewStatus(getString(R.string.toiletBrushRefills), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.pancakeMix), getString(R.string.krusteazButtermilk), getString(R.string.miscIngredients), getString(R.string.target), 9);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pancakeMix), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.target), 10);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.target), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.target), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.target), 10);
-        getDbStoreHelper().setStoreViews(getString(R.string.target), 10, 0, 0, 10);
-
-        //------------------------------------Pet Supplies Plus-------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.catFoodDry), getString(R.string.purinaProPlan), getString(R.string.petSupplies), getString(R.string.petSuppliesPlus), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.catFoodDry), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.petSuppliesPlus), 1);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.petSuppliesPlus), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.petSuppliesPlus), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.petSuppliesPlus), 1);
-        getDbStoreHelper().setStoreViews(getString(R.string.petSuppliesPlus), 1, 0, 0, 1);
-
-        //------------------------------------Sprouts-------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.barSoap), getString(R.string.zumBarSeaSalt), getString(R.string.toiletries), getString(R.string.sprouts), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.barSoap), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.toothbrushHeads), getString(R.string.radiusSoft), getString(R.string.toiletries), getString(R.string.sprouts), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.toothbrushHeads), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.sprouts), 2);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.sprouts), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.sprouts), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.sprouts), 2);
-        getDbStoreHelper().setStoreViews(getString(R.string.sprouts), 2, 0, 0, 2);
-
-        //------------------------------------Sam's Club--------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.quickSteak), getString(R.string.garys), getString(R.string.meat), getString(R.string.samsClub), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.quickSteak), getString(R.string.paused), getString(R.string.unchecked));
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.paperPlates), getString(R.string.toDo), getString(R.string.household), getString(R.string.samsClub), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.paperPlates), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.samsClub), 2);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.samsClub), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.samsClub), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.samsClub), 2);
-        getDbStoreHelper().setStoreViews(getString(R.string.samsClub), 2, 0, 0, 2);
-
-        //---------------------------------------Staples--------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.multipurposePaper), getString(R.string.truRed), getString(R.string.household), getString(R.string.staples), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.multipurposePaper), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.staples), 1);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.staples), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.staples), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.staples), 1);
-        getDbStoreHelper().setStoreViews(getString(R.string.staples), 1, 0, 0, 1);
-
-        //---------------------------------------Woodranch--------------------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.woodranchBBQSauce), getString(R.string.pint1), getString(R.string.condiments), getString(R.string.woodranch), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.woodranchBBQSauce), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.woodranch), 1);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.woodranch), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.woodranch), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.woodranch), 1);
-        getDbStoreHelper().setStoreViews(getString(R.string.woodranch), 1, 0, 0, 1);
-
-        //------------------------------------Yorba Linda Feed Store--------------------------------
-
-        getDbItemHelper().addNewItemByStore(getString(R.string.dogFoodDry), getString(R.string.canidaeAllLifeStages), getString(R.string.petSupplies), getString(R.string.yorbaLindaFeedStore), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dogFoodDry), getString(R.string.paused), getString(R.string.unchecked));
-
-        getStoreData().getStoreViewAllMap().put(getString(R.string.yorbaLindaFeedStore), 1);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.yorbaLindaFeedStore), 0);
-        getStoreData().getStoreViewNeededMap().put(getString(R.string.yorbaLindaFeedStore), 0);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.yorbaLindaFeedStore), 1);
-        getDbStoreHelper().setStoreViews(getString(R.string.yorbaLindaFeedStore), 1, 0, 0, 1);
-
-        //------------------------------------------------------------------------------------------
-
-        // total store items = 234
-
-    }
-
-//------------------------------------------------------------------------------------------------//
-//-------------------------------------Sort By Category-------------------------------------------//
-//------------------------------------------------------------------------------------------------//
-
-    void loadCategoryData2() {
+    void loadCategoryData() {
 
         //------------------------------------Meals-------------------------------------------------
 
@@ -3141,53 +1425,56 @@ public class Shopping extends AppCompatActivity {
         getDbItemHelper().addNewItemByCategory(getString(R.string.terriyakiChickenBites), getString(R.string.innovAsian), getString(R.string.meals), getString(R.string.vons), 3);
         getDbStatusHelper().addNewStatus(getString(R.string.terriyakiChickenBites), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.crispyBuffaloWings), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.costco), 4);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.mandarinOrangeChicken), getString(R.string.traderJoes), getString(R.string.meals), getString(R.string.traderJoes), 4);
+        getDbStatusHelper().addNewStatus(getString(R.string.mandarinOrangeChicken), getString(R.string.paused), getString(R.string.unchecked));
+
+        getDbItemHelper().addNewItemByCategory(getString(R.string.crispyBuffaloWings), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.costco), 5);
         getDbStatusHelper().addNewStatus(getString(R.string.crispyBuffaloWings), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tgifCheeseSticks), getString(R.string.tgifSmall10pc), getString(R.string.meals), getString(R.string.vons), 5);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.tgifCheeseSticks), getString(R.string.tgifSmall10pc), getString(R.string.meals), getString(R.string.vons), 6);
         getDbStatusHelper().addNewStatus(getString(R.string.tgifCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.mozarellaCheeseSticks), getString(R.string.farmRich), getString(R.string.meals), getString(R.string.vons), 6);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.mozarellaCheeseSticks), getString(R.string.farmRich), getString(R.string.meals), getString(R.string.vons), 7);
         getDbStatusHelper().addNewStatus(getString(R.string.mozarellaCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.frozenPizza), getString(R.string.thinPepperoni), getString(R.string.meals), getString(R.string.vons), 7);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.frozenPizza), getString(R.string.thinPepperoni), getString(R.string.meals), getString(R.string.vons), 8);
         getDbStatusHelper().addNewStatus(getString(R.string.frozenPizza), getString(R.string.instock), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.cornDogs), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.vons), 8);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.cornDogs), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.vons), 9);
         getDbStatusHelper().addNewStatus(getString(R.string.cornDogs), getString(R.string.needed), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hotDogs), getString(R.string.bunSize), getString(R.string.meals), getString(R.string.vons), 9);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.hotDogs), getString(R.string.bunSize), getString(R.string.meals), getString(R.string.vons), 10);
         getDbStatusHelper().addNewStatus(getString(R.string.hotDogs), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hotDogBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 10);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.hotDogBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 11);
         getDbStatusHelper().addNewStatus(getString(R.string.hotDogBuns), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hamburgerPatties), getString(R.string.toDo), getString(R.string.meals), getString(R.string.vons), 11);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.hamburgerPatties), getString(R.string.toDo), getString(R.string.meals), getString(R.string.vons), 12);
         getDbStatusHelper().addNewStatus(getString(R.string.hamburgerPatties), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.hamburgerBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 12);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.hamburgerBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 13);
         getDbStatusHelper().addNewStatus(getString(R.string.hamburgerBuns), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.pastaRoni1), getString(R.string.angelHairPasta), getString(R.string.meals), getString(R.string.vons), 13);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.pastaRoni1), getString(R.string.angelHairPasta), getString(R.string.meals), getString(R.string.vons), 14);
         getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni1), getString(R.string.instock), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.pastaRoni2), getString(R.string.fettuccineAlfredo), getString(R.string.meals), getString(R.string.vons), 14);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.pastaRoni2), getString(R.string.fettuccineAlfredo), getString(R.string.meals), getString(R.string.vons), 15);
         getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni2), getString(R.string.instock), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.macAndCheese), getString(R.string.annies), getString(R.string.meals), getString(R.string.vons), 15);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.macAndCheese), getString(R.string.annies), getString(R.string.meals), getString(R.string.vons), 16);
         getDbStatusHelper().addNewStatus(getString(R.string.macAndCheese), getString(R.string.paused), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.gnocci), getString(R.string.signatureSelect), getString(R.string.meals), getString(R.string.vons), 16);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.gnocci), getString(R.string.signatureSelect), getString(R.string.meals), getString(R.string.vons), 17);
         getDbStatusHelper().addNewStatus(getString(R.string.gnocci), getString(R.string.needed), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.tortellini), getString(R.string.barilla3Cheese), getString(R.string.meals), getString(R.string.vons), 17);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.tortellini), getString(R.string.barilla3Cheese), getString(R.string.meals), getString(R.string.vons), 18);
         getDbStatusHelper().addNewStatus(getString(R.string.tortellini), getString(R.string.paused), getString(R.string.unchecked));
 
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.meals), 18);
+        getCategoryData().getCategoryViewAllMap().put(getString(R.string.meals), 19);
         getCategoryData().getCategoryViewInStockMap().put(getString(R.string.meals), 4);
         getCategoryData().getCategoryViewNeededMap().put(getString(R.string.meals), 2);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.meals), 12);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.meals), 18, 4, 2, 12);
+        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.meals), 13);
+        getDbCategoryHelper().setCategoryViews(getString(R.string.meals), 19, 4, 2, 13);
 
         //------------------------------------Soups-------------------------------------------------
 
@@ -3356,11 +1643,14 @@ public class Shopping extends AppCompatActivity {
         getDbItemHelper().addNewItemByCategory(getString(R.string.wholeWheatBread), getString(R.string.oneMightyMill), getString(R.string.breadGrainsCereal), getString(R.string.target), 15);
         getDbStatusHelper().addNewStatus(getString(R.string.wholeWheatBread), getString(R.string.paused), getString(R.string.unchecked));
 
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.breadGrainsCereal), 16);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.breadGrainsCereal), 2);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.plainBagels), getString(R.string.thomas), getString(R.string.breadGrainsCereal), getString(R.string.vons), 16);
+        getDbStatusHelper().addNewStatus(getString(R.string.plainBagels), getString(R.string.instock), getString(R.string.unchecked));
+
+        getCategoryData().getCategoryViewAllMap().put(getString(R.string.breadGrainsCereal), 17);
+        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.breadGrainsCereal), 3);
         getCategoryData().getCategoryViewNeededMap().put(getString(R.string.breadGrainsCereal), 1);
         getCategoryData().getCategoryViewPausedMap().put(getString(R.string.breadGrainsCereal), 13);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.breadGrainsCereal), 16, 2, 1, 13);
+        getDbCategoryHelper().setCategoryViews(getString(R.string.breadGrainsCereal), 17, 3, 1, 13);
 
         //----------------------------------------Eggs/Dairy----------------------------------------
 
@@ -3397,11 +1687,19 @@ public class Shopping extends AppCompatActivity {
         getDbItemHelper().addNewItemByCategory(getString(R.string.halfAndHalf), getString(R.string.lucerne), getString(R.string.eggsDairy), getString(R.string.vons), 10);
         getDbStatusHelper().addNewStatus(getString(R.string.halfAndHalf), getString(R.string.instock), getString(R.string.unchecked));
 
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.eggsDairy), 11);
-        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.eggsDairy), 4);
+
+
+        getDbItemHelper().addNewItemByCategory(getString(R.string.creamCheeseSpread), getString(R.string.lucerne), getString(R.string.eggsDairy), getString(R.string.vons), 11);
+        getDbStatusHelper().addNewStatus(getString(R.string.creamCheeseSpread), getString(R.string.instock), getString(R.string.unchecked));
+
+
+
+
+        getCategoryData().getCategoryViewAllMap().put(getString(R.string.eggsDairy), 12);
+        getCategoryData().getCategoryViewInStockMap().put(getString(R.string.eggsDairy), 5);
         getCategoryData().getCategoryViewNeededMap().put(getString(R.string.eggsDairy), 2);
         getCategoryData().getCategoryViewPausedMap().put(getString(R.string.eggsDairy), 5);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.eggsDairy), 11, 4, 2, 5);
+        getDbCategoryHelper().setCategoryViews(getString(R.string.eggsDairy), 12, 5, 2, 5);
 
         //------------------------------------Condiments--------------------------------------------
 
@@ -3988,7 +2286,7 @@ public class Shopping extends AppCompatActivity {
 
         //------------------------------------------------------------------------------------------
 
-        // total category items = 234
+        // total category items = 237
 
     }
 
@@ -3996,461 +2294,467 @@ public class Shopping extends AppCompatActivity {
 //----------------------------------------Sort By Store-------------------------------------------//
 //------------------------------------------------------------------------------------------------//
 
-    void loadStoreData2() {
+    void loadStoreData() {
 
         //------------------------------------Vons--------------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sausageBiscuits), getString(R.string.jimmyDeanFrozen), getString(R.string.meals), getString(R.string.vons), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sausageBiscuits), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sausageBiscuits), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hamburgerHelper), getString(R.string.cheeseburgerMacaroni), getString(R.string.meals), getString(R.string.vons), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hamburgerHelper), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hamburgerHelper), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.buffaloChickenBites), getString(R.string.tGIForFranks), getString(R.string.meals), getString(R.string.vons), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.buffaloChickenBites), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.buffaloChickenBites), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.terriyakiChickenBites), getString(R.string.innovAsian), getString(R.string.meals), getString(R.string.vons), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.terriyakiChickenBites), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.terriyakiChickenBites), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.tgifCheeseSticks), getString(R.string.tgifSmall10pc), getString(R.string.meals), getString(R.string.vons), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tgifCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.tgifCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.mozarellaCheeseSticks), getString(R.string.farmRich), getString(R.string.meals), getString(R.string.vons), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mozarellaCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.mozarellaCheeseSticks), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.frozenPizza), getString(R.string.thinPepperoni), getString(R.string.meals), getString(R.string.vons), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.frozenPizza), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.frozenPizza), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.cornDogs), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.vons), 7);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cornDogs), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.cornDogs), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hotDogs), getString(R.string.bunSize), getString(R.string.meals), getString(R.string.vons), 8);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hotDogs), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hotDogs), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hotDogBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 9);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hotDogBuns), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hotDogBuns), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hamburgerPatties), getString(R.string.toDo), getString(R.string.meals), getString(R.string.vons), 10);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hamburgerPatties), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hamburgerPatties), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hamburgerBuns), getString(R.string.pack8), getString(R.string.meals), getString(R.string.vons), 11);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hamburgerBuns), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hamburgerBuns), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.pastaRoni1), getString(R.string.angelHairPasta), getString(R.string.meals), getString(R.string.vons), 12);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni1), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni1), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.pastaRoni2), getString(R.string.fettuccineAlfredo), getString(R.string.meals), getString(R.string.vons), 13);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni2), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.pastaRoni2), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.macAndCheese), getString(R.string.annies), getString(R.string.meals), getString(R.string.vons), 14);
-        //getDbStatusHelper().addNewStatus(getString(R.string.macAndCheese), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.macAndCheese), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.gnocci), getString(R.string.signatureSelect), getString(R.string.meals), getString(R.string.vons), 15);
-        //getDbStatusHelper().addNewStatus(getString(R.string.gnocci), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.gnocci), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.spaghettiOs), getString(R.string.wMeatballs), getString(R.string.soups), getString(R.string.vons), 16);
-        //getDbStatusHelper().addNewStatus(getString(R.string.spaghettiOs), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.spaghettiOs), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chickenNoodleSoup), getString(R.string.campbells), getString(R.string.soups), getString(R.string.vons), 17);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chickenNoodleSoup), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chickenNoodleSoup), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.minestroneSoup), getString(R.string.amys), getString(R.string.soups), getString(R.string.vons), 18);
-        //getDbStatusHelper().addNewStatus(getString(R.string.minestroneSoup), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.minestroneSoup), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.vegetableBarleySoup), getString(R.string.amys), getString(R.string.soups), getString(R.string.vons), 19);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vegetableBarleySoup), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.vegetableBarleySoup), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.cupOfNoodles), getString(R.string.nissin), getString(R.string.soups), getString(R.string.vons), 20);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cupOfNoodles), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.cupOfNoodles), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.frozenFrenchFries), getString(R.string.oreIda), getString(R.string.sides), getString(R.string.vons), 21);
-        //getDbStatusHelper().addNewStatus(getString(R.string.frozenFrenchFries), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.frozenFrenchFries), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.texasCheesyBread), getString(R.string.newYorkBakery), getString(R.string.sides), getString(R.string.vons), 22);
-        //getDbStatusHelper().addNewStatus(getString(R.string.texasCheesyBread), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.texasCheesyBread), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chickenRice), getString(R.string.knorr), getString(R.string.sides), getString(R.string.vons), 23);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chickenRice), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chickenRice), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.cannedCorn), getString(R.string.delMonte), getString(R.string.sides), getString(R.string.vons), 24);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cannedCorn), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.cannedCorn), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.steak), getString(R.string.usda), getString(R.string.meat), getString(R.string.vons), 25);
-        //getDbStatusHelper().addNewStatus(getString(R.string.steak), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.steak), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.groundBeef), getString(R.string.pound1), getString(R.string.meat), getString(R.string.vons), 26);
-        //getDbStatusHelper().addNewStatus(getString(R.string.groundBeef), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.groundBeef), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.frozenMeatballs), getString(R.string.rosinaHomestyle), getString(R.string.meat), getString(R.string.vons), 27);
-        //getDbStatusHelper().addNewStatus(getString(R.string.frozenMeatballs), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.frozenMeatballs), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chickenBreast), getString(R.string.na), getString(R.string.meat), getString(R.string.vons), 28);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chickenBreast), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chickenBreast), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.slicedTurkey), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 29);
-        //getDbStatusHelper().addNewStatus(getString(R.string.slicedTurkey), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.slicedTurkey), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.slicedHam), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 30);
-        //getDbStatusHelper().addNewStatus(getString(R.string.slicedHam), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.slicedHam), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hamSteak), getString(R.string.toDo), getString(R.string.meat), getString(R.string.vons), 31);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hamSteak), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hamSteak), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.thinSpaghetti), getString(R.string.barillaWholeGrain), getString(R.string.breadGrainsCereal), getString(R.string.vons), 32);
-        //getDbStatusHelper().addNewStatus(getString(R.string.thinSpaghetti), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.thinSpaghetti), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.spiralPasta), getString(R.string.barillaRotini), getString(R.string.breadGrainsCereal), getString(R.string.vons), 33);
-        //getDbStatusHelper().addNewStatus(getString(R.string.spiralPasta), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.spiralPasta), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.wheatBread), getString(R.string.naturesOwn), getString(R.string.breadGrainsCereal), getString(R.string.vons), 34);
-        //getDbStatusHelper().addNewStatus(getString(R.string.wheatBread), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.wheatBread), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.baguette), getString(R.string.frenchOrSourdough), getString(R.string.breadGrainsCereal), getString(R.string.vons), 35);
-        //getDbStatusHelper().addNewStatus(getString(R.string.baguette), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.baguette), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sourdoughBread), getString(R.string.sanLuis), getString(R.string.breadGrainsCereal), getString(R.string.vons), 36);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sourdoughBread), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sourdoughBread), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hardRolls), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 37);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hardRolls), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hardRolls), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.thomasMuffins), getString(R.string.original), getString(R.string.breadGrainsCereal), getString(R.string.vons), 38);
-        //getDbStatusHelper().addNewStatus(getString(R.string.thomasMuffins), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.thomasMuffins), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.reesesPuffsCereal), getString(R.string.generalMills), getString(R.string.breadGrainsCereal), getString(R.string.vons), 39);
-        //getDbStatusHelper().addNewStatus(getString(R.string.reesesPuffsCereal), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.reesesPuffsCereal), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.cookieCrispCereal), getString(R.string.generalMills), getString(R.string.breadGrainsCereal), getString(R.string.vons), 40);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cookieCrispCereal), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.cookieCrispCereal), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.frostedMiniWheatCereal), getString(R.string.kelloggs), getString(R.string.breadGrainsCereal), getString(R.string.vons), 41);
-        //getDbStatusHelper().addNewStatus(getString(R.string.frostedMiniWheatCereal), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.frostedMiniWheatCereal), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.honeySmacksCereal), getString(R.string.kelloggs), getString(R.string.breadGrainsCereal), getString(R.string.vons), 42);
-        //getDbStatusHelper().addNewStatus(getString(R.string.honeySmacksCereal), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.honeySmacksCereal), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.eggoWaffles), getString(R.string.homestyle), getString(R.string.breadGrainsCereal), getString(R.string.vons), 43);
-        //getDbStatusHelper().addNewStatus(getString(R.string.eggoWaffles), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.eggoWaffles), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.milk), getString(R.string.vitaminD), getString(R.string.eggsDairy), getString(R.string.vons), 44);
-        //getDbStatusHelper().addNewStatus(getString(R.string.milk), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.milk), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.eggs), getString(R.string.gradeAAxLarge), getString(R.string.eggsDairy), getString(R.string.vons), 45);
-        //getDbStatusHelper().addNewStatus(getString(R.string.eggs), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.eggs), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.honeyYogurt), getString(R.string.greekGods), getString(R.string.eggsDairy), getString(R.string.vons), 46);
-        //getDbStatusHelper().addNewStatus(getString(R.string.honeyYogurt), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.honeyYogurt), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.saltedButter), getString(R.string.challenge), getString(R.string.eggsDairy), getString(R.string.vons), 47);
-        //getDbStatusHelper().addNewStatus(getString(R.string.saltedButter), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.saltedButter), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.shreddedCheese), getString(R.string.mexicanBlend), getString(R.string.eggsDairy), getString(R.string.vons), 48);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shreddedCheese), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.shreddedCheese), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.stringCheese), getString(R.string.mozarella), getString(R.string.eggsDairy), getString(R.string.vons), 49);
-        //getDbStatusHelper().addNewStatus(getString(R.string.stringCheese), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.stringCheese), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.bdCheese), getString(R.string.blackDiamond), getString(R.string.eggsDairy), getString(R.string.vons), 50);
-        //getDbStatusHelper().addNewStatus(getString(R.string.bdCheese), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.bdCheese), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.nonStickSpray), getString(R.string.pamOriginal), getString(R.string.miscIngredients), getString(R.string.vons), 51);
-        //getDbStatusHelper().addNewStatus(getString(R.string.nonStickSpray), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.nonStickSpray), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.parmesanCheese), getString(R.string.kraft), getString(R.string.condiments), getString(R.string.vons), 52);
-        //getDbStatusHelper().addNewStatus(getString(R.string.parmesanCheese), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.parmesanCheese), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.a1sauce), getString(R.string.original), getString(R.string.condiments), getString(R.string.vons), 53);
-        //getDbStatusHelper().addNewStatus(getString(R.string.a1sauce), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.a1sauce), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.ketchup), getString(R.string.heinz), getString(R.string.condiments), getString(R.string.vons), 54);
-        //getDbStatusHelper().addNewStatus(getString(R.string.ketchup), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.ketchup), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.mustard), getString(R.string.heinz), getString(R.string.condiments), getString(R.string.vons), 55);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mustard), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.mustard), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.pastaSauce), getString(R.string.raguMeat), getString(R.string.condiments), getString(R.string.vons), 56);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pastaSauce), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.pastaSauce), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.marinaraSauce), getString(R.string.signatureTraditional), getString(R.string.condiments), getString(R.string.vons), 57);
-        //getDbStatusHelper().addNewStatus(getString(R.string.marinaraSauce), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.marinaraSauce), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.mapleSyrup), getString(R.string.pearlMilling), getString(R.string.condiments), getString(R.string.vons), 58);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mapleSyrup), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.mapleSyrup), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.honey), getString(R.string.localHiveClover), getString(R.string.condiments), getString(R.string.vons), 59);
-        //getDbStatusHelper().addNewStatus(getString(R.string.honey), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.honey), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.peanutButter), getString(R.string.skippyCreamy), getString(R.string.condiments), getString(R.string.vons), 60);
-        //getDbStatusHelper().addNewStatus(getString(R.string.peanutButter), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.peanutButter), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.soySauce), getString(R.string.kikoman), getString(R.string.condiments), getString(R.string.vons), 61);
-        //getDbStatusHelper().addNewStatus(getString(R.string.soySauce), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.soySauce), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.brownSugar), getString(R.string.toDo), getString(R.string.miscIngredients), getString(R.string.vons), 62);
-        //getDbStatusHelper().addNewStatus(getString(R.string.brownSugar), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.brownSugar), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.saltAndPepper), getString(R.string.na), getString(R.string.seasonings), getString(R.string.vons), 63);
-        //getDbStatusHelper().addNewStatus(getString(R.string.saltAndPepper), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.saltAndPepper), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.garlicSalt), getString(R.string.lawrys), getString(R.string.seasonings), getString(R.string.vons), 64);
-        //getDbStatusHelper().addNewStatus(getString(R.string.garlicSalt), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.garlicSalt), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.lawrysSeasoningSalt), getString(R.string.lawrys), getString(R.string.seasonings), getString(R.string.vons), 65);
-        //getDbStatusHelper().addNewStatus(getString(R.string.lawrysSeasoningSalt), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.lawrysSeasoningSalt), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.ranchDipMix), getString(R.string.lauraScudders), getString(R.string.seasonings), getString(R.string.vons), 66);
-        //getDbStatusHelper().addNewStatus(getString(R.string.ranchDipMix), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.ranchDipMix), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.vanillaExtract), getString(R.string.signatureSelect), getString(R.string.seasonings), getString(R.string.vons), 67);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vanillaExtract), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.vanillaExtract), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.cinnamonSugar), getString(R.string.mcCormicks), getString(R.string.seasonings), getString(R.string.vons), 68);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cinnamonSugar), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.cinnamonSugar), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sprinkles), getString(R.string.types3), getString(R.string.seasonings), getString(R.string.vons), 69);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sprinkles), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sprinkles), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sodaBottles2L), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.vons), 70);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles2L), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles2L), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hotChocolateMix), getString(R.string.swissMissDark), getString(R.string.drinks), getString(R.string.vons), 71);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hotChocolateMix), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hotChocolateMix), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.bottledWater), getString(R.string.refreshe40pack), getString(R.string.drinks), getString(R.string.vons), 72);
-        //getDbStatusHelper().addNewStatus(getString(R.string.bottledWater), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.bottledWater), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.beefJerky), getString(R.string.archerTerriyaki), getString(R.string.snacks), getString(R.string.vons), 73);
-        //getDbStatusHelper().addNewStatus(getString(R.string.beefJerky), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.beefJerky), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.peanuts), getString(R.string.honeyRoasted), getString(R.string.snacks), getString(R.string.vons), 74);
-        //getDbStatusHelper().addNewStatus(getString(R.string.peanuts), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.peanuts), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.shellPeanuts), getString(R.string.salted), getString(R.string.snacks), getString(R.string.vons), 75);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shellPeanuts), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.shellPeanuts), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sunflowerSeeds), getString(R.string.salted), getString(R.string.snacks), getString(R.string.vons), 76);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sunflowerSeeds), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sunflowerSeeds), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.vinegarChips), getString(R.string.kettle), getString(R.string.snacks), getString(R.string.vons), 77);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vinegarChips), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.vinegarChips), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.bbqChips), getString(R.string.kettle), getString(R.string.snacks), getString(R.string.vons), 78);
-        //getDbStatusHelper().addNewStatus(getString(R.string.bbqChips), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.bbqChips), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.doritos), getString(R.string.coolRanch), getString(R.string.snacks), getString(R.string.vons), 79);
-        //getDbStatusHelper().addNewStatus(getString(R.string.doritos), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.doritos), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.laysChips), getString(R.string.classic), getString(R.string.snacks), getString(R.string.vons), 80);
-        //getDbStatusHelper().addNewStatus(getString(R.string.laysChips), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.laysChips), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.naanCrisps), getString(R.string.stonefire), getString(R.string.snacks), getString(R.string.vons), 81);
-        //getDbStatusHelper().addNewStatus(getString(R.string.naanCrisps), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.naanCrisps), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.oreoCakesters), getString(R.string.nabisco), getString(R.string.snacks), getString(R.string.vons), 82);
-        //getDbStatusHelper().addNewStatus(getString(R.string.oreoCakesters), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.oreoCakesters), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.goldfish), getString(R.string.cheddar), getString(R.string.snacks), getString(R.string.vons), 83);
-        //getDbStatusHelper().addNewStatus(getString(R.string.goldfish), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.goldfish), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.cheezIts), getString(R.string.original), getString(R.string.snacks), getString(R.string.vons), 84);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cheezIts), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.cheezIts), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.famousAmosCookies), getString(R.string.resealableBag), getString(R.string.snacks), getString(R.string.vons), 85);
-        //getDbStatusHelper().addNewStatus(getString(R.string.famousAmosCookies), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.famousAmosCookies), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocFudgePirouette), getString(R.string.pepperidgeFarm), getString(R.string.snacks), getString(R.string.vons), 86);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocFudgePirouette), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocFudgePirouette), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocChipMuffinMix), getString(R.string.bettyCrocker), getString(R.string.desserts), getString(R.string.vons), 87);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocChipMuffinMix), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocChipMuffinMix), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.oreos), getString(R.string.forCrumbs), getString(R.string.desserts), getString(R.string.vons), 88);
-        //getDbStatusHelper().addNewStatus(getString(R.string.oreos), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.oreos), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocMaltedCrunchIceCream), getString(R.string.thrifty), getString(R.string.desserts), getString(R.string.vons), 89);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocMaltedCrunchIceCream), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocMaltedCrunchIceCream), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocTruffleIceCream), getString(R.string.breyers), getString(R.string.desserts), getString(R.string.vons), 90);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocTruffleIceCream), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocTruffleIceCream), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.reesesPBCups), getString(R.string.individuallyWrapped), getString(R.string.candy), getString(R.string.vons), 91);
-        //getDbStatusHelper().addNewStatus(getString(R.string.reesesPBCups), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.reesesPBCups), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hotTamales), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 92);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hotTamales), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hotTamales), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.miniMAndMs), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 93);
-        //getDbStatusHelper().addNewStatus(getString(R.string.miniMAndMs), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.miniMAndMs), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.tootsieRolls), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 94);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tootsieRolls), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.tootsieRolls), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.catFoodWet), getString(R.string.fancyFeast), getString(R.string.petSupplies), getString(R.string.vons), 95);
-        //getDbStatusHelper().addNewStatus(getString(R.string.catFoodWet), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.catFoodWet), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.purePumpkin), getString(R.string.libbys), getString(R.string.petSupplies), getString(R.string.vons), 96);
-        //getDbStatusHelper().addNewStatus(getString(R.string.purePumpkin), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.purePumpkin), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.delectables), getString(R.string.squeezeUp20pack), getString(R.string.petSupplies), getString(R.string.vons), 97);
-        //getDbStatusHelper().addNewStatus(getString(R.string.delectables), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.delectables), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.bodyWash), getString(R.string.suaveMoisturizing), getString(R.string.toiletries), getString(R.string.vons), 98);
-        //getDbStatusHelper().addNewStatus(getString(R.string.bodyWash), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.bodyWash), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.shampoo), getString(R.string.suave2in1), getString(R.string.toiletries), getString(R.string.vons), 99);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shampoo), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.shampoo), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.deodorant), getString(R.string.oldSpice), getString(R.string.toiletries), getString(R.string.vons), 100);
-        //getDbStatusHelper().addNewStatus(getString(R.string.deodorant), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.deodorant), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.mouthwash), getString(R.string.crestWhitening), getString(R.string.toiletries), getString(R.string.vons), 101);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mouthwash), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.mouthwash), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.cottonSwabs), getString(R.string.qTips), getString(R.string.toiletries), getString(R.string.vons), 102);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cottonSwabs), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.cottonSwabs), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.febreezeAirSpray), getString(R.string.heavyDuty), getString(R.string.household), getString(R.string.vons), 103);
-        //getDbStatusHelper().addNewStatus(getString(R.string.febreezeAirSpray), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.febreezeAirSpray), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.allPurposeCleaner), getString(R.string.meyersLavender), getString(R.string.household), getString(R.string.vons), 104);
-        //getDbStatusHelper().addNewStatus(getString(R.string.allPurposeCleaner), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.allPurposeCleaner), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.laundryDetergent), getString(R.string.woolite), getString(R.string.household), getString(R.string.vons), 105);
-        //getDbStatusHelper().addNewStatus(getString(R.string.laundryDetergent), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.laundryDetergent), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.laundrySanitizer), getString(R.string.lysol), getString(R.string.household), getString(R.string.vons), 106);
-        //getDbStatusHelper().addNewStatus(getString(R.string.laundrySanitizer), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.laundrySanitizer), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.aluminumFoil), getString(R.string.reynoldsWrap), getString(R.string.household), getString(R.string.vons), 107);
-        //getDbStatusHelper().addNewStatus(getString(R.string.aluminumFoil), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.aluminumFoil), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.zipLockBagsSmall), getString(R.string.sandwich), getString(R.string.household), getString(R.string.vons), 108);
-        //getDbStatusHelper().addNewStatus(getString(R.string.zipLockBagsSmall), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.zipLockBagsSmall), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.zipLockBagsLarge), getString(R.string.freezerGallon), getString(R.string.household), getString(R.string.vons), 109);
-        //getDbStatusHelper().addNewStatus(getString(R.string.zipLockBagsLarge), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.zipLockBagsLarge), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.saranWrap), getString(R.string.plasticWrap), getString(R.string.household), getString(R.string.vons), 110);
-        //getDbStatusHelper().addNewStatus(getString(R.string.saranWrap), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.saranWrap), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.scrubSponges), getString(R.string.nonScratch), getString(R.string.household), getString(R.string.vons), 111);
-        //getDbStatusHelper().addNewStatus(getString(R.string.scrubSponges), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.scrubSponges), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.dawnPowerwash), getString(R.string.dishCleaner), getString(R.string.household), getString(R.string.vons), 112);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dawnPowerwash), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.dawnPowerwash), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.dishSoap), getString(R.string.dawnPlatinum), getString(R.string.household), getString(R.string.vons), 113);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dishSoap), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.dishSoap), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.smallFlourTortillas), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 114);
-        //getDbStatusHelper().addNewStatus(getString(R.string.smallFlourTortillas), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.smallFlourTortillas), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.largeFlourTortillas), getString(R.string.toDo), getString(R.string.breadGrainsCereal), getString(R.string.vons), 115);
-        //getDbStatusHelper().addNewStatus(getString(R.string.largeFlourTortillas), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.largeFlourTortillas), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sourCream), getString(R.string.toDo), getString(R.string.eggsDairy), getString(R.string.vons), 116);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sourCream), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sourCream), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.buffaloSauce), getString(R.string.franksWings), getString(R.string.condiments), getString(R.string.vons), 117);
-        //getDbStatusHelper().addNewStatus(getString(R.string.buffaloSauce), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.buffaloSauce), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.tacoSauce), getString(R.string.victoriasMild), getString(R.string.condiments), getString(R.string.vons), 118);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tacoSauce), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.tacoSauce), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.tacoSeasoning), getString(R.string.any), getString(R.string.seasonings), getString(R.string.vons), 119);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tacoSeasoning), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.tacoSeasoning), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.tacoShells), getString(R.string.toDo), getString(R.string.miscIngredients), getString(R.string.vons), 120);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tacoShells), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.tacoShells), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.tortellini), getString(R.string.barilla3Cheese), getString(R.string.meals), getString(R.string.vons), 121);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tortellini), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.tortellini), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.garlicBreadsticks), getString(R.string.newYorkBakery), getString(R.string.sides), getString(R.string.vons), 122);
-        //getDbStatusHelper().addNewStatus(getString(R.string.garlicBreadsticks), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.garlicBreadsticks), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.goodAndPlenty), getString(R.string.na), getString(R.string.candy), getString(R.string.vons), 123);
-        //getDbStatusHelper().addNewStatus(getString(R.string.goodAndPlenty), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.goodAndPlenty), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.slicedCheese), getString(R.string.kraftSingles), getString(R.string.eggsDairy), getString(R.string.vons), 124);
-        //getDbStatusHelper().addNewStatus(getString(R.string.slicedCheese), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.slicedCheese), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.catTreats), getString(R.string.temptations), getString(R.string.petSupplies), getString(R.string.vons), 125);
-        //getDbStatusHelper().addNewStatus(getString(R.string.catTreats), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.catTreats), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.saltineCrackers), getString(R.string.premiumOriginal), getString(R.string.miscIngredients), getString(R.string.vons), 126);
-        //getDbStatusHelper().addNewStatus(getString(R.string.saltineCrackers), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.saltineCrackers), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.semiSweetChocChips), getString(R.string.nestle), getString(R.string.miscIngredients), getString(R.string.vons), 127);
-        //getDbStatusHelper().addNewStatus(getString(R.string.semiSweetChocChips), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.semiSweetChocChips), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.vegetableOil), getString(R.string.crisco), getString(R.string.miscIngredients), getString(R.string.vons), 128);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vegetableOil), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.vegetableOil), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.extraVirginOliveOil), getString(R.string.bertolliSauteing), getString(R.string.miscIngredients), getString(R.string.vons), 129);
-        //getDbStatusHelper().addNewStatus(getString(R.string.extraVirginOliveOil), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.extraVirginOliveOil), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.butteredPopcorn), getString(R.string.popSecretMiniBags), getString(R.string.snacks), getString(R.string.vons), 130);
-        //getDbStatusHelper().addNewStatus(getString(R.string.butteredPopcorn), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.butteredPopcorn), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.caramelPopcorn), getString(R.string.cretors), getString(R.string.snacks), getString(R.string.vons), 131);
-        //getDbStatusHelper().addNewStatus(getString(R.string.caramelPopcorn), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.caramelPopcorn), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocCaramelSwirlPopcorn), getString(R.string.cretors), getString(R.string.snacks), getString(R.string.vons), 132);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocCaramelSwirlPopcorn), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocCaramelSwirlPopcorn), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.ritzCrackers), getString(R.string.original), getString(R.string.snacks), getString(R.string.vons), 133);
-        //getDbStatusHelper().addNewStatus(getString(R.string.ritzCrackers), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.ritzCrackers), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.halfAndHalf), getString(R.string.lucerne), getString(R.string.eggsDairy), getString(R.string.vons), 134);
-        //getDbStatusHelper().addNewStatus(getString(R.string.halfAndHalf), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.halfAndHalf), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.movieTheaterButter), getString(R.string.kernelSeasons), getString(R.string.miscIngredients), getString(R.string.vons), 135);
-        //getDbStatusHelper().addNewStatus(getString(R.string.movieTheaterButter), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.movieTheaterButter), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.crescentRolls), getString(R.string.signatureSelect), getString(R.string.sides), getString(R.string.vons), 136);
-        //getDbStatusHelper().addNewStatus(getString(R.string.crescentRolls), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.crescentRolls), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.beefLitlSmokies), getString(R.string.hillshireFarm), getString(R.string.meat), getString(R.string.vons), 137);
-        //getDbStatusHelper().addNewStatus(getString(R.string.beefLitlSmokies), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.beefLitlSmokies), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.doubleChocMuffins), getString(R.string.count4), getString(R.string.desserts), getString(R.string.vons), 138);
-        //getDbStatusHelper().addNewStatus(getString(R.string.doubleChocMuffins), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.doubleChocMuffins), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.tortillaChips), getString(R.string.missionTriangles), getString(R.string.snacks), getString(R.string.vons), 139);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tortillaChips), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.tortillaChips), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.cocoaPebbles), getString(R.string.post), getString(R.string.breadGrainsCereal), getString(R.string.vons), 140);
-        //getDbStatusHelper().addNewStatus(getString(R.string.cocoaPebbles), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.cocoaPebbles), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.dicedChicken), getString(R.string.bonelessSkinless), getString(R.string.meat), getString(R.string.vons), 141);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dicedChicken), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.dicedChicken), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.softPretzels), getString(R.string.superPretzel6pack), getString(R.string.snacks), getString(R.string.vons), 142);
-        //getDbStatusHelper().addNewStatus(getString(R.string.softPretzels), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.softPretzels), getString(R.string.paused), getString(R.string.unchecked));
 
-        getStoreData().getStoreViewAllMap().put(getString(R.string.vons), 143);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.vons), 53);
+        getDbItemHelper().addNewItemByStore(getString(R.string.plainBagels), getString(R.string.thomas), getString(R.string.breadGrainsCereal), getString(R.string.vons), 143);
+        getDbStatusHelper().addNewStatus(getString(R.string.plainBagels), getString(R.string.instock), getString(R.string.unchecked));
+
+        getDbItemHelper().addNewItemByStore(getString(R.string.creamCheeseSpread), getString(R.string.lucerne), getString(R.string.eggsDairy), getString(R.string.vons), 144);
+        getDbStatusHelper().addNewStatus(getString(R.string.creamCheeseSpread), getString(R.string.instock), getString(R.string.unchecked));
+
+        getStoreData().getStoreViewAllMap().put(getString(R.string.vons), 145);
+        getStoreData().getStoreViewInStockMap().put(getString(R.string.vons), 55);
         getStoreData().getStoreViewNeededMap().put(getString(R.string.vons), 22);
         getStoreData().getStoreViewPausedMap().put(getString(R.string.vons), 68);
-        getDbStoreHelper().setStoreViews(getString(R.string.vons), 143, 53, 22, 68);
+        getDbStoreHelper().setStoreViews(getString(R.string.vons), 145, 55, 22, 68);
 
         //------------------------------------Smart & Final-----------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.churros), getString(R.string.tioPepesOrHola), getString(R.string.desserts), getString(R.string.smartFinal), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.churros), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.churros), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.pepperoniSlices), getString(R.string.hormel300Slices), getString(R.string.meat), getString(R.string.smartFinal), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pepperoniSlices), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.pepperoniSlices), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.funDipSticks), getString(R.string.na), getString(R.string.candy), getString(R.string.smartFinal), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.funDipSticks), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.funDipSticks), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.orangeTicTacs), getString(R.string.na), getString(R.string.candy), getString(R.string.smartFinal), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.orangeTicTacs), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.orangeTicTacs), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.gingerSnaps), getString(R.string.firstStreet), getString(R.string.snacks), getString(R.string.smartFinal), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.gingerSnaps), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.gingerSnaps), getString(R.string.paused), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.smartFinal), 5);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.smartFinal), 2);
@@ -4461,31 +2765,31 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Costco------------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sodaBottles16oz), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.costco), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sodaCans), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles16oz), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.kittyLitter), getString(R.string.scoopAwayComplete), getString(R.string.petSupplies), getString(R.string.costco), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.kittyLitter), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.kittyLitter), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chickenBroth), getString(R.string.kirklandOrganic), getString(R.string.petSupplies), getString(R.string.costco), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chickenBroth), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chickenBroth), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.mashedPotatoes), getString(R.string.mainStBistro), getString(R.string.petSupplies), getString(R.string.costco), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.mashedPotatoes), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.mashedPotatoes), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.freshpet), getString(R.string.chickenRecipe), getString(R.string.petSupplies), getString(R.string.costco), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.freshpet), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.freshpet), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.oreoMuffins), getString(R.string.pack12), getString(R.string.desserts), getString(R.string.costco), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.oreoMuffins), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.oreoMuffins), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.crispyBuffaloWings), getString(R.string.fosterFarms), getString(R.string.meals), getString(R.string.costco), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.crispyBuffaloWings), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.crispyBuffaloWings), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.paperTowels), getString(R.string.kirklandPremium), getString(R.string.household), getString(R.string.costco), 7);
-        //getDbStatusHelper().addNewStatus(getString(R.string.paperTowels), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.paperTowels), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.toiletPaper), getString(R.string.kirklandUltraSoft), getString(R.string.household), getString(R.string.costco), 8);
-        //getDbStatusHelper().addNewStatus(getString(R.string.toiletPaper), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.toiletPaper), getString(R.string.instock), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.costco), 9);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.costco), 6);
@@ -4496,25 +2800,25 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Walmart-----------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.darkChocolateCaramelSquares), getString(R.string.ghiradelli), getString(R.string.candy), getString(R.string.walmart), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocolateCaramelSquares), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.darkChocolateCaramelSquares), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.dishwashingBrush), getString(R.string.greatValue), getString(R.string.household), getString(R.string.walmart), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dishwashingBrush), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.dishwashingBrush), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.smallTrashBags), getString(R.string.gallon13), getString(R.string.household), getString(R.string.walmart), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.smallTrashBags), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.smallTrashBags), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.largeTrashBags), getString(R.string.gallon33), getString(R.string.household), getString(R.string.walmart), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.largeTrashBags), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.largeTrashBags), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.compactorBags), getString(R.string.gallon18), getString(R.string.household), getString(R.string.walmart), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.compactorBags), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.compactorBags), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.intenseDarkChocolate), getString(R.string.ghiradelli), getString(R.string.candy), getString(R.string.walmart), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.intenseDarkChocolate), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.intenseDarkChocolate), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.popTarts), getString(R.string.chocolateFudge), getString(R.string.snacks), getString(R.string.walmart), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.popTarts), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.popTarts), getString(R.string.paused), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.walmart), 7);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.walmart), 3);
@@ -4525,94 +2829,94 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Amazon------------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.muddyBuddies), getString(R.string.brownieSupreme), getString(R.string.snacks), getString(R.string.amazon), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.muddyBuddies), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.muddyBuddies), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.gingerbreadCookieMix), getString(R.string.bettyCrocker), getString(R.string.desserts), getString(R.string.amazon), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.gingerbreadCookieMix), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.gingerbreadCookieMix), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.jellyBeans), getString(R.string.sizzlingCinnamon), getString(R.string.candy), getString(R.string.amazon), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.jellyBeans), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.jellyBeans), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.orangePez), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.orangePez), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.orangePez), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.vanillaTaffy), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vanillaTaffy), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.vanillaTaffy), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.vanillaTootsieRolls), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vanillaTootsieRolls), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.vanillaTootsieRolls), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.poopBags), getString(R.string.amazonBasics), getString(R.string.petSupplies), getString(R.string.amazon), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.poopBags), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.poopBags), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.nitrileGloves), getString(R.string.gmg100Pack), getString(R.string.petSupplies), getString(R.string.amazon), 7);
-        //getDbStatusHelper().addNewStatus(getString(R.string.nitrileGloves), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.nitrileGloves), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.toothpaste), getString(R.string.ultrabrite), getString(R.string.toiletries), getString(R.string.amazon), 8);
-        //getDbStatusHelper().addNewStatus(getString(R.string.toothpaste), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.toothpaste), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.floss), getString(R.string.reachMintWaxed), getString(R.string.toiletries), getString(R.string.amazon), 9);
-        //getDbStatusHelper().addNewStatus(getString(R.string.floss), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.floss), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.shavingCream), getString(R.string.sandalwood), getString(R.string.toiletries), getString(R.string.amazon), 10);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shavingCream), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.shavingCream), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.shavingRazors), getString(R.string.gilletteProGlide), getString(R.string.toiletries), getString(R.string.amazon), 11);
-        //getDbStatusHelper().addNewStatus(getString(R.string.shavingRazors), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.shavingRazors), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sunscreen), getString(R.string.hawaiianTropicSheer50spf), getString(R.string.toiletries), getString(R.string.amazon), 12);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sunscreen), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sunscreen), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.petStainCleaner), getString(R.string.roccoAndRoxie), getString(R.string.household), getString(R.string.amazon), 13);
-        //getDbStatusHelper().addNewStatus(getString(R.string.petStainCleaner), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.petStainCleaner), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.nightLightBulbs), getString(R.string.c7E12), getString(R.string.household), getString(R.string.amazon), 14);
-        //getDbStatusHelper().addNewStatus(getString(R.string.nightLightBulbs), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.nightLightBulbs), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.fortuneCookies), getString(R.string.toDo), getString(R.string.snacks), getString(R.string.amazon), 15);
-        //getDbStatusHelper().addNewStatus(getString(R.string.fortuneCookies), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.fortuneCookies), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.communionWafers), getString(R.string.cavanaghAltarBread), getString(R.string.snacks), getString(R.string.amazon), 16);
-        //getDbStatusHelper().addNewStatus(getString(R.string.communionWafers), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.communionWafers), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.sixlets), getString(R.string.na), getString(R.string.candy), getString(R.string.amazon), 17);
-        //getDbStatusHelper().addNewStatus(getString(R.string.sixlets), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.sixlets), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.littleTreesAirFresheners), getString(R.string.trueNorth), getString(R.string.household), getString(R.string.amazon), 18);
-        //getDbStatusHelper().addNewStatus(getString(R.string.littleTreesAirFresheners), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.littleTreesAirFresheners), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.tripleOmega), getString(R.string.natureMade), getString(R.string.supplements), getString(R.string.amazon), 19);
-        //getDbStatusHelper().addNewStatus(getString(R.string.tripleOmega), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.tripleOmega), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.multivitamin), getString(R.string.oneADayMens), getString(R.string.supplements), getString(R.string.amazon), 20);
-        //getDbStatusHelper().addNewStatus(getString(R.string.multivitamin), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.multivitamin), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.vitaminC), getString(R.string.amazonElements1000mg), getString(R.string.supplements), getString(R.string.amazon), 21);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vitaminC), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.vitaminC), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.magnesium), getString(R.string.natureMade400mg), getString(R.string.supplements), getString(R.string.amazon), 22);
-        //getDbStatusHelper().addNewStatus(getString(R.string.magnesium), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.magnesium), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.zinc), getString(R.string.sandhuHerbals50mg), getString(R.string.supplements), getString(R.string.amazon), 23);
-        //getDbStatusHelper().addNewStatus(getString(R.string.zinc), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.zinc), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.calcium), getString(R.string.naturesTruth1200mg), getString(R.string.supplements), getString(R.string.amazon), 24);
-        //getDbStatusHelper().addNewStatus(getString(R.string.calcium), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.calcium), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.biotin), getString(R.string.natrol10000mcg), getString(R.string.supplements), getString(R.string.amazon), 25);
-        //getDbStatusHelper().addNewStatus(getString(R.string.biotin), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.biotin), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.vitaminD3), getString(R.string.natureMade5000IU), getString(R.string.supplements), getString(R.string.amazon), 26);
-        //getDbStatusHelper().addNewStatus(getString(R.string.vitaminD3), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.vitaminD3), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hyaluronicAcid), getString(R.string.horbaach1000mg), getString(R.string.supplements), getString(R.string.amazon), 27);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hyaluronicAcid), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hyaluronicAcid), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.poopPailBagsDog), getString(R.string.choiceRefill4pack), getString(R.string.petSupplies), getString(R.string.amazon), 28);
-        //getDbStatusHelper().addNewStatus(getString(R.string.poopPailBagsDog), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.poopPailBagsDog), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.poopPailBagsCat), getString(R.string.squeezeUp20pack), getString(R.string.petSupplies), getString(R.string.amazon), 29);
-        //getDbStatusHelper().addNewStatus(getString(R.string.poopPailBagsCat), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.poopPailBagsCat), getString(R.string.paused), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.amazon), 30);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.amazon), 18);
@@ -4623,19 +2927,19 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Stater Bros-------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.beefNoodles), getString(R.string.yakisoba), getString(R.string.soups), getString(R.string.staterBros), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.beefNoodles), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.beefNoodles), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocChipCookieMix), getString(R.string.bettyCrockerGlutenFree), getString(R.string.desserts), getString(R.string.staterBros), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocChipCookieMix), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocChipCookieMix), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocMaltMix), getString(R.string.nestle), getString(R.string.desserts), getString(R.string.staterBros), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocMaltMix), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocMaltMix), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocFudgePudding), getString(R.string.snackPack), getString(R.string.snacks), getString(R.string.staterBros), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocFudgePudding), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocFudgePudding), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.dryerSheets), getString(R.string.simplyDoneFreshLinen), getString(R.string.household), getString(R.string.staterBros), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dryerSheets), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.dryerSheets), getString(R.string.instock), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.staterBros), 5);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.staterBros), 1);
@@ -4646,42 +2950,45 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Trader Joe's-------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.holdTheCone), getString(R.string.chocolate), getString(R.string.desserts), getString(R.string.traderJoes), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.holdTheCone), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.holdTheCone), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.darkChocCaramels), getString(R.string.traderJoes), getString(R.string.candy), getString(R.string.traderJoes), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocCaramels), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.darkChocCaramels), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.darkChocPeanutButterCups), getString(R.string.traderJoes), getString(R.string.candy), getString(R.string.traderJoes), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocPeanutButterCups), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.darkChocPeanutButterCups), getString(R.string.paused), getString(R.string.unchecked));
 
-        getStoreData().getStoreViewAllMap().put(getString(R.string.traderJoes), 3);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.traderJoes), 0);
+        getDbItemHelper().addNewItemByStore(getString(R.string.mandarinOrangeChicken), getString(R.string.traderJoes), getString(R.string.meals), getString(R.string.traderJoes), 3);
+        getDbStatusHelper().addNewStatus(getString(R.string.mandarinOrangeChicken), getString(R.string.instock), getString(R.string.unchecked));
+
+        getStoreData().getStoreViewAllMap().put(getString(R.string.traderJoes), 4);
+        getStoreData().getStoreViewInStockMap().put(getString(R.string.traderJoes), 1);
         getStoreData().getStoreViewNeededMap().put(getString(R.string.traderJoes), 1);
         getStoreData().getStoreViewPausedMap().put(getString(R.string.traderJoes), 2);
-        getDbStoreHelper().setStoreViews(getString(R.string.traderJoes), 3, 0, 1, 2);
+        getDbStoreHelper().setStoreViews(getString(R.string.traderJoes), 4, 1, 1, 2);
 
         //------------------------------------CVS---------------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.darkChocolatePretzels), getString(R.string.flipz), getString(R.string.snacks), getString(R.string.cvs), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocolatePretzels), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.darkChocolatePretzels), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.candyCorn), getString(R.string.brachs), getString(R.string.candy), getString(R.string.cvs), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.candyCorn), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.candyCorn), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.rubbingAlcohol), getString(R.string.isopropyl), getString(R.string.household), getString(R.string.cvs), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.rubbingAlcohol), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.rubbingAlcohol), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.hydrogenPeroxide), getString(R.string.na), getString(R.string.household), getString(R.string.cvs), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.hydrogenPeroxide), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.hydrogenPeroxide), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.moisturizingLotion), getString(R.string.cvsHealthHyaluronicAcid), getString(R.string.toiletries), getString(R.string.cvs), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.moisturizingLotion), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.moisturizingLotion), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.packagingTape), getString(R.string.scotchHeavyDuty), getString(R.string.household), getString(R.string.cvs), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.packagingTape), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.packagingTape), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.faceSunscreen), getString(R.string.aveenoProtectHydrate), getString(R.string.toiletries), getString(R.string.cvs), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.faceSunscreen), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.faceSunscreen), getString(R.string.paused), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.cvs), 7);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.cvs), 5);
@@ -4692,22 +2999,22 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Dollar Tree-------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.snoCaps), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.snoCaps), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.snoCaps), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.smarties), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.smarties), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.smarties), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.redHots), getString(R.string.na), getString(R.string.candy), getString(R.string.dollarTree), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.redHots), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.redHots), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.handSoap), getString(R.string.aloeAndChamomile), getString(R.string.toiletries), getString(R.string.dollarTree), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.handSoap), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.handSoap), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.ramenNoodles), getString(R.string.nissin), getString(R.string.soups), getString(R.string.dollarTree), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.ramenNoodles), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.ramenNoodles), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.darkChocPirouline), getString(R.string.cremeFilledWafers), getString(R.string.snacks), getString(R.string.dollarTree), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocPirouline), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.darkChocPirouline), getString(R.string.paused), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.dollarTree), 6);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.dollarTree), 4);
@@ -4718,7 +3025,7 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Ralphs------------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.clarifiedButter), getString(R.string.challenge), getString(R.string.eggsDairy), getString(R.string.ralphs), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.clarifiedButter), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.clarifiedButter), getString(R.string.paused), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.ralphs), 1);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.ralphs), 0);
@@ -4729,34 +3036,34 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Target------------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.chocolateSyrup), getString(R.string.ghirardelliOrHersheys), getString(R.string.condiments), getString(R.string.target), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.chocolateSyrup), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.chocolateSyrup), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.caramelSyrup), getString(R.string.ghirardelliOrHersheys), getString(R.string.condiments), getString(R.string.target), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.caramelSyrup), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.caramelSyrup), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.darkChocMandMs), getString(R.string.na), getString(R.string.candy), getString(R.string.target), 2);
-        //getDbStatusHelper().addNewStatus(getString(R.string.darkChocMandMs), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.darkChocMandMs), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.seaSaltCaramels), getString(R.string.favoriteDay), getString(R.string.candy), getString(R.string.target), 3);
-        //getDbStatusHelper().addNewStatus(getString(R.string.seaSaltCaramels), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.seaSaltCaramels), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.oreoPieMix), getString(R.string.noBakeDessert), getString(R.string.desserts), getString(R.string.target), 4);
-        //getDbStatusHelper().addNewStatus(getString(R.string.oreoPieMix), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.oreoPieMix), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.pieFilling), getString(R.string.jelloChocFudge), getString(R.string.desserts), getString(R.string.target), 5);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pieFilling), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.pieFilling), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.wholeWheatBread), getString(R.string.oneMightyMill), getString(R.string.breadGrainsCereal), getString(R.string.target), 6);
-        //getDbStatusHelper().addNewStatus(getString(R.string.wholeWheatBread), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.wholeWheatBread), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.dogTreats), getString(R.string.milkBoneMedium), getString(R.string.petSupplies), getString(R.string.target), 7);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dogTreats), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.dogTreats), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.toiletBrushRefills), getString(R.string.cloroxToiletwand), getString(R.string.household), getString(R.string.target), 8);
-        //getDbStatusHelper().addNewStatus(getString(R.string.toiletBrushRefills), getString(R.string.paused), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.toiletBrushRefills), getString(R.string.paused), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.pancakeMix), getString(R.string.krusteazButtermilk), getString(R.string.miscIngredients), getString(R.string.target), 9);
-        //getDbStatusHelper().addNewStatus(getString(R.string.pancakeMix), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.pancakeMix), getString(R.string.needed), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.target), 10);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.target), 4);
@@ -4767,7 +3074,7 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Pet Supplies Plus-------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.catFoodDry), getString(R.string.purinaProPlan), getString(R.string.petSupplies), getString(R.string.petSuppliesPlus), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.catFoodDry), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.catFoodDry), getString(R.string.instock), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.petSuppliesPlus), 1);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.petSuppliesPlus), 1);
@@ -4778,10 +3085,10 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Sprouts-------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.barSoap), getString(R.string.zumBarSeaSalt), getString(R.string.toiletries), getString(R.string.sprouts), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.barSoap), getString(R.string.needed), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.barSoap), getString(R.string.needed), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.toothbrushHeads), getString(R.string.radiusSoft), getString(R.string.toiletries), getString(R.string.sprouts), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.toothbrushHeads), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.toothbrushHeads), getString(R.string.instock), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.sprouts), 2);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.sprouts), 1);
@@ -4792,10 +3099,10 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Sam's Club--------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.quickSteak), getString(R.string.garys), getString(R.string.meat), getString(R.string.samsClub), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.quickSteak), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.quickSteak), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByStore(getString(R.string.paperPlates), getString(R.string.toDo), getString(R.string.household), getString(R.string.samsClub), 1);
-        //getDbStatusHelper().addNewStatus(getString(R.string.paperPlates), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.paperPlates), getString(R.string.instock), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.samsClub), 2);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.samsClub), 2);
@@ -4806,7 +3113,7 @@ public class Shopping extends AppCompatActivity {
         //---------------------------------------Staples--------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.multipurposePaper), getString(R.string.truRed), getString(R.string.household), getString(R.string.staples), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.multipurposePaper), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.multipurposePaper), getString(R.string.instock), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.staples), 1);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.staples), 1);
@@ -4817,7 +3124,7 @@ public class Shopping extends AppCompatActivity {
         //---------------------------------------Woodranch--------------------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.woodranchBBQSauce), getString(R.string.pint1), getString(R.string.condiments), getString(R.string.woodranch), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.woodranchBBQSauce), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.woodranchBBQSauce), getString(R.string.instock), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.woodranch), 1);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.woodranch), 1);
@@ -4828,7 +3135,7 @@ public class Shopping extends AppCompatActivity {
         //------------------------------------Yorba Linda Feed Store--------------------------------
 
         getDbItemHelper().addNewItemByStore(getString(R.string.dogFoodDry), getString(R.string.canidaeAllLifeStages), getString(R.string.petSupplies), getString(R.string.yorbaLindaFeedStore), 0);
-        //getDbStatusHelper().addNewStatus(getString(R.string.dogFoodDry), getString(R.string.instock), getString(R.string.unchecked));
+        getDbStatusHelper().addNewStatus(getString(R.string.dogFoodDry), getString(R.string.instock), getString(R.string.unchecked));
 
         getStoreData().getStoreViewAllMap().put(getString(R.string.yorbaLindaFeedStore), 1);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.yorbaLindaFeedStore), 1);
@@ -4838,7 +3145,7 @@ public class Shopping extends AppCompatActivity {
 
         //------------------------------------------------------------------------------------------
 
-        // total store items = 234
+        // total store items = 237
 
     }
 

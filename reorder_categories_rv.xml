@@ -27,7 +27,7 @@
         android:src="@mipmap/triangle_down"
         app:layout_constraintRight_toRightOf="parent"
         android:contentDescription="@string/triangleDown"
-        android:visibility="gone" />
+        android:visibility="visible" />
 
     <ImageView
         android:id="@+id/triangleUp"
@@ -36,7 +36,7 @@
         android:src="@mipmap/triangle_up"
         app:layout_constraintRight_toRightOf="parent"
         android:contentDescription="@string/triangleUp"
-        android:visibility="gone" />
+        android:visibility="visible" />
 
     <!--Drag and Drop-->
 
@@ -61,7 +61,7 @@
         android:selectAllOnFocus="true"
         android:background="@drawable/edit_text_box_outline"
         android:inputType="number"
-        android:visibility="visible" />
+        android:visibility="gone" />
 
     <TextView
         android:layout_width="16dp"
@@ -74,6 +74,6 @@
         android:layout_marginTop="5dp"
         android:src="@mipmap/refresh_icon_white"
         android:contentDescription="@string/refreshIcon"
-        android:visibility="visible"/>
+        android:visibility="gone"/>
 
 </LinearLayout>

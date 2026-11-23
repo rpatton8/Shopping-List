@@ -18,6 +18,8 @@
 
     <color name="left_arrow_white_background">#FFFFFF</color>
 
+    <color name="left_caret_icon_background">#FFFFFF</color>
+
     <color name="minus_icon_background">#AAAAAA</color>
 
     <color name="plus_icon_background">#AAAAAA</color>
@@ -29,6 +31,8 @@
     <color name="right_arrow_blue_background">#4498C7</color>
 
     <color name="right_arrow_white_background">#FFFFFF</color>
+
+    <color name="right_caret_icon_background">#FFFFFF</color>
 
     <color name="search_icon_background">#4498C7</color>
 

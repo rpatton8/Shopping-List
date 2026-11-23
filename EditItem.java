@@ -1,5 +1,6 @@
 package ryan.android.shopping;
 
+import androidx.camera.view.PreviewView;
 import androidx.fragment.app.Fragment;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -10,6 +11,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import java.util.ArrayList;
@@ -45,9 +47,19 @@ public class EditItem extends Fragment {
     private TextView pictureDataTitle;
     private boolean pictureDataVisible;
     private boolean pictureDataExpanded;
-    private TextView pictureLabel1;
-    private EditText pictureInput1;
     private ImageView pictureFrame;
+    private PreviewView previewView;
+    private ImageView leftCaret;
+    private ImageView rightCaret;
+    private TextView cameraButton;
+    private TextView editButton;
+    private TextView takeButton;
+    private TextView cancelTake;
+    private TextView deletePicture;
+    private TextView cancelDelete;
+    private LinearLayout cameraEditButtons;
+    private LinearLayout takeCancelButtons;
+    private LinearLayout deleteCancelButtons;
     private TextView quantityLabel;
     private EditText quantityInput;
     private TextView priceLabel;
@@ -197,7 +209,7 @@ public class EditItem extends Fragment {
     }
 
     private void setStatus(Status status) {
-        this.status = status;
+        getThis().status = status;
     }
 
     private TextView getInStockLabel() {
@@ -302,28 +314,109 @@ public class EditItem extends Fragment {
         getThis().pictureDataExpanded = pictureDataExpanded;
     }
 
-    private TextView getPictureLabel1() {
-        return getThis().pictureLabel1;
-    }
-
-    private void setPictureLabel1(TextView pictureLabel1) {
-        getThis().pictureLabel1 = pictureLabel1;
-    }
-
-    private EditText getPictureInput1() {
-        return getThis().pictureInput1;
-    }
-
-    private void setPictureInput1(EditText pictureInput1) {
-        getThis().pictureInput1 = pictureInput1;
-    }
-
     private ImageView getPictureFrame() {
         return getThis().pictureFrame;
     }
 
     private void setPictureFrame(ImageView pictureFrame) {
         getThis().pictureFrame = pictureFrame;
+    }
+
+
+    private PreviewView getPreviewView() {
+        return getThis().previewView;
+    }
+
+    private void setPreviewView(PreviewView previewView) {
+        getThis().previewView = previewView;
+    }
+
+    private ImageView getLeftCaret() {
+        return getThis().leftCaret;
+    }
+
+    private void setLeftCaret(ImageView leftCaret) {
+        getThis().leftCaret = leftCaret;
+    }
+
+    private ImageView getRightCaret() {
+        return getThis().rightCaret;
+    }
+
+    private void setRightCaret(ImageView rightCaret) {
+        getThis().rightCaret = rightCaret;
+    }
+
+    private TextView getCameraButton() {
+        return getThis().cameraButton;
+    }
+
+    private void setCameraButton(TextView cameraButton) {
+        getThis().cameraButton = cameraButton;
+    }
+
+    private TextView getEditButton() {
+        return getThis().editButton;
+    }
+
+    private void setEditButton(TextView editButton) {
+        getThis().editButton = editButton;
+    }
+
+    private TextView getTakeButton() {
+        return getThis().takeButton;
+    }
+
+    private void setTakeButton(TextView takeButton) {
+        getThis().takeButton = takeButton;
+    }
+
+    private TextView getCancelTake() {
+        return getThis().cancelTake;
+    }
+
+    private void setCancelTake(TextView cancelTake) {
+        getThis().cancelTake = cancelTake;
+    }
+
+    private TextView getDeletePicture() {
+        return deletePicture;
+    }
+
+    private void setDeletePicture(TextView deletePicture) {
+        getThis().deletePicture = deletePicture;
+    }
+
+    private TextView getCancelDelete() {
+        return getThis().cancelDelete;
+    }
+
+    private void setCancelDelete(TextView cancelDelete) {
+        getThis().cancelDelete = cancelDelete;
+    }
+
+    private LinearLayout getCameraEditButtons() {
+        return getThis().cameraEditButtons;
+    }
+
+    private void setCameraEditButtons(LinearLayout cameraEditButtons) {
+        getThis().cameraEditButtons = cameraEditButtons;
+    }
+
+    private LinearLayout getTakeCancelButtons() {
+        return getThis().takeCancelButtons;
+    }
+
+    private void setTakeCancelButtons(LinearLayout takeCancelButtons) {
+        getThis().takeCancelButtons = takeCancelButtons;
+    }
+
+    private LinearLayout getDeleteCancelButtons() {
+        return getThis().deleteCancelButtons;
+    }
+
+    private void setDeleteCancelButtons(LinearLayout deleteCancelButtons) {
+        getThis().deleteCancelButtons = deleteCancelButtons;
     }
 
     private TextView getQuantityLabel() {
@@ -518,9 +611,16 @@ public class EditItem extends Fragment {
         setPictureDataVisible(true);
         setPictureDataExpanded(false);
 
-        setPictureLabel1(getView().findViewById(R.id.pictureLabel1));  // xxx
-        setPictureInput1(getView().findViewById(R.id.pictureInput1));  // xxx
         setPictureFrame(getView().findViewById(R.id.pictureFrame));
+        setPreviewView(getView().findViewById(R.id.previewView));
+        setLeftCaret(getView().findViewById(R.id.leftCaret));
+        setRightCaret(getView().findViewById(R.id.rightCaret));
+        setCameraButton(getView().findViewById(R.id.cameraButton));
+        setEditButton(getView().findViewById(R.id.editButton));
+        setTakeButton(getView().findViewById(R.id.takeButton));
+        setCancelTake(getView().findViewById(R.id.cancelTake));
+        setDeletePicture(getView().findViewById(R.id.deletePicture));
+        setCancelDelete(getView().findViewById(R.id.cancelDelete));
 
         setQuantityLabel(getView().findViewById(R.id.quantityLabel));
         setQuantityInput(getView().findViewById(R.id.quantityInput));
@@ -662,14 +762,20 @@ public class EditItem extends Fragment {
             public void onClick(View view) {
                 if (pictureDataExpanded()) {
                     setPictureDataExpanded(false);
-                    getPictureLabel1().setVisibility(View.GONE);
-                    getPictureInput1().setVisibility(View.GONE);
                     getPictureFrame().setVisibility(View.GONE);
+                    getLeftCaret().setVisibility(View.GONE);
+                    getRightCaret().setVisibility(View.GONE);
+                    getCameraEditButtons().setVisibility(View.GONE);
+                    getTakeCancelButtons().setVisibility(View.GONE);
+                    getDeleteCancelButtons().setVisibility(View.GONE);
                 } else {
                     setPictureDataExpanded(true);
-                    getPictureLabel1().setVisibility(View.VISIBLE);
-                    getPictureInput1().setVisibility(View.VISIBLE);
                     getPictureFrame().setVisibility(View.VISIBLE);
+                    getLeftCaret().setVisibility(View.VISIBLE);
+                    getRightCaret().setVisibility(View.VISIBLE);
+                    getCameraEditButtons().setVisibility(View.VISIBLE);
+                    getTakeCancelButtons().setVisibility(View.VISIBLE);
+                    getDeleteCancelButtons().setVisibility(View.VISIBLE);
                 }
             }
         });

@@ -294,6 +294,8 @@ public class ShoppingList extends Fragment {
                                 getDbStoreHelper().setStoreViews(store, numItemsViewAll, (numItemsInStock + 1), (numItemsNeeded - 1), numItemsPaused);
                                 getShopping().updateStoreData();
 
+                                getShoppingListAdapter().notifyDataSetChanged();
+
                                 getShopping().setShoppingListViewState(getShoppingListRecyclerView().getLayoutManager().onSaveInstanceState());
                                 getShopping().loadFragment(new ShoppingList());
                             }

@@ -64,6 +64,7 @@
     <string name="contractStores">Contract Stores</string>
     <string name="copyright">© Ryan P 2025</string>
     <string name="defaultSortBy">Default Sort By</string>
+    <string name="deleteCap">DELETE</string>
     <string name="dragAndDrop">Drag and Drop</string>
     <string name="dragAndDropEmojis">Drag and Drop Emojis</string>
     <string name="edit">Edit</string>
@@ -102,8 +103,7 @@
     <string name="itemsLabel">Items</string>
     <string name="itemName">Item Name</string>
     <string name="largeName">Large Name</string>
-    <string name="loadSampleData1">Load Sample Data 1</string>
-    <string name="loadSampleData2">Load Sample Data 2</string>
+    <string name="loadSampleData">Load Sample Data</string>
     <string name="location">Location: </string>
     <string name="message">Message</string>
     <string name="message2">Message 2</string>
@@ -185,6 +185,7 @@
     <string name="viewNeeded">View Needed</string>
     <string name="viewPaused">View Paused</string>
     <string name="wantToClear">Are you sure you want to clear items from your shopping list?</string>
+    <string name="wantToDelete">Are you sure you want to delete?</string>
     <string name="wantToRemove">Are you sure you want to remove?</string>
     <string name="withNumbers">With Numbers</string>
     <string name="yes">YES</string>
@@ -561,6 +562,9 @@
     <string name="cottonSwabs">Cotton Swabs</string>
     <string name="qTips">Q-Tips</string>
 
+    <string name="creamCheeseSpread">Cream Cheese Spread</string>
+    <!--<string name="lucerne">Lucerne</string>-->
+
     <string name="crescentRolls">Crescent Rolls</string>
     <string name="signatureSelect">Signature Select</string>
 
@@ -774,6 +778,9 @@
     <string name="magnesium">Magnesium</string>
     <string name="natureMade400mg">Nature Made 400mg</string>
 
+    <string name="mandarinOrangeChicken">Mandarin Orange Chicken</string>
+    <!--<string name="traderJoes">Trader Joe\'s</string>-->
+
     <string name="mapleSyrup">Maple Syrup</string>
     <string name="pearlMilling">Pearl Milling</string>
 
@@ -884,6 +891,9 @@
 
     <string name="pieFilling">Pie Filling</string>
     <string name="jelloChocFudge">Jell-O Choc. Fudge</string>
+
+    <string name="plainBagels">Plain Bagels</string>
+    <string name="thomas">Thomas</string>
 
     <string name="poopBags">Poop Bags</string>
     <string name="amazonBasics">Amazon Basics</string>
