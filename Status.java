@@ -32,10 +32,10 @@ class Status {
 
         if (status.equals(getContext().getString(R.string.instock))) {
             setAsInStock();
-        } else if (status.equals(getContext().getString(R.string.needed))) {
-            setAsNeeded();
         } else if (status.equals(getContext().getString(R.string.paused))) {
             setAsPaused();
+        } else if (status.equals(getContext().getString(R.string.needed))) {
+            setAsNeeded();
         }
 
         if (checked.equals(getContext().getString(R.string.checked))) {

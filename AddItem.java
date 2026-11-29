@@ -36,11 +36,11 @@ public class AddItem extends Fragment {
     private EditText itemStoreInput;
     private Status status;
     private TextView inStockLabel;
-    private TextView neededLabel;
     private TextView pausedLabel;
+    private TextView neededLabel;
     private boolean isInStock;
-    private boolean isNeeded;
     private boolean isPaused;
+    private boolean isNeeded;
     private TextView optionalDataTitle;
     private boolean optionalDataVisible;
     private boolean optionalDataExpanded;
@@ -52,8 +52,6 @@ public class AddItem extends Fragment {
     private EditText locationInput;
     private TextView noteLabel;
     private EditText noteInput;
-    private Button addItemButton;
-    private Button cancelButton;
     private TextView pictureDataTitle;
     private boolean pictureDataVisible;
     private boolean pictureDataExpanded;
@@ -70,6 +68,8 @@ public class AddItem extends Fragment {
     private LinearLayout cameraEditButtons;
     private LinearLayout takeCancelButtons;
     private LinearLayout deleteCancelButtons;
+    private Button addItemButton;
+    private Button cancelButton;
 
     private Spinner categorySpinner;
     private ArrayList<String> categorySpinnerData;
@@ -188,22 +188,6 @@ public class AddItem extends Fragment {
         getThis().itemBrandTypeInput = itemBrandTypeInput;
     }
 
-    private Spinner getCategorySpinner() {
-        return getThis().categorySpinner;
-    }
-
-    private void setCategorySpinner(Spinner categorySpinner) {
-        getThis().categorySpinner = categorySpinner;
-    }
-
-    private Spinner getStoreSpinner() {
-        return getThis().storeSpinner;
-    }
-
-    private void setStoreSpinner(Spinner storeSpinner) {
-        getThis().storeSpinner = storeSpinner;
-    }
-
     private EditText getItemCategoryInput() {
         return getThis().itemCategoryInput;
     }
@@ -236,14 +220,6 @@ public class AddItem extends Fragment {
         getThis().inStockLabel = inStockLabel;
     }
 
-    private TextView getNeededLabel() {
-        return getThis().neededLabel;
-    }
-
-    private void setNeededLabel(TextView neededLabel) {
-        getThis().neededLabel = neededLabel;
-    }
-
     private TextView getPausedLabel() {
         return getThis().pausedLabel;
     }
@@ -252,34 +228,42 @@ public class AddItem extends Fragment {
         getThis().pausedLabel = pausedLabel;
     }
 
-    private boolean isInStock() {
-        return getThis().isInStock;
+    private TextView getNeededLabel() {
+        return getThis().neededLabel;
     }
 
-    private boolean isNeeded() {
-        return getThis().isNeeded;
+    private void setNeededLabel(TextView neededLabel) {
+        getThis().neededLabel = neededLabel;
+    }
+
+    private boolean isInStock() {
+        return getThis().isInStock;
     }
 
     private boolean isPaused() {
         return getThis().isPaused;
     }
 
-    private void setAsInStock() {
-        getThis().isInStock = true;
-        getThis().isNeeded = false;
-        getThis().isPaused = false;
+    private boolean isNeeded() {
+        return getThis().isNeeded;
     }
 
-    private void setAsNeeded() {
-        getThis().isInStock = false;
-        getThis().isNeeded = true;
+    private void setAsInStock() {
+        getThis().isInStock = true;
         getThis().isPaused = false;
+        getThis().isNeeded = false;
     }
 
     private void setAsPaused() {
         getThis().isInStock = false;
-        getThis().isNeeded = false;
         getThis().isPaused = true;
+        getThis().isNeeded = false;
+    }
+
+    private void setAsNeeded() {
+        getThis().isInStock = false;
+        getThis().isPaused = false;
+        getThis().isNeeded = true;
     }
 
     private TextView getOptionalDataTitle() {
@@ -304,6 +288,70 @@ public class AddItem extends Fragment {
 
     private void setOptionalDataExpanded(boolean optionalDataExpanded) {
         getThis().optionalDataExpanded = optionalDataExpanded;
+    }
+
+    private TextView getQuantityLabel() {
+        return getThis().quantityLabel;
+    }
+
+    private void setQuantityLabel(TextView quantityLabel) {
+        getThis().quantityLabel = quantityLabel;
+    }
+
+    private EditText getQuantityInput() {
+        return getThis().quantityInput;
+    }
+
+    private void setQuantityInput(EditText quantityInput) {
+        getThis().quantityInput = quantityInput;
+    }
+
+    private TextView getPriceLabel() {
+        return getThis().priceLabel;
+    }
+
+    private void setPriceLabel(TextView priceLabel) {
+        getThis().priceLabel = priceLabel;
+    }
+
+    private EditText getPriceInput() {
+        return getThis().priceInput;
+    }
+
+    private void setPriceInput(EditText priceInput) {
+        getThis().priceInput = priceInput;
+    }
+
+    private TextView getLocationLabel() {
+        return getThis().locationLabel;
+    }
+
+    private void setLocationLabel(TextView locationLabel) {
+        getThis().locationLabel = locationLabel;
+    }
+
+    private EditText getLocationInput() {
+        return getThis().locationInput;
+    }
+
+    private void setLocationInput(EditText locationInput) {
+        getThis().locationInput = locationInput;
+    }
+
+    private TextView getNoteLabel() {
+        return getThis().noteLabel;
+    }
+
+    private void setNoteLabel(TextView noteLabel) {
+        getThis().noteLabel = noteLabel;
+    }
+
+    private EditText getNoteInput() {
+        return getThis().noteInput;
+    }
+
+    private void setNoteInput(EditText noteInput) {
+        getThis().noteInput = noteInput;
     }
 
     private TextView getPictureDataTitle() {
@@ -434,70 +482,6 @@ public class AddItem extends Fragment {
         getThis().deleteCancelButtons = deleteCancelButtons;
     }
 
-    private TextView getQuantityLabel() {
-        return getThis().quantityLabel;
-    }
-
-    private void setQuantityLabel(TextView quantityLabel) {
-        getThis().quantityLabel = quantityLabel;
-    }
-
-    private EditText getQuantityInput() {
-        return getThis().quantityInput;
-    }
-
-    private void setQuantityInput(EditText quantityInput) {
-        getThis().quantityInput = quantityInput;
-    }
-
-    private TextView getPriceLabel() {
-        return getThis().priceLabel;
-    }
-
-    private void setPriceLabel(TextView priceLabel) {
-        getThis().priceLabel = priceLabel;
-    }
-
-    private EditText getPriceInput() {
-        return getThis().priceInput;
-    }
-
-    private void setPriceInput(EditText priceInput) {
-        getThis().priceInput = priceInput;
-    }
-
-    private TextView getLocationLabel() {
-        return getThis().locationLabel;
-    }
-
-    private void setLocationLabel(TextView locationLabel) {
-        getThis().locationLabel = locationLabel;
-    }
-
-    private EditText getLocationInput() {
-        return getThis().locationInput;
-    }
-
-    private void setLocationInput(EditText locationInput) {
-        getThis().locationInput = locationInput;
-    }
-
-    private TextView getNoteLabel() {
-        return getThis().noteLabel;
-    }
-
-    private void setNoteLabel(TextView noteLabel) {
-        getThis().noteLabel = noteLabel;
-    }
-
-    private EditText getNoteInput() {
-        return getThis().noteInput;
-    }
-
-    private void setNoteInput(EditText noteInput) {
-        getThis().noteInput = noteInput;
-    }
-
     private Button getAddItemButton() {
         return getThis().addItemButton;
     }
@@ -514,6 +498,14 @@ public class AddItem extends Fragment {
         getThis().cancelButton = cancelButton;
     }
 
+    private Spinner getCategorySpinner() {
+        return getThis().categorySpinner;
+    }
+
+    private void setCategorySpinner(Spinner categorySpinner) {
+        getThis().categorySpinner = categorySpinner;
+    }
+
     private ArrayList<String> getCategorySpinnerData() {
         return getThis().categorySpinnerData;
     }
@@ -528,6 +520,14 @@ public class AddItem extends Fragment {
 
     private void setCategorySpinnerAdapter(ArrayAdapter<String> categorySpinnerAdapter) {
         getThis().categorySpinnerAdapter = categorySpinnerAdapter;
+    }
+
+    private Spinner getStoreSpinner() {
+        return getThis().storeSpinner;
+    }
+
+    private void setStoreSpinner(Spinner storeSpinner) {
+        getThis().storeSpinner = storeSpinner;
     }
 
     private ArrayList<String> getStoreSpinnerData() {
@@ -571,8 +571,8 @@ public class AddItem extends Fragment {
         getItemStoreInput().setText(getString(R.string.emptyString));
 
         setInStockLabel(getView().findViewById(R.id.inStockLabel));
-        setNeededLabel(getView().findViewById(R.id.neededLabel));
         setPausedLabel(getView().findViewById(R.id.pausedLabel));
+        setNeededLabel(getView().findViewById(R.id.neededLabel));
 
         setOptionalDataTitle(getView().findViewById(R.id.optionalDataTitle));
         setOptionalDataVisible(true);
@@ -591,6 +591,9 @@ public class AddItem extends Fragment {
         setCancelTake(getView().findViewById(R.id.cancelTake));
         setDeletePicture(getView().findViewById(R.id.deletePicture));
         setCancelDelete(getView().findViewById(R.id.cancelDelete));
+        setCameraEditButtons(getView().findViewById(R.id.cameraEditButtons));
+        setTakeCancelButtons(getView().findViewById(R.id.takeCancelButtons));
+        setDeleteCancelButtons(getView().findViewById(R.id.deleteCancelButtons));
 
         setQuantityLabel(getView().findViewById(R.id.quantityLabel));
         setQuantityInput(getView().findViewById(R.id.quantityInput));
@@ -720,8 +723,8 @@ public class AddItem extends Fragment {
                     getLeftCaret().setVisibility(View.VISIBLE);
                     getRightCaret().setVisibility(View.VISIBLE);
                     getCameraEditButtons().setVisibility(View.VISIBLE);
-                    getTakeCancelButtons().setVisibility(View.VISIBLE);
-                    getDeleteCancelButtons().setVisibility(View.VISIBLE);
+                    getTakeCancelButtons().setVisibility(View.GONE);
+                    getDeleteCancelButtons().setVisibility(View.GONE);
                 }
             }
         });
@@ -733,7 +736,7 @@ public class AddItem extends Fragment {
                 getDeleteCancelButtons().setVisibility(View.GONE);
                 getPictureFrame().setVisibility(View.GONE);
                 getPreviewView().setVisibility(View.VISIBLE);
-                getShopping().startCamera();
+                //getShopping().startCamera();
             }
         });
 
@@ -750,7 +753,7 @@ public class AddItem extends Fragment {
                 getCameraEditButtons().setVisibility(View.VISIBLE);
                 getTakeCancelButtons().setVisibility(View.GONE);
                 getDeleteCancelButtons().setVisibility(View.GONE);
-                getShopping().takePhoto();
+                //getShopping().takePhoto();
             }
         });
 
@@ -759,15 +762,18 @@ public class AddItem extends Fragment {
                 getCameraEditButtons().setVisibility(View.VISIBLE);
                 getTakeCancelButtons().setVisibility(View.GONE);
                 getDeleteCancelButtons().setVisibility(View.GONE);
-                getShopping().closeCamera();
+                //getShopping().closeCamera();
             }
         });
 
         getDeletePicture().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
+                getCameraEditButtons().setVisibility(View.VISIBLE);
+                getTakeCancelButtons().setVisibility(View.GONE);
+                getDeleteCancelButtons().setVisibility(View.GONE);
                 //xxx
-                setAlertDialog2Message(alertDialog2View.findViewById(R.id.alertDialog2Message));
-                getAlertDialog2Message().setText(R.string.wantToClear);
+                //setAlertDialog2Message(alertDialog2View.findViewById(R.id.alertDialog2Message));
+                //getAlertDialog2Message().setText(R.string.wantToClear);
             }
         });
 

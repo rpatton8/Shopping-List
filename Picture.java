@@ -30,4 +30,8 @@ class Picture {
         getThis().pictureURI = pictureURI;
     }
 
+    public String toString() {
+        return getPictureName();
+    }
+
 }

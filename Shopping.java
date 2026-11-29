@@ -90,12 +90,17 @@ public class Shopping extends AppCompatActivity {
     private Item itemInPictureDialog;
     private ImageCapture imageCapture;
     private PreviewView previewView;
+    private ImageView leftCaret;
+    private ImageView rightCaret;
     private TextView cameraButton;
     private TextView editButton;
     private TextView takeButton;
-    private TextView cancelButton;
+    private TextView cancelTake;
+    private TextView deletePicture;
+    private TextView cancelDelete;
     private LinearLayout cameraEditButtons;
     private LinearLayout takeCancelButtons;
+    private LinearLayout deleteCancelButtons;
     private LifecycleCameraController cameraController;
 
     private String inventorySortBy;
@@ -671,36 +676,52 @@ public class Shopping extends AppCompatActivity {
         getThis().pictureDialogView = pictureDialogView;
     }
 
-    public TextView getPictureDialogTitle() {
+    private TextView getPictureDialogTitle() {
         return getThis().pictureDialogTitle;
     }
 
-    public void setPictureDialogTitle(TextView pictureDialogTitle) {
+    private void setPictureDialogTitle(TextView pictureDialogTitle) {
         getThis().pictureDialogTitle = pictureDialogTitle;
     }
 
-    public ImageView getPictureDialogImage() {
+    private ImageView getPictureDialogImage() {
         return getThis().pictureDialogImage;
     }
 
-    public void setPictureDialogImage(ImageView pictureDialogImage) {
+    private void setPictureDialogImage(ImageView pictureDialogImage) {
         getThis().pictureDialogImage = pictureDialogImage;
     }
 
-    public ImageCapture getImageCapture() {
+    private ImageCapture getImageCapture() {
         return getThis().imageCapture;
     }
 
-    public void setImageCapture(ImageCapture imageCapture) {
+    private void setImageCapture(ImageCapture imageCapture) {
         getThis().imageCapture = imageCapture;
     }
 
-    public PreviewView getPreviewView() {
+    private PreviewView getPreviewView() {
         return getThis().previewView;
     }
 
-    public void setPreviewView(PreviewView previewView) {
+    private void setPreviewView(PreviewView previewView) {
         getThis().previewView = previewView;
+    }
+
+    private ImageView getLeftCaret() {
+        return getThis().leftCaret;
+    }
+
+    private void setLeftCaret(ImageView leftCaret) {
+        getThis().leftCaret = leftCaret;
+    }
+
+    private ImageView getRightCaret() {
+        return getThis().rightCaret;
+    }
+
+    private void setRightCaret(ImageView rightCaret) {
+        getThis().rightCaret = rightCaret;
     }
 
     private TextView getCameraButton() {
@@ -727,12 +748,28 @@ public class Shopping extends AppCompatActivity {
         getThis().takeButton = takeButton;
     }
 
-    private TextView getCancelButton() {
-        return getThis().cancelButton;
+    private TextView getCancelTake() {
+        return getThis().cancelTake;
     }
 
-    private void setCancelButton(TextView cancelButton) {
-        getThis().cancelButton = cancelButton;
+    private void setCancelTake(TextView cancelTake) {
+        getThis().cancelTake = cancelTake;
+    }
+
+    private TextView getDeletePicture() {
+        return getThis().deletePicture;
+    }
+
+    private void setDeletePicture(TextView deletePicture) {
+        getThis().deletePicture = deletePicture;
+    }
+
+    private TextView getCancelDelete() {
+        return getThis().cancelDelete;
+    }
+
+    private void setCancelDelete(TextView cancelDelete) {
+        getThis().cancelDelete = cancelDelete;
     }
 
     private LinearLayout getCameraEditButtons() {
@@ -749,6 +786,14 @@ public class Shopping extends AppCompatActivity {
 
     private void setTakeCancelButtons(LinearLayout takeCancelButtons) {
         getThis().takeCancelButtons = takeCancelButtons;
+    }
+
+    private LinearLayout getDeleteCancelButtons() {
+        return getThis().deleteCancelButtons;
+    }
+
+    private void setDeleteCancelButtons(LinearLayout deleteCancelButtons) {
+        getThis().deleteCancelButtons = deleteCancelButtons;
     }
 
     public LifecycleCameraController getCameraController() {
@@ -1028,14 +1073,75 @@ public class Shopping extends AppCompatActivity {
         }
 
         setPreviewView(getPictureDialogView().findViewById(R.id.previewView));
+        setLeftCaret(getPictureDialogView().findViewById(R.id.leftCaret));
+        setRightCaret(getPictureDialogView().findViewById(R.id.rightCaret));
         setCameraButton(getPictureDialogView().findViewById(R.id.cameraButton));
         setEditButton(getPictureDialogView().findViewById(R.id.editButton));
         setTakeButton(getPictureDialogView().findViewById(R.id.takeButton));
-        setCancelButton(getPictureDialogView().findViewById(R.id.cancelButton));
+        setCancelTake(getPictureDialogView().findViewById(R.id.cancelTake));
+        setDeletePicture(getPictureDialogView().findViewById(R.id.deletePicture));
+        setCancelDelete(getPictureDialogView().findViewById(R.id.cancelDelete));
         setCameraEditButtons(getPictureDialogView().findViewById(R.id.cameraEditButtons));
         setTakeCancelButtons(getPictureDialogView().findViewById(R.id.takeCancelButtons));
+        setDeleteCancelButtons(getPictureDialogView().findViewById(R.id.deleteCancelButtons));
 
         getCameraButton().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getCameraEditButtons().setVisibility(View.GONE);
+                getTakeCancelButtons().setVisibility(View.VISIBLE);
+                getDeleteCancelButtons().setVisibility(View.GONE);
+                getPictureDialogImage().setVisibility(View.GONE);
+                getPreviewView().setVisibility(View.VISIBLE);
+                startCamera();
+            }
+        });
+
+        getEditButton().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getCameraEditButtons().setVisibility(View.GONE);
+                getTakeCancelButtons().setVisibility(View.GONE);
+                getDeleteCancelButtons().setVisibility(View.VISIBLE);
+            }
+        });
+
+        getTakeButton().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getCameraEditButtons().setVisibility(View.VISIBLE);
+                getTakeCancelButtons().setVisibility(View.GONE);
+                getDeleteCancelButtons().setVisibility(View.GONE);
+                //getShopping().takePhoto();
+            }
+        });
+
+        getCancelTake().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getCameraEditButtons().setVisibility(View.VISIBLE);
+                getTakeCancelButtons().setVisibility(View.GONE);
+                getDeleteCancelButtons().setVisibility(View.GONE);
+                closeCamera();
+            }
+        });
+
+        getDeletePicture().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getCameraEditButtons().setVisibility(View.VISIBLE);
+                getTakeCancelButtons().setVisibility(View.GONE);
+                getDeleteCancelButtons().setVisibility(View.GONE);
+                //xxx
+                //setAlertDialog2Message(alertDialog2View.findViewById(R.id.alertDialog2Message));
+                //getAlertDialog2Message().setText(R.string.wantToClear);
+            }
+        });
+
+        getCancelDelete().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getCameraEditButtons().setVisibility(View.VISIBLE);
+                getTakeCancelButtons().setVisibility(View.GONE);
+                getDeleteCancelButtons().setVisibility(View.GONE);
+            }
+        });
+
+        /*getCameraButton().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 getCameraEditButtons().setVisibility(View.GONE);
                 getTakeCancelButtons().setVisibility(View.VISIBLE);
@@ -1065,16 +1171,11 @@ public class Shopping extends AppCompatActivity {
 
         getEditButton().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                setEditItemInPictureDialog(true);
-                setEditItemInInventory(false);
-                setEditItemInSearchResults(false);
-                setEditItemInIndividualCategories(false);
-                setEditItemInIndividualStores(false);
-                setEditItemInShoppingList(false);
-                getPictureDialog().dismiss();
-                loadFragment(new EditItem());
+                getCameraEditButtons().setVisibility(View.GONE);
+                getTakeCancelButtons().setVisibility(View.GONE);
+                getDeleteCancelButtons().setVisibility(View.VISIBLE);
             }
-        });
+        });*/
 
         getPictureDialogView().setOnClickListener(new View.OnClickListener() {
 

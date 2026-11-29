@@ -1103,7 +1103,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             Category thisCategory = getItemData().getCategoryMap().get(getCategory());
             if (thisCategory == null) return;
 
-            if (thisCategory.getCategoryItemsList().size() == 0) {
+            if (thisCategory.getCategoryItemsList().isEmpty()) {
                 System.out.println("Category List is Empty");
                 getNoItems().setVisibility(View.VISIBLE);
             } else {
@@ -1112,24 +1112,41 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
 
             if (id == getCategoryTitleText().getId() || id == getSortByCategoryRvLayout().getId()) {
+                System.out.println("Category is " + thisCategory);
                 if (thisCategory.categoryIsExpanded()) {
                     contractTitle();
                     thisCategory.setCategoryAsContracted();
+                    //getNoItems().setVisibility(View.GONE);
                 } else if (thisCategory.categoryIsContracted()) {
                     expandTitle();
                     thisCategory.setCategoryAsExpanded();
-                    if (thisCategory.getCategoryItemsList().size() == 0) {
+                    /*if (thisCategory.getCategoryItemsList().isEmpty()) {
                         getNoItems().setVisibility(View.VISIBLE);
+                    } else {
+                        getNoItems().setVisibility(View.GONE);
+                    }*/
+                    if (getShopping().getCategoryData().getCategoryViewAllMap().get(getCategory()).equals(0)) {
+                        getNoItems().setVisibility(View.VISIBLE);
+                    } else {
+                        getNoItems().setVisibility(View.GONE);
                     }
                 }
             } else if (id == getMinusIconLeft().getId() || id == getMinusIconRight().getId()) {
                 contractTitle();
                 thisCategory.setCategoryAsContracted();
+                //getNoItems().setVisibility(View.GONE);
             } else if (id == getPlusIconLeft().getId() || id == getPlusIconRight().getId()) {
                 expandTitle();
                 thisCategory.setCategoryAsExpanded();
-                if (thisCategory.getCategoryItemsList().size() == 0) {
+                /*if (thisCategory.getCategoryItemsList().isEmpty()) {
                     getNoItems().setVisibility(View.VISIBLE);
+                } else {
+                    getNoItems().setVisibility(View.GONE);
+                }*/
+                if (getShopping().getCategoryData().getCategoryViewAllMap().get(getCategory()).equals(0)) {
+                    getNoItems().setVisibility(View.VISIBLE);
+                } else {
+                    getNoItems().setVisibility(View.GONE);
                 }
             }
 
@@ -1137,19 +1154,21 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
 
         private void expandTitle() {
+            System.out.println("Expand Title");
             getMinusIconLeft().setVisibility(View.VISIBLE);
             getMinusIconRight().setVisibility(View.VISIBLE);
             getPlusIconLeft().setVisibility(View.GONE);
             getPlusIconRight().setVisibility(View.GONE);
-            getNoItems().setVisibility(View.VISIBLE);
+            //getNoItems().setVisibility(View.VISIBLE);
         }
 
         private void contractTitle() {
+            System.out.println("Contract Title");
             getMinusIconLeft().setVisibility(View.GONE);
             getMinusIconRight().setVisibility(View.GONE);
             getPlusIconLeft().setVisibility(View.VISIBLE);
             getPlusIconRight().setVisibility(View.VISIBLE);
-            getNoItems().setVisibility(View.GONE);
+            //getNoItems().setVisibility(View.GONE);
         }
     }
 

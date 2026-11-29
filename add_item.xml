@@ -283,7 +283,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="16dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="4dp"
                 android:background="@android:color/holo_blue_dark"/>
 
             <TextView
@@ -298,8 +298,8 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:translationX="36dp" >
 
                 <ImageView
                     android:id="@+id/leftCaret"
@@ -354,17 +354,21 @@
 
             </LinearLayout>
 
-            <TextView
+            <!--<TextView
                 android:layout_width="match_parent"
-                android:layout_height="6dp" />
+                android:layout_height="6dp" />-->
 
             <LinearLayout
                 android:id="@+id/cameraEditButtons"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center"
-                android:visibility="visible" >
+                android:visibility="visible"
+                android:translationX="36dp" >
+
+                <TextView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp" />
 
                 <TextView
                     android:id="@+id/cameraButton"
@@ -378,7 +382,7 @@
                     android:paddingBottom="5dp" />
 
                 <TextView
-                    android:layout_width="30dp"
+                    android:layout_width="90dp"
                     android:layout_height="30dp" />
 
                 <TextView
@@ -399,7 +403,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:visibility="gone">
+                android:visibility="gone"
+                android:translationX="36dp" >
 
                 <TextView
                     android:layout_width="30dp"
@@ -438,7 +443,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:visibility="gone">
+                android:visibility="gone"
+                android:translationX="36dp">
 
                 <TextView
                     android:layout_width="30dp"
@@ -456,7 +462,7 @@
                     android:paddingBottom="5dp" />
 
                 <TextView
-                    android:layout_width="90dp"
+                    android:layout_width="64dp"
                     android:layout_height="30dp" />
 
                 <TextView
@@ -471,6 +477,10 @@
                     android:paddingBottom="5dp" />
 
             </LinearLayout>
+
+            <!--<TextView
+                android:layout_width="match_parent"
+                android:layout_height="6dp" />-->
 
             <TextView
                 android:layout_width="match_parent"
