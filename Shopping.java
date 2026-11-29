@@ -1066,8 +1066,8 @@ public class Shopping extends AppCompatActivity {
         getPictureDialogTitle().setText(item.getItemName());
 
         setPictureDialogImage(getPictureDialogView().findViewById(R.id.pictureDialogImage));
-        if (item.getItemPicture() != null && item.getItemPicture().getURI() != null) {
-            getPictureDialogImage().setImageURI(Uri.parse(item.getItemPicture().getURI()));
+        if (item.getPictures().get(0) != null && item.getPictures().get(0).getURI() != null) {
+            getPictureDialogImage().setImageURI(Uri.parse(item.getPictures().get(0).getURI()));
         } else {
             getPictureDialogImage().setImageResource(R.drawable.no_image);
         }
@@ -1141,42 +1141,6 @@ public class Shopping extends AppCompatActivity {
             }
         });
 
-        /*getCameraButton().setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                getCameraEditButtons().setVisibility(View.GONE);
-                getTakeCancelButtons().setVisibility(View.VISIBLE);
-                getPictureDialogImage().setVisibility(View.GONE);
-                getPreviewView().setVisibility(View.VISIBLE);
-                startCamera();
-            }
-        });
-
-        getTakeButton().setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                getTakeCancelButtons().setVisibility(View.GONE);
-                getCameraEditButtons().setVisibility(View.VISIBLE);
-                takePhoto(item);
-            }
-        });
-
-        getCancelButton().setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                getTakeCancelButtons().setVisibility(View.GONE);
-                getCameraEditButtons().setVisibility(View.VISIBLE);
-                getPreviewView().setVisibility(View.GONE);
-                getPictureDialogImage().setVisibility(View.VISIBLE);
-                closeCamera();
-            }
-        });
-
-        getEditButton().setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                getCameraEditButtons().setVisibility(View.GONE);
-                getTakeCancelButtons().setVisibility(View.GONE);
-                getDeleteCancelButtons().setVisibility(View.VISIBLE);
-            }
-        });*/
-
         getPictureDialogView().setOnClickListener(new View.OnClickListener() {
 
             private final long doubleClickTimeout = 350;
@@ -1236,7 +1200,7 @@ public class Shopping extends AppCompatActivity {
                     getPictureDialogImage().setVisibility(View.VISIBLE);
                     getPreviewView().setVisibility(View.GONE);
                     Picture picture = new Picture(itemName, savedUri.toString());
-                    item.setItemPicture(picture);
+                    item.getPictures().add(picture);
                     getDbPictureHelper().addNewPictureData(itemName, savedUri.toString());
                 }
                 System.out.println("Image Saved");

@@ -122,6 +122,11 @@ class ItemData {
         }
     }
 
+    void updateOptionalData(OptionalData optionalData) {
+        HashMap<String, OptionalData> optionalDataMap = optionalData.getOptionalDataMap();
+
+    }
+
     void updatePictures(PictureData pictureData) {
         HashMap<String, Picture> pictureMap = pictureData.getPictureMap();
         for(int i = 0; i < getItemsAZ().size(); i++) {

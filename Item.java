@@ -1,6 +1,7 @@
 package ryan.android.shopping;
 
 import android.content.Context;
+import java.util.ArrayList;
 
 class Item implements Comparable<Item> {
 
@@ -12,7 +13,8 @@ class Item implements Comparable<Item> {
     private Category category;
     private Store store;
     private Status status;
-    private Picture picture;
+    private Optional optional;
+    private ArrayList<Picture> pictures;
     private int categoryOrder;
     private int storeOrder;
 
@@ -85,12 +87,12 @@ class Item implements Comparable<Item> {
         getThis().status = status;
     }
 
-    public Picture getItemPicture() {
-        return getThis().picture;
+    ArrayList<Picture> getPictures() {
+        return getThis().pictures;
     }
 
-    public void setItemPicture(Picture picture) {
-        getThis().picture = picture;
+    void setPictures(ArrayList<Picture> pictures) {
+        getThis().pictures = pictures;
     }
 
     int getCategoryOrder() {
