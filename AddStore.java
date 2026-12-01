@@ -104,6 +104,13 @@ public class AddStore extends Fragment {
                     return;
                 }
 
+                for (int i = 0; i < getStoreData().getStoreList().size(); i++) {
+                    if (getStoreData().getStoreList().get(i).equals(storeName)) {
+                        getShopping().showAlertDialog(getString(R.string.addStore), getString(R.string.storeAlreadyExists), getString(R.string.ok));
+                        return;
+                    }
+                }
+
                 int numStores = getStoreData().getStoreList().size();
                 getDbStoreHelper().addNewStore(storeName, numStores);
                 getShopping().updateStoreData();

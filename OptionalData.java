@@ -6,10 +6,11 @@ import java.util.HashMap;
 class OptionalData {
 
     private Context context;
-    HashMap<String, OptionalData> optionalDataMap;
+    private HashMap<String, Optional> optionalMap;
 
     OptionalData(Context context) {
         setContext(context);
+        setOptionalMap(new HashMap<>());
     }
 
     private OptionalData getThis() {
@@ -24,19 +25,17 @@ class OptionalData {
         getThis().context = context;
     }
 
-    public HashMap<String, OptionalData> getOptionalDataMap() {
-        return getThis().optionalDataMap;
+    public HashMap<String, Optional> getOptionalMap() {
+        return getThis().optionalMap;
     }
 
-    public void setOptionalDataMap(HashMap<String, OptionalData> optionalDataMap) {
-        getThis().optionalDataMap = optionalDataMap;
+    public void setOptionalMap(HashMap<String, Optional> optionalMap) {
+        getThis().optionalMap = optionalMap;
     }
 
     void readOptionalData(String itemName, String quantity, String price, String location, String note)  {
-
-        //get item with itemName and store function variables in the item objevt
-
-
+        Optional optional = new Optional(itemName, quantity, price, location, note);
+        getOptionalMap().put(itemName, optional);
     }
 
 }

@@ -260,18 +260,6 @@ public class Shopping extends AppCompatActivity {
         getDbStoreHelper().readStoreData(getStoreData());
     }
 
-    private PictureData getPictureData() {
-        return getThis().pictureData;
-    }
-
-    private void setPictureData(PictureData pictureData) {
-        getThis().pictureData = pictureData;
-    }
-
-    void updatePictureData() {
-        getDbPictureHelper().readPictureData(getPictureData());
-    }
-
     private OptionalData getOptionalData() {
         return getThis().optionalData;
     }
@@ -282,6 +270,18 @@ public class Shopping extends AppCompatActivity {
 
     void updateOptionalData() {
         getDbOptionalDataHelper().readOptionalData(getOptionalData());
+    }
+
+    private PictureData getPictureData() {
+        return getThis().pictureData;
+    }
+
+    private void setPictureData(PictureData pictureData) {
+        getThis().pictureData = pictureData;
+    }
+
+    void updatePictureData() {
+        getDbPictureHelper().readPictureData(getPictureData());
     }
 
     private DBItemHelper getDbItemHelper() {
@@ -1066,8 +1066,8 @@ public class Shopping extends AppCompatActivity {
         getPictureDialogTitle().setText(item.getItemName());
 
         setPictureDialogImage(getPictureDialogView().findViewById(R.id.pictureDialogImage));
-        if (item.getPictures().get(0) != null && item.getPictures().get(0).getURI() != null) {
-            getPictureDialogImage().setImageURI(Uri.parse(item.getPictures().get(0).getURI()));
+        if (item.getPicture() != null && item.getPicture().getURI() != null) {
+            getPictureDialogImage().setImageURI(Uri.parse(item.getPicture().getURI()));
         } else {
             getPictureDialogImage().setImageResource(R.drawable.no_image);
         }
@@ -1200,7 +1200,8 @@ public class Shopping extends AppCompatActivity {
                     getPictureDialogImage().setVisibility(View.VISIBLE);
                     getPreviewView().setVisibility(View.GONE);
                     Picture picture = new Picture(itemName, savedUri.toString());
-                    item.getPictures().add(picture);
+                    //item.getPictures().add(picture);
+                    item.setPicture(picture);
                     getDbPictureHelper().addNewPictureData(itemName, savedUri.toString());
                 }
                 System.out.println("Image Saved");
@@ -1270,6 +1271,7 @@ public class Shopping extends AppCompatActivity {
         getDbPictureHelper().readPictureData(getPictureData());
         getItemData().updatePictures(getPictureData());
         getDbOptionalDataHelper().readOptionalData(getOptionalData());
+        getItemData().updateOptionals(getOptionalData());
 
         setItemIsSelectedInInventory(false);
         setItemIsSelectedInSearchResults(false);

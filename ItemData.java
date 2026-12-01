@@ -112,27 +112,28 @@ class ItemData {
 
     void updateStatuses(StatusData statusData) {
         HashMap<String, Status> statusMap = statusData.getStatusMap();
-        for(int i = 0; i < getItemsAZ().size(); i++) {
+        for (int i = 0; i < getItemsAZ().size(); i++) {
             Item item = getItemsAZ().get(i);
             Status status = statusMap.get(item.getItemName());
-            if (status == null) {
-                status = new Status(item.getItemName(), getContext().getString(R.string.instock), getContext().getString(R.string.unchecked), getContext());
-            }
-            item.setStatus(status);
+            if (status != null) item.setStatus(status);
         }
     }
 
-    void updateOptionalData(OptionalData optionalData) {
-        HashMap<String, OptionalData> optionalDataMap = optionalData.getOptionalDataMap();
-
+    void updateOptionals(OptionalData optionalData) {
+        HashMap<String, Optional> optionalMap = optionalData.getOptionalMap();
+        for (int i = 0; i < getItemsAZ().size(); i++) {
+            Item item = getItemsAZ().get(i);
+            Optional optional = optionalMap.get(item.getItemName());
+            if (optional != null) item.setOptionals(optional);
+        }
     }
 
     void updatePictures(PictureData pictureData) {
         HashMap<String, Picture> pictureMap = pictureData.getPictureMap();
-        for(int i = 0; i < getItemsAZ().size(); i++) {
+        for (int i = 0; i < getItemsAZ().size(); i++) {
             Item item = getItemsAZ().get(i);
             Picture picture = pictureMap.get(item.getItemName());
-            if (picture != null) item.setItemPicture(picture);
+            if (picture != null) item.setPicture(picture);
         }
     }
 

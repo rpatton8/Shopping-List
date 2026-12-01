@@ -104,6 +104,13 @@ public class AddCategory extends Fragment {
                     return;
                 }
 
+                for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
+                    if (getCategoryData().getCategoryList().get(i).equals(categoryName)) {
+                        getShopping().showAlertDialog(getString(R.string.addCategory), getString(R.string.categoryAlreadyExists), getString(R.string.ok));
+                        return;
+                    }
+                }
+
                 int numCategories = getCategoryData().getCategoryList().size();
                 getDbCategoryHelper().addNewCategory(categoryName, numCategories);
                 getShopping().updateCategoryData();

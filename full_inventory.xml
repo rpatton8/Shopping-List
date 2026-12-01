@@ -247,7 +247,7 @@
         android:layout_width="wrap_content"
         android:layout_height="60dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="38dp"
+        android:layout_marginTop="42dp"
         android:visibility="gone"
         android:textSize="18sp"
         android:text="@string/sortByCategory" />
@@ -262,7 +262,7 @@
             android:id="@+id/expandCategories"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="91dp"
+            android:layout_marginTop="97dp"
             android:visibility="gone"
             android:textSize="16sp"
             android:text="@string/expandCategories" />
@@ -271,7 +271,7 @@
             android:id="@+id/contractCategories"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="91dp"
+            android:layout_marginTop="97dp"
             android:visibility="gone"
             android:textSize="16sp"
             android:text="@string/contractCategories" />
@@ -283,7 +283,7 @@
         android:layout_width="wrap_content"
         android:layout_height="60dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="141dp"
+        android:layout_marginTop="145dp"
         android:visibility="gone"
         android:textSize="18sp"
         android:text="@string/sortByStore" />
@@ -298,7 +298,7 @@
             android:id="@+id/expandStores"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="194dp"
+            android:layout_marginTop="200dp"
             android:visibility="gone"
             android:textSize="16sp"
             android:text="@string/expandStores" />
@@ -307,7 +307,7 @@
             android:id="@+id/contractStores"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="194dp"
+            android:layout_marginTop="200dp"
             android:visibility="gone"
             android:textSize="16sp"
             android:text="@string/contractStores" />
@@ -319,7 +319,7 @@
         android:layout_width="wrap_content"
         android:layout_height="60dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="244dp"
+        android:layout_marginTop="248dp"
         android:visibility="gone"
         android:textSize="18sp"
         android:text="@string/sortAlphabetically" />
@@ -329,7 +329,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="305dp"
+        android:layout_marginTop="309dp"
         android:visibility="gone"
         android:textSize="16sp"
         android:text="@string/viewAll" />
@@ -339,7 +339,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="347dp"
+        android:layout_marginTop="353dp"
         android:visibility="gone"
         android:textSize="16sp"
         android:text="@string/viewInStock" />
@@ -349,7 +349,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="389dp"
+        android:layout_marginTop="397dp"
         android:visibility="gone"
         android:textSize="16sp"
         android:text="@string/viewPaused" />
@@ -359,7 +359,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="431dp"
+        android:layout_marginTop="441dp"
         android:visibility="gone"
         android:textSize="16sp"
         android:text="@string/viewNeeded" />
@@ -369,7 +369,7 @@
         android:layout_width="wrap_content"
         android:layout_height="55dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="480dp"
+        android:layout_marginTop="490dp"
         android:visibility="gone"
         android:textSize="18sp"
         android:text="@string/individualCategories" />
@@ -379,7 +379,7 @@
         android:layout_width="wrap_content"
         android:layout_height="55dp"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="532dp"
+        android:layout_marginTop="542dp"
         android:visibility="gone"
         android:textSize="18sp"
         android:text="@string/individualStores" />
@@ -394,7 +394,7 @@
             android:id="@+id/expandItems"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="594dp"
+            android:layout_marginTop="596dp"
             android:visibility="gone"
             android:textSize="16sp"
             android:text="@string/expandItems" />
@@ -403,7 +403,7 @@
             android:id="@+id/contractItems"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="594dp"
+            android:layout_marginTop="596dp"
             android:visibility="gone"
             android:textSize="16sp"
             android:text="@string/contractItems" />
