@@ -1893,7 +1893,7 @@ public class Shopping extends AppCompatActivity {
         getDbItemHelper().addNewItemByCategory(getString(R.string.sodaBottles2L), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.vons), 0);
         getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles2L), getString(R.string.instock), getString(R.string.unchecked));
 
-        getDbItemHelper().addNewItemByCategory(getString(R.string.sodaBottles16oz), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.costco), 1);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.sodaBottles16oz), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.vons), 1);
         getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles16oz), getString(R.string.instock), getString(R.string.unchecked));
 
         getDbItemHelper().addNewItemByCategory(getString(R.string.hotChocolateMix), getString(R.string.swissMissDark), getString(R.string.drinks), getString(R.string.vons), 2);
@@ -2800,11 +2800,14 @@ public class Shopping extends AppCompatActivity {
         getDbItemHelper().addNewItemByStore(getString(R.string.creamCheeseSpread), getString(R.string.lucerne), getString(R.string.eggsDairy), getString(R.string.vons), 144);
         getDbStatusHelper().addNewStatus(getString(R.string.creamCheeseSpread), getString(R.string.instock), getString(R.string.unchecked));
 
-        getStoreData().getStoreViewAllMap().put(getString(R.string.vons), 145);
-        getStoreData().getStoreViewInStockMap().put(getString(R.string.vons), 55);
+        getDbItemHelper().addNewItemByStore(getString(R.string.sodaBottles16oz), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.vons), 145);
+        getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles16oz), getString(R.string.instock), getString(R.string.unchecked));
+
+        getStoreData().getStoreViewAllMap().put(getString(R.string.vons), 146);
+        getStoreData().getStoreViewInStockMap().put(getString(R.string.vons), 56);
         getStoreData().getStoreViewNeededMap().put(getString(R.string.vons), 22);
         getStoreData().getStoreViewPausedMap().put(getString(R.string.vons), 68);
-        getDbStoreHelper().setStoreViews(getString(R.string.vons), 145, 55, 22, 68);
+        getDbStoreHelper().setStoreViews(getString(R.string.vons), 146, 56, 22, 68);
 
         //------------------------------------Smart & Final-----------------------------------------
 
@@ -2831,8 +2834,7 @@ public class Shopping extends AppCompatActivity {
 
         //------------------------------------Costco------------------------------------------------
 
-        getDbItemHelper().addNewItemByStore(getString(R.string.sodaBottles16oz), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.costco), 0);
-        getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles16oz), getString(R.string.instock), getString(R.string.unchecked));
+
 
         getDbItemHelper().addNewItemByStore(getString(R.string.kittyLitter), getString(R.string.scoopAwayComplete), getString(R.string.petSupplies), getString(R.string.costco), 1);
         getDbStatusHelper().addNewStatus(getString(R.string.kittyLitter), getString(R.string.needed), getString(R.string.unchecked));

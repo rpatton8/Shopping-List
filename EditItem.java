@@ -59,6 +59,7 @@ public class EditItem extends Fragment {
     private PreviewView previewView;
     private ImageView leftCaret;
     private ImageView rightCaret;
+    private TextView pictureCount;
     private TextView cameraButton;
     private TextView editButton;
     private TextView takeButton;
@@ -410,6 +411,14 @@ public class EditItem extends Fragment {
         getThis().rightCaret = rightCaret;
     }
 
+    private TextView getPictureCount() {
+        return getThis().pictureCount;
+    }
+
+    private void setPictureCount(TextView pictureCount) {
+        getThis().pictureCount = pictureCount;
+    }
+
     private TextView getCameraButton() {
         return getThis().cameraButton;
     }
@@ -614,6 +623,7 @@ public class EditItem extends Fragment {
         setPreviewView(getView().findViewById(R.id.previewView));
         setLeftCaret(getView().findViewById(R.id.leftCaret));
         setRightCaret(getView().findViewById(R.id.rightCaret));
+        setPictureCount(getView().findViewById(R.id.pictureCount));
         setCameraButton(getView().findViewById(R.id.cameraButton));
         setEditButton(getView().findViewById(R.id.editButton));
         setTakeButton(getView().findViewById(R.id.takeButton));
@@ -767,6 +777,7 @@ public class EditItem extends Fragment {
                     getPictureFrame().setVisibility(View.GONE);
                     getLeftCaret().setVisibility(View.GONE);
                     getRightCaret().setVisibility(View.GONE);
+                    getPictureCount().setVisibility(View.GONE);
                     getCameraEditButtons().setVisibility(View.GONE);
                     getTakeCancelButtons().setVisibility(View.GONE);
                     getDeleteCancelButtons().setVisibility(View.GONE);
@@ -775,6 +786,7 @@ public class EditItem extends Fragment {
                     getPictureFrame().setVisibility(View.VISIBLE);
                     getLeftCaret().setVisibility(View.VISIBLE);
                     getRightCaret().setVisibility(View.VISIBLE);
+                    getPictureCount().setVisibility(View.VISIBLE);
                     getCameraEditButtons().setVisibility(View.VISIBLE);
                     getTakeCancelButtons().setVisibility(View.GONE);
                     getDeleteCancelButtons().setVisibility(View.GONE);
@@ -815,6 +827,8 @@ public class EditItem extends Fragment {
                 getCameraEditButtons().setVisibility(View.VISIBLE);
                 getTakeCancelButtons().setVisibility(View.GONE);
                 getDeleteCancelButtons().setVisibility(View.GONE);
+                getPictureFrame().setVisibility(View.VISIBLE);
+                getPreviewView().setVisibility(View.GONE);
                 //getShopping().closeCamera();
             }
         });

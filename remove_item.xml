@@ -30,7 +30,6 @@
             android:orientation="vertical">
 
             <LinearLayout
-                android:id="@+id/item"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
@@ -40,19 +39,28 @@
                     android:layout_height="wrap_content"
                     android:layout_margin="10dp"
                     android:text="@string/wantToRemove"
-                    android:textSize="20sp" />
+                    android:textSize="20sp"
+                    android:gravity="center" />
 
                 <EditText
                     android:id="@+id/itemNameInput"
                     android:layout_width="360dp"
                     android:layout_height="60dp"
                     android:layout_margin="10dp"
-                    android:translationX="6dp"
                     android:hint="@string/itemName"
                     android:background="@drawable/spinner_outline_1dp"
-                    android:inputType="text" />
+                    android:layout_gravity="center"
+                    android:inputType="text"
+                    android:textSize="24sp"
+                    android:textAlignment="center" />
 
             </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:layout_marginTop="4dp"
+                android:background="@android:color/holo_blue_dark"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -64,7 +72,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/removeItem"
-                    android:layout_margin="10dp"/>
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"/>
 
                 <Button
                     android:id="@+id/cancelButton"
@@ -74,6 +84,11 @@
                     android:layout_margin="10dp"/>
 
             </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:background="@android:color/holo_blue_dark"/>
 
             <TextView
                 android:layout_width="400dp"
