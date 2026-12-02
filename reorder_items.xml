@@ -83,7 +83,7 @@
                     android:textSize="22sp"/>
 
                 <RelativeLayout
-                    android:layout_width="360dp"
+                    android:layout_width="330dp"
                     android:layout_height="wrap_content"
                     android:translationX="16dp"
                     android:background="@drawable/spinner_outline_1dp"
@@ -132,7 +132,7 @@
                     android:textSize="22sp"/>
 
                 <RelativeLayout
-                    android:layout_width="360dp"
+                    android:layout_width="330dp"
                     android:layout_height="wrap_content"
                     android:translationX="16dp"
                     android:background="@drawable/spinner_outline_1dp"

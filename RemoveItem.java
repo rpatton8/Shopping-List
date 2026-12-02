@@ -117,14 +117,18 @@ public class RemoveItem extends Fragment {
 
         getRemoveItemButton().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                String itemName = getItemNameInput().getText().toString();
 
+                String itemName = getItemNameInput().getText().toString();
                 if (itemName.isEmpty()) {
                     getShopping().showAlertDialog(getString(R.string.removeItem), getString(R.string.enterItemToRemove), getString(R.string.ok));
                     return;
                 }
 
                 Item item = getItemData().getItemMap().get(itemName);
+                if (item == null)  {
+                    getShopping().showAlertDialog(getString(R.string.removeItem), getString(R.string.itemDoesNotExist), getString(R.string.ok));
+                    return;
+                }
 
                 String category = item.getCategory().toString();
                 int categoryOrderNum = getItemData().getCategoryMap().get(category).getCategoryItemsList().indexOf(item);

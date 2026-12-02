@@ -35,65 +35,62 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/itemNameInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="10dp"
                     android:text="@string/chooseStoreToEdit"
-                    android:textSize="20sp"/>
+                    android:textSize="20sp"
+                    android:gravity="center"/>
 
-                <RelativeLayout
-                    android:layout_width="360dp"
-                    android:layout_height="wrap_content"
-                    android:translationX="16dp"
+                <Spinner
+                    android:id="@+id/storeSpinner"
+                    android:layout_width="330dp"
+                    android:layout_height="42dp"
+                    android:layout_gravity="center"
                     android:background="@drawable/spinner_outline_1dp"
-                    android:orientation="horizontal">
+                    android:gravity="center"
+                    android:spinnerMode="dialog" />
 
-                    <Spinner
-                        android:id="@+id/storeSpinner"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center"
-                        android:background="@android:color/transparent"
-                        android:gravity="center"
-                        android:layout_marginStart="5dp"
-                        android:spinnerMode="dialog" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:text="@string/enterNewStoreName"
+                    android:textSize="20sp"
+                    android:gravity="center" />
 
-                    <ImageView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center"
-                        android:src="@mipmap/triangle_down"
-                        android:contentDescription="@string/triangleDown" />
-
-                </RelativeLayout>
+                <EditText
+                    android:id="@+id/storeInput"
+                    android:layout_width="330dp"
+                    android:layout_height="60dp"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/spinner_outline_1dp"
+                    android:inputType="text"
+                    android:textSize="24sp"
+                    android:gravity="center"
+                    android:layout_gravity="center" />
 
             </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:layout_marginTop="10dp"
+                android:background="@android:color/holo_blue_dark"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <EditText
-                    android:id="@+id/storeInput"
-                    android:layout_width="360dp"
-                    android:layout_height="60dp"
-                    android:layout_margin="10dp"
-                    android:translationX="6dp"
-                    android:hint="@string/enterNewStoreName"
-                    android:background="@drawable/spinner_outline_1dp"
-                    android:inputType="text" />
-
                 <Button
                     android:id="@+id/editStoreButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/editStore"
-                    android:layout_margin="10dp"/>
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"/>
 
                 <Button
                     android:id="@+id/cancelButton"
@@ -103,6 +100,11 @@
                     android:layout_margin="10dp"/>
 
             </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:background="@android:color/holo_blue_dark"/>
 
             <TextView
                 android:layout_width="400dp"

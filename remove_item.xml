@@ -44,7 +44,7 @@
 
                 <EditText
                     android:id="@+id/itemNameInput"
-                    android:layout_width="360dp"
+                    android:layout_width="330dp"
                     android:layout_height="60dp"
                     android:layout_margin="10dp"
                     android:hint="@string/itemName"

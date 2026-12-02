@@ -44,7 +44,7 @@
                     android:gravity="center" />
 
                 <RelativeLayout
-                    android:layout_width="360dp"
+                    android:layout_width="330dp"
                     android:layout_height="wrap_content"
                     android:translationX="16dp"
                     android:background="@drawable/spinner_outline_1dp"
@@ -90,7 +90,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/removeStore"
-                    android:layout_margin="10dp"/>
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"/>
 
                 <Button
                     android:id="@+id/cancelButton"
