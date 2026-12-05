@@ -5,8 +5,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +21,6 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
     private StoreData storeData;
     private DBItemHelper dbItemHelper;
     private RecyclerView recyclerView;
-    private ScrollView scrollView;
 
     private String reorderBy;
     static final String REORDER_BY_CATEGORY = ShoppingApp.getStringRes(R.string.cvReorderByCategory);
@@ -30,7 +29,7 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
     private String category;
     private String store;
 
-    ReorderItemsRVA(View view, Shopping shopping, Context context, RecyclerView recyclerView, ScrollView scrollView,
+    ReorderItemsRVA(View view, Shopping shopping, Context context, RecyclerView recyclerView,
                     ItemData itemData, CategoryData categoryData, StoreData storeData, DBItemHelper dbItemHelper) {
 
         setView(view);
@@ -41,7 +40,6 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
         setStoreData(storeData) ;
         setDbItemHelper(dbItemHelper);
         setRecyclerView(recyclerView);
-        setScrollView(scrollView);
         setCategory(getShopping().getReorderItemsCategory());
         setStore(getShopping().getReorderItemsStore());
         setReorderBy(REORDER_BY_CATEGORY);
@@ -115,14 +113,6 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
         getThis().recyclerView = recyclerView;
     }
 
-    private ScrollView getScrollView() {
-        return getThis().scrollView;
-    }
-
-    private void setScrollView(ScrollView scrollView) {
-        getThis().scrollView = scrollView;
-    }
-
     private String getReorderBy() {
         return getThis().reorderBy;
     }
@@ -148,12 +138,17 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
     }
 
     public int getItemViewType(int position) {
-        return R.layout.reorder_items_rv;
+        if (position == 0) return R.layout.reorder_items_first_rv;
+        else return R.layout.reorder_items_rv;
     }
 
-    public ReorderItemsRVH onCreateViewHolder(ViewGroup parent, int viewType) {
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         setView(LayoutInflater.from(parent.getContext()).inflate(viewType, parent, false));
-        return new ReorderItemsRVH(getView(), getShopping(), getThis(), getScrollView(), getRecyclerView(), getItemData(), getCategoryData(), getStoreData());
+        if (viewType == R.layout.reorder_items_header_rv) {
+            return  new ReorderItemsHeaderRVH(getView(), getShopping(), getThis(), getRecyclerView(), getItemData(), getCategoryData(), getStoreData());
+        } else if (viewType == R.layout.reorder_items_rv) {
+            return new ReorderItemsRVH(getView(), getShopping(), getThis(), getRecyclerView(), getItemData(), getCategoryData(), getStoreData());
+        } else return new RecyclerView.ViewHolder(getView()) {};
     }
 
     public void onBindViewHolder(ReorderItemsRVH holder, int position) {
@@ -222,12 +217,23 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
         getDbItemHelper().swapOrderByStore(getStore(), order1, order2);
     }
 
+    static class ReorderItemsHeaderRVH extends RecyclerView.ViewHolder implements View.OnClickListener {
+
+        ReorderItemsHeaderRVH(View itemView, Shopping shopping, ReorderItemsRVA adapter, RecyclerView recyclerView,
+                              ItemData itemData, CategoryData categoryData, StoreData storeData) {
+            super(itemView);
+        }
+
+        public void onClick(View view) {
+
+        }
+    }
+
     static class ReorderItemsRVH extends RecyclerView.ViewHolder implements View.OnClickListener {
 
         private Shopping shopping;
         private ReorderItemsRVA adapter;
         private RecyclerView recyclerView;
-        private ScrollView scrollView;
         private ItemData itemData;
         private CategoryData categoryData;
         private StoreData storeData;
@@ -235,8 +241,11 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
         private TextView itemName;
         private ImageView triangleDown;
         private ImageView triangleUp;
+        private ImageView dragAndDropEmoji;
+        private EditText withNumbersEditText;
+        private ImageView withNumbersRefreshButton;
 
-        ReorderItemsRVH(View itemView, Shopping shopping, ReorderItemsRVA adapter, ScrollView scrollView, RecyclerView recyclerView,
+        ReorderItemsRVH(View itemView, Shopping shopping, ReorderItemsRVA adapter, RecyclerView recyclerView,
                         ItemData itemData, CategoryData categoryData, StoreData storeData) {
 
             super(itemView);
@@ -246,11 +255,13 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
             setCategoryData(categoryData);
             setStoreData(storeData);
             setRecyclerView(recyclerView);
-            setScrollView(scrollView);
 
             setItemName(itemView.findViewById(R.id.itemName));
             setTriangleDown(itemView.findViewById(R.id.triangleDown));
             setTriangleUp(itemView.findViewById(R.id.triangleUp));
+            setDragAndDropEmoji(itemView.findViewById(R.id.dragAndDropEmoji));
+            setWithNumbersEditText(itemView.findViewById(R.id.withNumbersEditText));
+            setWithNumbersRefreshButton(itemView.findViewById(R.id.withNumbersRefreshButton));
 
             getTriangleDown().setOnClickListener(getThis());
             getTriangleUp().setOnClickListener(getThis());
@@ -282,14 +293,6 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
 
         private void setRecyclerView(RecyclerView recyclerView) {
             getThis().recyclerView = recyclerView;
-        }
-
-        private ScrollView getScrollView() {
-            return getThis().scrollView;
-        }
-
-        private void setScrollView(ScrollView scrollView) {
-            getThis().scrollView = scrollView;
         }
 
         private ItemData getItemData() {
@@ -340,6 +343,30 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
             getThis().triangleUp = triangleUp;
         }
 
+        private ImageView getDragAndDropEmoji() {
+            return getThis().dragAndDropEmoji;
+        }
+
+        private void setDragAndDropEmoji(ImageView dragAndDropEmoji) {
+            getThis().dragAndDropEmoji = dragAndDropEmoji;
+        }
+
+        private EditText getWithNumbersEditText() {
+            return getThis().withNumbersEditText;
+        }
+
+        private void setWithNumbersEditText(EditText withNumbersEditText) {
+            getThis().withNumbersEditText = withNumbersEditText;
+        }
+
+        private ImageView getWithNumbersRefreshButton() {
+            return getThis().withNumbersRefreshButton;
+        }
+
+        private void setWithNumbersRefreshButton(ImageView withNumbersRefreshButton) {
+            getThis().withNumbersRefreshButton = withNumbersRefreshButton;
+        }
+
         private boolean categoryContains(int categoryPosition, int itemPosition) {
             int index = 0;
             for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
@@ -381,28 +408,46 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
         public void onClick(View v) {
             int id = v.getId();
             int position = getBindingAdapterPosition();
-            if (id == getTriangleDown().getId()) {
-                if (position == getAdapter().getCategoryList().size() - 1) {
-                    // Down arrow on last item
-                    return;
+
+            if (getShopping().getReorderingMethod().equals(Shopping.DRAG_AND_DROP)) {
+
+                if (id == getDragAndDropEmoji().getId()) {
+
                 }
-                getAdapter().swapOrderByCategory(position, position + 1);
-                //dbStoreHelper.swapOrder(position, position + 1);
-                getShopping().updateItemData();
-                getShopping().setReorderItemsRecyclerViewState(getRecyclerView().getLayoutManager().onSaveInstanceState());
-                //getShopping().reorderItemsScrollViewState = scrollView.getLayoutManager().onSaveInstanceState();
-                getShopping().loadFragment(new ReorderItems());
-            } else if (id == getTriangleUp().getId()) {
-                if (position == 0) {
-                    // Up Arrow on first item
-                    return;
+
+            } else if (getShopping().getReorderingMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
+
+                if (id == getTriangleDown().getId()) {
+                    if (position == getAdapter().getCategoryList().size() - 1) {
+                        // Down arrow on last item
+                        return;
+                    }
+                    getAdapter().swapOrderByCategory(position, position + 1);
+                    //dbStoreHelper.swapOrder(position, position + 1);
+                    getShopping().updateItemData();
+                    getShopping().setReorderItemsRecyclerViewState(getRecyclerView().getLayoutManager().onSaveInstanceState());
+                    getShopping().loadFragment(new ReorderItems());
+
+                } else if (id == getTriangleUp().getId()) {
+                    if (position == 0) {
+                        // Up Arrow on first item
+                        return;
+                    }
+                    getAdapter().swapOrderByCategory(position - 1, position);
+                    //dbStoreHelper.swapOrder(position - 1, position);
+                    getShopping().updateItemData();
+                    getShopping().setReorderItemsRecyclerViewState(getRecyclerView().getLayoutManager().onSaveInstanceState());
+                    getShopping().loadFragment(new ReorderItems());
                 }
-                getAdapter().swapOrderByCategory(position - 1, position);
-                //dbStoreHelper.swapOrder(position - 1, position);
-                getShopping().updateItemData();
-                getShopping().setReorderItemsRecyclerViewState(getRecyclerView().getLayoutManager().onSaveInstanceState());
-                //getShopping().reorderItemsScrollViewState = scrollView.getLayoutManager().onSaveInstanceState();
-                getShopping().loadFragment(new ReorderItems());
+
+            } else if (getShopping().getReorderingMethod().equals(Shopping.WITH_NUMBERS)) {
+
+                if (id == getWithNumbersEditText().getId()) {
+
+                } else if (id == getWithNumbersRefreshButton().getId()) {
+
+                }
+
             }
         }
     }

@@ -1084,6 +1084,8 @@ public class FullInventory extends Fragment {
             public void onClick(View v) {
                  if (getCurrentBottomMenu().equals(MENU_CATEGORY)) {
                      getShopping().loadFragment(new EditCategory());
+                 } else if (getCurrentBottomMenu().equals(MENU_STORE)) {
+                     getShopping().loadFragment(new EditStore());
                  } else if (getCurrentBottomMenu().equals(MENU_ITEM)) {
                      if (getShopping().itemIsSelectedInInventory()) {
                          getShopping().setEditItemInInventory(true);
@@ -1098,8 +1100,6 @@ public class FullInventory extends Fragment {
                      } else {
                          getShopping().showAlertDialog(getString(R.string.editItem), getString(R.string.selectItemToEdit), getString(R.string.ok));
                      }
-                 } else if (getCurrentBottomMenu().equals(MENU_STORE)) {
-                     getShopping().loadFragment(new EditStore());
                  }
              }
         });

@@ -7,13 +7,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
-import android.widget.ScrollView;
 import android.widget.Spinner;
 import java.util.ArrayList;
 
@@ -27,7 +25,6 @@ public class ReorderItems extends Fragment {
     private StoreData storeData;
     private RecyclerView recyclerView;
     private ReorderItemsRVA rvAdapter;
-    private ScrollView scrollView;
     private LinearLayout categoryLayout;
     private RadioButton categoryRadioButton;
     private Spinner categorySpinner;
@@ -109,14 +106,6 @@ public class ReorderItems extends Fragment {
 
     private void setRvAdapter(ReorderItemsRVA rvAdapter) {
         getThis().rvAdapter = rvAdapter;
-    }
-
-    private ScrollView getScrollView() {
-        return getThis().scrollView;
-    }
-
-    private void setScrollView(ScrollView scrollView) {
-        getThis().scrollView = scrollView;
     }
 
     private LinearLayout getCategoryLayout() {
@@ -251,18 +240,9 @@ public class ReorderItems extends Fragment {
         setRecyclerView(getView().findViewById(R.id.reorderItemsRecyclerView));
         getRecyclerView().setHasFixedSize(false);
         getRecyclerView().setLayoutManager(new LinearLayoutManager(getView().getContext()));
-        setRvAdapter(new ReorderItemsRVA(getView(), getShopping(), getContext(), getRecyclerView(), getScrollView(), getItemData(), getCategoryData(), getStoreData(), getDbItemHelper()));
+        setRvAdapter(new ReorderItemsRVA(getView(), getShopping(), getContext(), getRecyclerView(), getItemData(), getCategoryData(), getStoreData(), getDbItemHelper()));
         getRecyclerView().setAdapter(getRvAdapter());
         getRecyclerView().getLayoutManager().onRestoreInstanceState(getShopping().getReorderItemsRecyclerViewState());
-        //getScrollView().getLayoutManager().onRestoreInstanceState(getShopping().getReorderItemsScrollViewState());
-
-        setScrollView(getView().findViewById(R.id.reorderItemsScrollView));
-        getScrollView().getViewTreeObserver().addOnScrollChangedListener(new ViewTreeObserver.OnScrollChangedListener() {
-            public void onScrollChanged() {
-                int scrollY = getScrollView().getScrollY();
-                getRecyclerView().setNestedScrollingEnabled(scrollY >= 578);
-            }
-        });
 
         getCategoryRadioButton().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
