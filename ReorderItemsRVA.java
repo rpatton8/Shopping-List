@@ -138,7 +138,7 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
     }
 
     public int getItemViewType(int position) {
-        if (position == 0) return R.layout.reorder_items_first_rv;
+        if (position == 0) return R.layout.reorder_items_header_rv;
         else return R.layout.reorder_items_rv;
     }
 
@@ -217,17 +217,25 @@ class ReorderItemsRVA extends RecyclerView.Adapter<ReorderItemsRVA.ReorderItemsR
         getDbItemHelper().swapOrderByStore(getStore(), order1, order2);
     }
 
+    //----------------------------------Reorder Items Header----------------------------------------
+
     static class ReorderItemsHeaderRVH extends RecyclerView.ViewHolder implements View.OnClickListener {
+
+
 
         ReorderItemsHeaderRVH(View itemView, Shopping shopping, ReorderItemsRVA adapter, RecyclerView recyclerView,
                               ItemData itemData, CategoryData categoryData, StoreData storeData) {
             super(itemView);
         }
 
+
+
         public void onClick(View view) {
 
         }
     }
+
+    //-------------------------------------Reorder Items--------------------------------------------
 
     static class ReorderItemsRVH extends RecyclerView.ViewHolder implements View.OnClickListener {
 

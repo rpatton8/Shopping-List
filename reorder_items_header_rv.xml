@@ -8,113 +8,106 @@
     android:orientation="horizontal"
     android:visibility="visible">
 
-    <LinearLayout
+    <RadioGroup
+        android:id="@+id/radio_group_options"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <RadioGroup
-            android:id="@+id/radio_group_options"
-            android:layout_width="match_parent"
+        <RadioButton
+            android:id="@+id/categoryRadioButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <RadioButton
-                android:id="@+id/categoryRadioButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/reorderByCategory"
-                android:textSize="24sp"
-                android:layout_gravity="center_horizontal"
-                android:checked="true" />
-
-            <TextView
-                android:id="@+id/orText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/or"
-                android:textSize="24sp"
-                android:gravity="center"/>
-
-            <RadioButton
-                android:id="@+id/storeRadioButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/reorderByStore"
-                android:textSize="24sp"
-                android:layout_gravity="center_horizontal"/>
-
-        </RadioGroup>
+            android:text="@string/reorderByCategory"
+            android:textSize="24sp"
+            android:layout_gravity="center_horizontal"
+            android:checked="true" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="16dp"
-            android:layout_marginTop="4dp"
-            android:background="@android:color/holo_blue_dark"/>
-
-        <LinearLayout
-            android:id="@+id/categoryLayout"
+            android:id="@+id/orText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="10dp"
-            android:layout_gravity="center_horizontal"
-            android:visibility="visible">
+            android:text="@string/or"
+            android:textSize="24sp"
+            android:gravity="center"/>
 
-            <TextView
-                android:id="@+id/categoryInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:gravity="center_horizontal"
-                android:text="@string/chooseCategoryToReorder"
-                android:textSize="22sp"/>
-
-            <Spinner
-                android:id="@+id/categorySpinner"
-                android:layout_width="330dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center"
-                android:background="@drawable/spinner_outline_1dp"
-                android:gravity="center"
-                android:spinnerMode="dialog" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/storeLayout"
-            android:layout_width="match_parent"
+        <RadioButton
+            android:id="@+id/storeRadioButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="10dp"
-            android:layout_gravity="center_horizontal"
-            android:visibility="gone">
+            android:text="@string/reorderByStore"
+            android:textSize="24sp"
+            android:layout_gravity="center_horizontal"/>
 
-            <TextView
-                android:id="@+id/storeInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:gravity="center_horizontal"
-                android:text="@string/chooseStoreToReorder"
-                android:textSize="22sp"/>
+    </RadioGroup>
 
-            <Spinner
-                android:id="@+id/storeSpinner"
-                android:layout_width="330dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center"
-                android:background="@drawable/spinner_outline_1dp"
-                android:gravity="center"
-                android:spinnerMode="dialog" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="16dp"
+        android:layout_marginTop="4dp"
+        android:background="@android:color/holo_blue_dark"/>
 
-        </LinearLayout>
+    <LinearLayout
+        android:id="@+id/categoryLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="10dp"
+        android:layout_gravity="center_horizontal"
+        android:visibility="visible">
 
         <TextView
+            android:id="@+id/categoryInput"
             android:layout_width="match_parent"
-            android:layout_height="16dp"
-            android:background="@android:color/holo_blue_dark"/>
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:gravity="center_horizontal"
+            android:text="@string/chooseCategoryToReorder"
+            android:textSize="22sp"/>
+
+        <Spinner
+            android:id="@+id/categorySpinner"
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            android:background="@drawable/spinner_outline_1dp"
+            android:gravity="center"
+            android:spinnerMode="dialog" />
 
     </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/storeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="10dp"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/storeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:gravity="center_horizontal"
+            android:text="@string/chooseStoreToReorder"
+            android:textSize="22sp"/>
+
+        <Spinner
+            android:id="@+id/storeSpinner"
+            android:layout_width="330dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            android:background="@drawable/spinner_outline_1dp"
+            android:gravity="center"
+            android:spinnerMode="dialog" />
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="16dp"
+        android:background="@android:color/holo_blue_dark"/>
 
 </LinearLayout>
