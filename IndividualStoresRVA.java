@@ -85,7 +85,9 @@ class IndividualStoresRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 
         if (getItemData().getStoreMap().get(getStore()) == null) return;
         ArrayList<Item> storeList = getItemData().getStoreMap().get(getStore()).getStoreItemsList();
+        if (position < 0 || position >= storeList.size()) return;
         Item thisItem = storeList.get(position);
+        if (thisItem == null || thisItem.getStatus() == null) return;
 
         IndividualStoresRVH individualStoresHolder = (IndividualStoresRVH) holder;
 

@@ -102,7 +102,7 @@ class SearchInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
         }
 
-        if (thisItem == null) return;
+        if (thisItem == null || thisItem.getStatus() == null) return;
 
         SearchInventoryRVH searchResultsHolder = (SearchInventoryRVH) holder;
 

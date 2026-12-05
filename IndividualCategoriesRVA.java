@@ -85,7 +85,9 @@ class IndividualCategoriesRVA extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         if (getItemData().getCategoryMap().get(getCategory()) == null) return;
         ArrayList<Item> categoryList = getItemData().getCategoryMap().get(getCategory()).getCategoryItemsList();
+        if (position < 0 || position >= categoryList.size()) return;
         Item thisItem = categoryList.get(position);
+        if (thisItem == null || thisItem.getStatus() == null) return;
 
         IndividualCategoriesRVH individualCategoriesHolder = (IndividualCategoriesRVH) holder;
 

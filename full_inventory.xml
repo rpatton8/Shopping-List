@@ -365,24 +365,24 @@
         android:text="@string/viewNeeded" />
 
     <Button
-        android:id="@+id/individualCategories"
+        android:id="@+id/individualStores"
         android:layout_width="wrap_content"
         android:layout_height="55dp"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="490dp"
         android:visibility="gone"
         android:textSize="18sp"
-        android:text="@string/individualCategories" />
+        android:text="@string/individualStores" />
 
     <Button
-        android:id="@+id/individualStores"
+        android:id="@+id/individualCategories"
         android:layout_width="wrap_content"
         android:layout_height="55dp"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="542dp"
         android:visibility="gone"
         android:textSize="18sp"
-        android:text="@string/individualStores" />
+        android:text="@string/individualCategories" />
 
     <LinearLayout
         android:layout_width="match_parent"

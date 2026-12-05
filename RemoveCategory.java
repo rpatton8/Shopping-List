@@ -114,8 +114,8 @@ public class RemoveCategory extends Fragment {
 
         setRemoveCategorySpinnerData(getCategoryData().getCategoryListWithBlank());
         setRemoveCategorySpinner(getView().findViewById(R.id.categorySpinner));
-        setRemoveCategoryAdapter(new ArrayAdapter<>(getThis().getActivity(), android.R.layout.simple_spinner_item, getRemoveCategorySpinnerData()));
-        getRemoveCategoryAdapter().setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        setRemoveCategoryAdapter(new ArrayAdapter<>(getThis().getActivity(), R.layout.spinner_outer_item_centered, getRemoveCategorySpinnerData()));
+        getRemoveCategoryAdapter().setDropDownViewResource(R.layout.spinner_inner_items_1);
         getRemoveCategorySpinner().setAdapter(getRemoveCategoryAdapter());
 
         getRemoveCategoryButton().setOnClickListener(new View.OnClickListener() {

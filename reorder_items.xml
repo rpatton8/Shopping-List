@@ -64,6 +64,12 @@
 
             </RadioGroup>
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:layout_marginTop="4dp"
+                android:background="@android:color/holo_blue_dark"/>
+
             <LinearLayout
                 android:id="@+id/categoryLayout"
                 android:layout_width="match_parent"
@@ -82,34 +88,14 @@
                     android:text="@string/chooseCategoryToReorder"
                     android:textSize="22sp"/>
 
-                <RelativeLayout
+                <Spinner
+                    android:id="@+id/categorySpinner"
                     android:layout_width="330dp"
-                    android:layout_height="wrap_content"
-                    android:translationX="16dp"
+                    android:layout_height="50dp"
+                    android:layout_gravity="center"
                     android:background="@drawable/spinner_outline_1dp"
-                    android:orientation="horizontal">
-
-                    <Spinner
-                        android:id="@+id/categorySpinner"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center"
-                        android:background="@android:color/transparent"
-                        android:gravity="center_horizontal"
-                        android:layout_marginStart="5dp"
-                        android:spinnerMode="dialog" />
-
-                    <ImageView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center"
-                        android:src="@mipmap/triangle_down"
-                        android:contentDescription="@string/triangleDown" />
-
-                </RelativeLayout>
+                    android:gravity="center"
+                    android:spinnerMode="dialog" />
 
             </LinearLayout>
 
@@ -131,34 +117,14 @@
                     android:text="@string/chooseStoreToReorder"
                     android:textSize="22sp"/>
 
-                <RelativeLayout
+                <Spinner
+                    android:id="@+id/storeSpinner"
                     android:layout_width="330dp"
-                    android:layout_height="wrap_content"
-                    android:translationX="16dp"
+                    android:layout_height="50dp"
+                    android:layout_gravity="center"
                     android:background="@drawable/spinner_outline_1dp"
-                    android:orientation="horizontal">
-
-                    <Spinner
-                        android:id="@+id/storeSpinner"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center"
-                        android:background="@android:color/transparent"
-                        android:gravity="center_horizontal"
-                        android:layout_marginStart="5dp"
-                        android:spinnerMode="dialog" />
-
-                    <ImageView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center"
-                        android:src="@mipmap/triangle_down"
-                        android:contentDescription="@string/triangleDown" />
-
-                </RelativeLayout>
+                    android:gravity="center"
+                    android:spinnerMode="dialog" />
 
             </LinearLayout>
 

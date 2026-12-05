@@ -135,8 +135,8 @@ public class EditStore extends Fragment {
 
         setStoreSpinnerData(getStoreData().getStoreListWithBlank());
         setStoreSpinner(getView().findViewById(R.id.storeSpinner));
-        setStoreSpinnerAdapter(new ArrayAdapter<>(getThis().getActivity(), android.R.layout.simple_spinner_item, getStoreSpinnerData()));
-        getStoreSpinnerAdapter().setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        setStoreSpinnerAdapter(new ArrayAdapter<>(getThis().getActivity(), R.layout.spinner_outer_item_centered, getStoreSpinnerData()));
+        getStoreSpinnerAdapter().setDropDownViewResource(R.layout.spinner_inner_items_1);
         getStoreSpinner().setAdapter(getStoreSpinnerAdapter());
 
         getStoreInput().setText(getString(R.string.emptyString));

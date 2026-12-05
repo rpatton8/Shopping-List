@@ -135,8 +135,8 @@ public class EditCategory extends Fragment {
 
         setCategorySpinnerData(getCategoryData().getCategoryListWithBlank());
         setCategorySpinner(getView().findViewById(R.id.categorySpinner));
-        setCategorySpinnerAdapter(new ArrayAdapter<>(getThis().getActivity(), android.R.layout.simple_spinner_item, getCategorySpinnerData()));
-        getCategorySpinnerAdapter().setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        setCategorySpinnerAdapter(new ArrayAdapter<>(getThis().getActivity(), R.layout.spinner_outer_item_centered, getCategorySpinnerData()));
+        getCategorySpinnerAdapter().setDropDownViewResource(R.layout.spinner_inner_items_1);
         getCategorySpinner().setAdapter(getCategorySpinnerAdapter());
 
         getCategoryInput().setText(getString(R.string.emptyString));

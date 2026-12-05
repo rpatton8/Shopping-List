@@ -1991,11 +1991,14 @@ public class Shopping extends AppCompatActivity {
         getDbItemHelper().addNewItemByCategory(getString(R.string.popTarts), getString(R.string.chocolateFudge), getString(R.string.snacks), getString(R.string.walmart), 26);
         getDbStatusHelper().addNewStatus(getString(R.string.popTarts), getString(R.string.paused), getString(R.string.unchecked));
 
-        getCategoryData().getCategoryViewAllMap().put(getString(R.string.snacks), 27);
+        getDbItemHelper().addNewItemByCategory(getString(R.string.teddyGrahams), getString(R.string.chocolateOrCinnamon), getString(R.string.snacks), getString(R.string.vons), 27);
+        getDbStatusHelper().addNewStatus(getString(R.string.popTarts), getString(R.string.paused), getString(R.string.unchecked));
+
+        getCategoryData().getCategoryViewAllMap().put(getString(R.string.snacks), 28);
         getCategoryData().getCategoryViewInStockMap().put(getString(R.string.snacks), 4);
         getCategoryData().getCategoryViewNeededMap().put(getString(R.string.snacks), 4);
-        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.snacks), 19);
-        getDbCategoryHelper().setCategoryViews(getString(R.string.snacks), 27, 4, 4, 19);
+        getCategoryData().getCategoryViewPausedMap().put(getString(R.string.snacks), 20);
+        getDbCategoryHelper().setCategoryViews(getString(R.string.snacks), 28, 4, 4, 20);
 
         //------------------------------------Desserts----------------------------------------------
 
@@ -2803,11 +2806,14 @@ public class Shopping extends AppCompatActivity {
         getDbItemHelper().addNewItemByStore(getString(R.string.sodaBottles16oz), getString(R.string.pepsiOrCoke), getString(R.string.drinks), getString(R.string.vons), 145);
         getDbStatusHelper().addNewStatus(getString(R.string.sodaBottles16oz), getString(R.string.instock), getString(R.string.unchecked));
 
-        getStoreData().getStoreViewAllMap().put(getString(R.string.vons), 146);
+        getDbItemHelper().addNewItemByStore(getString(R.string.teddyGrahams), getString(R.string.chocolateOrCinnamon), getString(R.string.snacks), getString(R.string.vons), 146);
+        getDbStatusHelper().addNewStatus(getString(R.string.popTarts), getString(R.string.paused), getString(R.string.unchecked));
+
+        getStoreData().getStoreViewAllMap().put(getString(R.string.vons), 147);
         getStoreData().getStoreViewInStockMap().put(getString(R.string.vons), 56);
         getStoreData().getStoreViewNeededMap().put(getString(R.string.vons), 22);
-        getStoreData().getStoreViewPausedMap().put(getString(R.string.vons), 68);
-        getDbStoreHelper().setStoreViews(getString(R.string.vons), 146, 56, 22, 68);
+        getStoreData().getStoreViewPausedMap().put(getString(R.string.vons), 69);
+        getDbStoreHelper().setStoreViews(getString(R.string.vons), 147, 56, 22, 69);
 
         //------------------------------------Smart & Final-----------------------------------------
 

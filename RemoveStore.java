@@ -114,8 +114,8 @@ public class RemoveStore extends Fragment {
 
         setRemoveStoreSpinnerData(getStoreData().getStoreListWithBlank());
         setRemoveStoreSpinner(getView().findViewById(R.id.storeSpinner));
-        setRemoveStoreAdapter(new ArrayAdapter<>(getThis().getActivity(), android.R.layout.simple_spinner_item, getRemoveStoreSpinnerData()));
-        getRemoveStoreAdapter().setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        setRemoveStoreAdapter(new ArrayAdapter<>(getThis().getActivity(), R.layout.spinner_outer_item_centered, getRemoveStoreSpinnerData()));
+        getRemoveStoreAdapter().setDropDownViewResource(R.layout.spinner_inner_items_1);
         getRemoveStoreSpinner().setAdapter(getRemoveStoreAdapter());
 
         getRemoveStoreButton().setOnClickListener(new View.OnClickListener() {

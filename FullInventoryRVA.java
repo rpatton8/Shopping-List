@@ -266,7 +266,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             SortByCategoryItemRVH categoryItemHolder = (SortByCategoryItemRVH) holder;
 
-            if (thisItem == null) return;
+            if (thisItem == null || thisItem.getStatus() == null) return;
 
             if (thisItem.getCategory().categoryIsContracted()) {
                 categoryItemHolder.getTriangleRight().setVisibility(View.GONE);
@@ -538,7 +538,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             SortByStoreItemRVH storeItemHolder = (SortByStoreItemRVH) holder;
 
-            if (thisItem == null) return;
+            if (thisItem == null || thisItem.getStatus() == null) return;
 
             if (thisItem.getStore().storeIsContracted()) {
                 storeItemHolder.getTriangleRight().setVisibility(View.GONE);
@@ -747,7 +747,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         if (position < 0 || position >= getItemData().getItemListAZ().size()) return;
         Item thisItem = getItemData().getItemListAZ().get(position);
 
-        if (thisItem == null) return;
+        if (thisItem == null || thisItem.getStatus() == null) return;
 
         SortAlphabeticalItemRVH alphabeticalItemHolder = (SortAlphabeticalItemRVH) holder;
 
@@ -1537,6 +1537,8 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
 
             if (!isTitle) {
+
+                if (thisItem == null || thisItem.getStatus() == null) return;
 
                 if (thisItem.getStatus().isSelectedInInventory() || thisItem == getShopping().getSelectedItemInInventory()) {
                     // selected item is this item
@@ -2410,6 +2412,8 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             if (!isTitle) {
 
+                if (thisItem == null || thisItem.getStatus() == null) return;
+
                 if (thisItem.getStatus().isSelectedInInventory() || thisItem == getShopping().getSelectedItemInInventory()) {
                     // selected item is this item
                     thisItem.getStatus().setAsUnselectedInInventory();
@@ -3046,6 +3050,8 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             if (position < 0 || position >= getItemData().getItemListAZ().size()) return;
             Item thisItem = getItemData().getItemListAZ().get(position);
+
+            if (thisItem == null || thisItem.getStatus() == null) return;
 
             if (thisItem.getStatus().isSelectedInInventory() || thisItem == getShopping().getSelectedItemInInventory()) {
                 // selected item is this item
