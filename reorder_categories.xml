@@ -20,6 +20,14 @@
         android:textSize="24sp"
         android:textStyle="bold" />
 
+    <ImageView
+        android:id="@+id/reorderCategoriesButton"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentTop="true"
+        android:src="@mipmap/reorder_icon"/>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/reorderCategoriesRecyclerView"
         android:layout_width="match_parent"

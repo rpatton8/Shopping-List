@@ -165,7 +165,6 @@ public class Shopping extends AppCompatActivity {
     private Parcelable reorderCategoriesViewState;
     private Parcelable reorderStoresViewState;
     private Parcelable reorderItemsRecyclerViewState;
-    private Parcelable reorderItemsScrollViewState;
 
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -1011,14 +1010,6 @@ public class Shopping extends AppCompatActivity {
 
     void setReorderItemsRecyclerViewState(Parcelable reorderItemsRecyclerViewState) {
         getThis().reorderItemsRecyclerViewState = reorderItemsRecyclerViewState;
-    }
-
-    Parcelable getReorderItemsScrollViewState() {
-        return getThis().reorderItemsScrollViewState;
-    }
-
-    void setReorderItemsScrollViewState(Parcelable reorderItemsScrollViewState) {
-        getThis().reorderItemsScrollViewState = reorderItemsScrollViewState;
     }
 
     void showAlertDialog(String title, String message, String button) {
