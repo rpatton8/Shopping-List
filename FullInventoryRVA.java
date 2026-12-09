@@ -114,7 +114,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public int getItemViewType(int position) {
 
-        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
             if (position == 0) return R.layout.sort_by_category_rv_title;
             int index = 0;
             for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
@@ -130,7 +130,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
             return R.layout.sort_by_category_rv_item;
 
-        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
 
             if (position == 0) return R.layout.sort_by_store_rv_title;
             int index = 0;
@@ -147,7 +147,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
             return R.layout.sort_by_store_rv_item;
 
-        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
 
             return R.layout.sort_alphabetical_rv_item;
 
@@ -159,7 +159,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         setView(LayoutInflater.from(parent.getContext()).inflate(viewType, parent, false));
 
-        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
 
             if (viewType == R.layout.sort_by_category_rv_title) {
                 return new SortByCategoryTitleRVH(getView(), getShopping(), getThis(), getItemData());
@@ -167,7 +167,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 return new SortByCategoryItemRVH(getView(), getContext(), getShopping(), getThis(), getItemData(), getCategoryData(), getDbStatusHelper(), getDbCategoryHelper());
             } else return new RecyclerView.ViewHolder(getView()) {};
 
-        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
 
             if (viewType == R.layout.sort_by_store_rv_title) {
                 return new SortByStoreTitleRVH(getView(), getShopping(), getThis(), getItemData());
@@ -175,7 +175,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 return new SortByStoreItemRVH(getView(), getContext(), getShopping(), getThis(), getItemData(), getStoreData(), getDbStatusHelper(), getDbStoreHelper());
             } else return new RecyclerView.ViewHolder(getView()) {};
 
-        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
 
             if (viewType == R.layout.sort_alphabetical_rv_item) {
                 return new SortAlphabeticalItemRVH(getView(), getContext(), getShopping(), getThis(), getItemData(), getDbStatusHelper());
@@ -187,11 +187,11 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
 
-        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
             onBindViewHolderByCategory(holder, position);
-        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
             onBindViewHolderByStore(holder, position);
-        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
             onBindViewHolderAlphabetical(holder, position);
         }
 
@@ -252,13 +252,13 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int numViewNeededCategory = getCategoryData().getCategoryViewNeededMap().get(category);
             int numViewPausedCategory = getCategoryData().getCategoryViewPausedMap().get(category);
 
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView()) && numViewAllCategory == 0) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL) && numViewAllCategory == 0) {
                 categoryTitleHolder.getNoItems().setVisibility(View.VISIBLE);
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView()) && numViewInStockCategory == 0) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK) && numViewInStockCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView()) && numViewNeededCategory == 0) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED) && numViewNeededCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView()) && numViewPausedCategory == 0) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED) && numViewPausedCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
             }
 
@@ -335,7 +335,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             }
             //--------------------------------By Category - All---------------------------------
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     categoryItemHolder.getItemSmall().setVisibility(View.GONE);
                     categoryItemHolder.getItemLarge().setVisibility(View.VISIBLE);
@@ -348,7 +348,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     categoryItemHolder.getTriangleDown().setVisibility(View.GONE);
                 }
             //--------------------------------By Category - In Stock----------------------------
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         categoryItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -387,7 +387,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
             //--------------------------------By Category - Needed------------------------------
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         categoryItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -427,7 +427,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
             //--------------------------------By Category - Paused------------------------------
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         categoryItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -524,13 +524,13 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int numViewNeededStore = getStoreData().getStoreViewNeededMap().get(store);
             int numViewPausedStore = getStoreData().getStoreViewPausedMap().get(store);
 
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView()) && numViewAllStore == 0) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL) && numViewAllStore == 0) {
                 storeTitleHolder.getNoItems().setVisibility(View.VISIBLE);
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView()) && numViewInStockStore == 0) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK) && numViewInStockStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView()) && numViewNeededStore == 0) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED) && numViewNeededStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView()) && numViewPausedStore == 0) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED) && numViewPausedStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
             }
 
@@ -606,7 +606,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             }
             //--------------------------------By Store - All------------------------------------
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     storeItemHolder.getItemSmall().setVisibility(View.GONE);
                     storeItemHolder.getItemLarge().setVisibility(View.VISIBLE);
@@ -619,7 +619,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     storeItemHolder.getTriangleDown().setVisibility(View.GONE);
                 }
             //--------------------------------By Store - In Stock-------------------------------
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         storeItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -658,7 +658,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
             //--------------------------------By Store - Needed---------------------------------
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         storeItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -698,7 +698,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
             //--------------------------------By Store - Paused---------------------------------
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         storeItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -810,7 +810,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
         }
         //--------------------------------Alphabetical - All------------------------------------
-        if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+        if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
             if (thisItem.getStatus().isExpandedInInventory()) {
                 alphabeticalItemHolder.getItemSmall().setVisibility(View.GONE);
                 alphabeticalItemHolder.getItemLarge().setVisibility(View.VISIBLE);
@@ -823,7 +823,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 alphabeticalItemHolder.getTriangleDown().setVisibility(View.GONE);
             }
         //--------------------------------Alphabetical - In Stock-------------------------------
-        } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+        } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
             if (thisItem.getStatus().isInStock()) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     alphabeticalItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -862,7 +862,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             }
         //--------------------------------Alphabetical - Needed---------------------------------
-        } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+        } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
             if (thisItem.getStatus().isInStock()) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     alphabeticalItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -902,7 +902,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             }
         //--------------------------------Alphabetical - Paused---------------------------------
-        } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+        } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
             if (thisItem.getStatus().isInStock()) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     alphabeticalItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -944,11 +944,11 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     public int getItemCount() {
-        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
             return (getItemData().getItemListByCategory().size() + getCategoryData().getCategoryList().size());
-        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
             return (getItemData().getItemListByStore().size() + getStoreData().getStoreList().size());
-        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
             return (getItemData().getItemListAZ().size());
         } else return -1;
     }

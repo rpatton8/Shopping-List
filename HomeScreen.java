@@ -629,74 +629,74 @@ public class HomeScreen extends Fragment {
                     setLastMainTitle(getHomeScreenTitle().getText().toString());
                     getHomeScreenTitle().setText(getString(R.string.settings));
 
-                    if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getDefaultSortBy())) {
+                    if (getShopping().getDefaultSortBy().equals(Shopping.SORT_ALPHABETICAL)) {
                         getSortAlphabetical().setChecked(true);
-                    } else if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getDefaultSortBy())) {
+                    } else if (getShopping().getDefaultSortBy().equals(Shopping.SORT_BY_CATEGORY)) {
                         getSortByCategory().setChecked(true);
-                    } else if (Shopping.SORT_BY_STORE.equals(getShopping().getDefaultSortBy())) {
+                    } else if (getShopping().getDefaultSortBy().equals(Shopping.SORT_BY_STORE)) {
                         getSortByStore().setChecked(true);
                     }
-                    if (Shopping.DRAG_AND_DROP.equals(getShopping().getDefaultReorderingMethod())) {
+                    if (getShopping().getDefaultReorderingMethod().equals(Shopping.DRAG_AND_DROP)) {
                         getDragAndDrop().setChecked(true);
-                    } else if (Shopping.UP_AND_DOWN_ARROWS.equals(getShopping().getDefaultReorderingMethod())) {
+                    } else if (getShopping().getDefaultReorderingMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
                         getUpAndDownArrows().setChecked(true);
-                    } else if (Shopping.WITH_NUMBERS.equals(getShopping().getDefaultReorderingMethod())) {
+                    } else if (getShopping().getDefaultReorderingMethod().equals(Shopping.WITH_NUMBERS)) {
                         getWithNumbers().setChecked(true);
                     }
 
-                    if (Shopping.COLOR_SCHEME_1.equals(getShopping().getColorScheme())) {
+                    if (getShopping().getColorScheme().equals(Shopping.COLOR_SCHEME_1)) {
                         getColorScheme1().setChecked(true);
-                    } else if (Shopping.COLOR_SCHEME_2.equals(getShopping().getColorScheme())) {
+                    } else if (getShopping().getColorScheme().equals(Shopping.COLOR_SCHEME_2)) {
                         getColorScheme2().setChecked(true);
-                    } else if (Shopping.COLOR_SCHEME_3.equals(getShopping().getColorScheme())) {
+                    } else if (getShopping().getColorScheme().equals(Shopping.COLOR_SCHEME_3)) {
                         getColorScheme3().setChecked(true);
                     }
 
-                    if (Shopping.CATEGORY_TITLES_EXPANDED.equals(getShopping().getDefaultCategoryTitles())) {
+                    if (getShopping().getDefaultCategoryTitles().equals(Shopping.CATEGORY_TITLES_EXPANDED)) {
                         getCategoryTitlesExpanded().setChecked(true);
-                    } else if (Shopping.CATEGORY_TITLES_CONTRACTED.equals(getShopping().getDefaultCategoryTitles())) {
+                    } else if (getShopping().getDefaultCategoryTitles().equals(Shopping.CATEGORY_TITLES_CONTRACTED)) {
                         getCategoryTitlesContracted().setChecked(true);
                     }
 
-                    if (Shopping.STORE_TITLES_EXPANDED.equals(getShopping().getDefaultStoreTitles())) {
+                    if (getShopping().getDefaultStoreTitles().equals(Shopping.STORE_TITLES_EXPANDED)) {
                         getStoreTitlesExpanded().setChecked(true);
-                    } else if (Shopping.STORE_TITLES_CONTRACTED.equals(getShopping().getDefaultStoreTitles())) {
+                    } else if (getShopping().getDefaultStoreTitles().equals(Shopping.STORE_TITLES_CONTRACTED)) {
                         getStoreTitlesContracted().setChecked(true);
                     }
 
-                    if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                    if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                         getSwipingOn().setChecked(true);
-                    } else if (Shopping.SWIPING_OFF.equals(getShopping().getSwipingOption())) {
+                    } else if (getShopping().getSwipingOption().equals(Shopping.SWIPING_OFF)) {
                         getSwipingOff().setChecked(true);
                     }
 
-                    if (Shopping.PICTURES_ON.equals(getShopping().getPicturesOption())) {
+                    if (getShopping().getPicturesOption().equals(Shopping.PICTURES_ON)) {
                         getPicturesOn().setChecked(true);
-                    } else if (Shopping.PICTURES_OFF.equals(getShopping().getPicturesOption())) {
+                    } else if (getShopping().getPicturesOption().equals(Shopping.PICTURES_OFF)) {
                         getPicturesOff().setChecked(true);
                     }
 
-                    if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataQuantity())) {
+                    if (getShopping().getOptionalDataQuantity().equals(Shopping.OPTIONAL_DATA_ON)) {
                         getOptionalDataQuantity().setChecked(true);
-                    } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataQuantity())) {
+                    } else if (getShopping().getOptionalDataQuantity().equals(Shopping.OPTIONAL_DATA_OFF)) {
                         getOptionalDataQuantity().setChecked(false);
                     }
 
-                    if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataPrice())) {
+                    if (getShopping().getOptionalDataPrice().equals(Shopping.OPTIONAL_DATA_ON)) {
                         getOptionalDataPrice().setChecked(true);
-                    } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataPrice())) {
+                    } else if (getShopping().getOptionalDataPrice().equals(Shopping.OPTIONAL_DATA_OFF)) {
                         getOptionalDataPrice().setChecked(false);
                     }
 
-                    if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataLocation())) {
+                    if (getShopping().getOptionalDataLocation().equals(Shopping.OPTIONAL_DATA_ON)) {
                         getOptionalDataLocation().setChecked(true);
-                    } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataLocation())) {
+                    } else if (getShopping().getOptionalDataLocation().equals(Shopping.OPTIONAL_DATA_OFF)) {
                         getOptionalDataLocation().setChecked(false);
                     }
 
-                    if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataNote())) {
+                    if (getShopping().getOptionalDataNote().equals(Shopping.OPTIONAL_DATA_ON)) {
                         getOptionalDataNote().setChecked(true);
-                    } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataNote())) {
+                    } else if (getShopping().getOptionalDataNote().equals(Shopping.OPTIONAL_DATA_OFF)) {
                         getOptionalDataNote().setChecked(false);
                     }
 

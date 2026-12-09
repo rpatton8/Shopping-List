@@ -328,12 +328,12 @@ public class ShoppingList extends Fragment {
 
         getShoppingListRecyclerView().setOnTouchListener(new OnSwipeTouchListener(getView().getContext()) {
             void onSwipeLeft() {
-                if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                     moveLeftInShoppingList();
                 }
             }
             void onSwipeRight() {
-                if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                     moveRightInShoppingList();
                 }
             }

@@ -643,6 +643,7 @@ public class EditItem extends Fragment {
         setNoteLabel(getView().findViewById(R.id.noteLabel));
         setNoteInput(getView().findViewById(R.id.noteInput));
 
+        // to do: set optional data
         getQuantityInput().setText("test1");
         getPriceInput().setText("test2");
         getLocationInput().setText("test3");
@@ -1072,7 +1073,7 @@ public class EditItem extends Fragment {
                     }
                 }
 
-                String newItemName = "";
+                String newItemName;
                 if (!itemName.equals(oldItemName)) {
                     newItemName = itemName;
                     getDbItemHelper().changeItemName(oldItemName, newItemName);
@@ -1085,11 +1086,11 @@ public class EditItem extends Fragment {
                 String location = getLocationInput().getText().toString();
                 String note = getNoteInput().getText().toString();
 
-                String status = "";
-                if (isInStock()) status = "instock";
-                if (isPaused()) status = "paused";
-                if (isNeeded()) status = "needed";
-                String checked = "unchecked";  // set as checked if item is needed and checked before editing
+                String status = getString(R.string.emptyString);
+                if (isInStock()) status = getString(R.string.instock);
+                if (isPaused()) status = getString(R.string.paused);
+                if (isNeeded()) status = getString(R.string.needed);
+                String checked = getString(R.string.unchecked);  // set as checked if item is needed and checked before editing
 
                 getDbItemHelper().changeItem(itemName, itemType, itemCategory, itemStore);
                 getDbStatusHelper().changeStatus(itemName, status, checked);

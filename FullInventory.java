@@ -858,11 +858,11 @@ public class FullInventory extends Fragment {
         setCurrentBottomMenu(MENU_NONE);
 
         setFullInventoryTitle(getView().findViewById(R.id.fullInventoryTitle));
-        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
             getFullInventoryTitle().setText(getString(R.string.byCategoryAll));
-        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
             getFullInventoryTitle().setText(getString(R.string.byStoreAll));
-        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
             getFullInventoryTitle().setText(getString(R.string.alphabeticalAll));
         }
 
@@ -1195,9 +1195,9 @@ public class FullInventory extends Fragment {
                         getSearchPopup().setVisibility(View.GONE);
                         getSearchInventoryRecyclerView().setVisibility(View.GONE);
                         getFullInventoryTitle().setText(getLastMainTitle());
-                        if (getLastMainTitle().equals("Individual Categories")) {
+                        if (getLastMainTitle().equals(getString(R.string.individualCategories))) {
                             getIndividualCategoriesLayout().setVisibility(View.VISIBLE);
-                        } else if (getLastMainTitle().equals("Individual Stores")) {
+                        } else if (getLastMainTitle().equals(getString(R.string.individualStores))) {
                             getIndividualStoresLayout().setVisibility(View.VISIBLE);
                         } else {
                             getFullInventoryRecyclerView().setVisibility(View.VISIBLE);
@@ -1240,13 +1240,13 @@ public class FullInventory extends Fragment {
         getSortAlphabetical().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 getShopping().setInventorySortBy(Shopping.SORT_ALPHABETICAL);
-                if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+                if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                     getFullInventoryTitle().setText(getString(R.string.alphabeticalAll));
-                } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                     getFullInventoryTitle().setText(getString(R.string.alphabeticalInStock));
-                } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                     getFullInventoryTitle().setText(getString(R.string.alphabeticalNeeded));
-                } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                     getFullInventoryTitle().setText(getString(R.string.alphabeticalPaused));
                 }
                 getFullInventoryAdapter().notifyDataSetChanged();
@@ -1270,13 +1270,13 @@ public class FullInventory extends Fragment {
         getSortByCategory().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 getShopping().setInventorySortBy(Shopping.SORT_BY_CATEGORY);
-                if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+                if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                     getFullInventoryTitle().setText(getString(R.string.byCategoryAll));
-                } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                     getFullInventoryTitle().setText(getString(R.string.byCategoryInStock));
-                } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                     getFullInventoryTitle().setText(getString(R.string.byCategoryNeeded));
-                } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                     getFullInventoryTitle().setText(getString(R.string.byCategoryPaused));
                 }
                 getFullInventoryAdapter().notifyDataSetChanged();
@@ -1300,13 +1300,13 @@ public class FullInventory extends Fragment {
         getSortByStore().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 getShopping().setInventorySortBy(Shopping.SORT_BY_STORE);
-                if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+                if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                     getFullInventoryTitle().setText(getString(R.string.byStoreAll));
-                } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                     getFullInventoryTitle().setText(getString(R.string.byStoreInStock));
-                } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                     getFullInventoryTitle().setText(getString(R.string.byStoreNeeded));
-                } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+                } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                     getFullInventoryTitle().setText(getString(R.string.byStorePaused));
                 }
                 getFullInventoryAdapter().notifyDataSetChanged();
@@ -1334,11 +1334,11 @@ public class FullInventory extends Fragment {
                     return;
                 }
                getShopping().setInventoryView(Shopping.VIEW_ALL);
-               if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+               if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
                    getFullInventoryTitle().setText(getString(R.string.byCategoryAll));
-               } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+               } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
                    getFullInventoryTitle().setText(getString(R.string.byStoreAll));
-               } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+               } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
                    getFullInventoryTitle().setText(getString(R.string.alphabeticalAll));
                }
                getFullInventoryAdapter().notifyDataSetChanged();
@@ -1353,11 +1353,11 @@ public class FullInventory extends Fragment {
                     return;
                 }
                 getShopping().setInventoryView(Shopping.VIEW_INSTOCK);
-                if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+                if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
                     getFullInventoryTitle().setText(getString(R.string.byCategoryInStock));
-                } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+                } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
                     getFullInventoryTitle().setText(getString(R.string.byStoreInStock));
-                } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+                } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
                     getFullInventoryTitle().setText(getString(R.string.alphabeticalInStock));
                 }
                 getFullInventoryAdapter().notifyDataSetChanged();
@@ -1372,11 +1372,11 @@ public class FullInventory extends Fragment {
                     return;
                 }
                 getShopping().setInventoryView(Shopping.VIEW_NEEDED);
-                if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+                if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
                     getFullInventoryTitle().setText(getString(R.string.byCategoryNeeded));
-                } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+                } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
                     getFullInventoryTitle().setText(getString(R.string.byStoreNeeded));
-                } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+                } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
                     getFullInventoryTitle().setText(getString(R.string.alphabeticalNeeded));
                 }
                 getFullInventoryAdapter().notifyDataSetChanged();
@@ -1391,11 +1391,11 @@ public class FullInventory extends Fragment {
                     return;
                 }
                 getShopping().setInventoryView(Shopping.VIEW_PAUSED);
-                if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+                if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
                     getFullInventoryTitle().setText(getString(R.string.byCategoryPaused));
-                } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+                } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
                     getFullInventoryTitle().setText(getString(R.string.byStorePaused));
-                } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+                } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
                     getFullInventoryTitle().setText(getString(R.string.alphabeticalPaused));
                 }
                 getFullInventoryAdapter().notifyDataSetChanged();
@@ -1538,12 +1538,12 @@ public class FullInventory extends Fragment {
 
         getFullInventoryRecyclerView().setOnTouchListener(new OnSwipeTouchListener(getView().getContext()) {
             void onSwipeLeft() {
-                if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                     moveLeftInFullInventory();
                 }
             }
             void onSwipeRight() {
-                if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                     moveRightInFullInventory();
                 }
             }
@@ -1551,12 +1551,12 @@ public class FullInventory extends Fragment {
 
         getIndividualCategoriesRecyclerView().setOnTouchListener(new OnSwipeTouchListener(getView().getContext()) {
             void onSwipeLeft() {
-                if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                     moveLeftInIndividualCategories();
                 }
             }
             void onSwipeRight() {
-                if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                     moveRightInIndividualCategories();
                 }
             }
@@ -1564,12 +1564,12 @@ public class FullInventory extends Fragment {
 
         getIndividualStoresRecyclerView().setOnTouchListener(new OnSwipeTouchListener(getView().getContext()) {
             void onSwipeLeft() {
-                if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                     moveLeftInIndividualStores();
                 }
             }
             void onSwipeRight() {
-                if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
+                if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
                     moveRightInIndividualStores();
                 }
             }
@@ -1579,37 +1579,37 @@ public class FullInventory extends Fragment {
     }
 
     private void moveLeftInFullInventory() {
-        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
             getShopping().setInventorySortBy(Shopping.SORT_BY_STORE);
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                 getFullInventoryTitle().setText(getString(R.string.byStoreAll));
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                 getFullInventoryTitle().setText(getString(R.string.byStoreInStock));
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                 getFullInventoryTitle().setText(getString(R.string.byStoreNeeded));
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                 getFullInventoryTitle().setText(getString(R.string.byStorePaused));
             }
-        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
             getShopping().setInventorySortBy(Shopping.SORT_ALPHABETICAL);
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                 getFullInventoryTitle().setText(getString(R.string.alphabeticalAll));
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                 getFullInventoryTitle().setText(getString(R.string.alphabeticalInStock));
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                 getFullInventoryTitle().setText(getString(R.string.alphabeticalNeeded));
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                 getFullInventoryTitle().setText(getString(R.string.alphabeticalPaused));
             }
-        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
             getShopping().setInventorySortBy(Shopping.SORT_BY_CATEGORY);
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                 getFullInventoryTitle().setText(getString(R.string.byCategoryAll));
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                 getFullInventoryTitle().setText(getString(R.string.byCategoryInStock));
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                 getFullInventoryTitle().setText(getString(R.string.byCategoryNeeded));
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                 getFullInventoryTitle().setText(getString(R.string.byCategoryPaused));
             }
         }
@@ -1617,37 +1617,37 @@ public class FullInventory extends Fragment {
     }
 
     private void moveRightInFullInventory() {
-        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
             getShopping().setInventorySortBy(Shopping.SORT_ALPHABETICAL);
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                 getFullInventoryTitle().setText(getString(R.string.alphabeticalAll));
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                 getFullInventoryTitle().setText(getString(R.string.alphabeticalInStock));
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                 getFullInventoryTitle().setText(getString(R.string.alphabeticalNeeded));
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                 getFullInventoryTitle().setText(getString(R.string.alphabeticalPaused));
             }
-        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
             getShopping().setInventorySortBy(Shopping.SORT_BY_CATEGORY);
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                 getFullInventoryTitle().setText(getString(R.string.byCategoryAll));
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                 getFullInventoryTitle().setText(getString(R.string.byCategoryInStock));
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                 getFullInventoryTitle().setText(getString(R.string.byCategoryNeeded));
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                 getFullInventoryTitle().setText(getString(R.string.byCategoryPaused));
             }
-        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
+        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
             getShopping().setInventorySortBy(Shopping.SORT_BY_STORE);
-            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
+            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
                 getFullInventoryTitle().setText(getString(R.string.byStoreAll));
-            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
                 getFullInventoryTitle().setText(getString(R.string.byStoreInStock));
-            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
                 getFullInventoryTitle().setText(getString(R.string.byStoreNeeded));
-            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
+            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
                 getFullInventoryTitle().setText(getString(R.string.byStorePaused));
             }
         }

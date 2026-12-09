@@ -1266,6 +1266,7 @@ public class Shopping extends AppCompatActivity {
     }
 
     void initializeData() {
+
         setDbItemHelper(new DBItemHelper(getThis()));
         setDbStatusHelper(new DBStatusHelper(getThis()));
         setDbCategoryHelper(new DBCategoryHelper(getThis()));
@@ -1311,8 +1312,8 @@ public class Shopping extends AppCompatActivity {
         setItemInPictureDialog(null);
         setReorderItemsCategory(getString(R.string.emptyString));
         setReorderItemsStore(getString(R.string.emptyString));
-        setIndividualCategory("");
-        setIndividualStore("");
+        setIndividualCategory(getString(R.string.emptyString));
+        setIndividualStore(getString(R.string.emptyString));
         setEditItemInInventory(false);
         setEditItemInSearchResults(false);
         setEditItemInIndividualCategories(false);
@@ -1374,7 +1375,12 @@ public class Shopping extends AppCompatActivity {
         }
 
         String defaultReorderingMethod = sharedPref.getString(getString(R.string.sp_default_reorder_method), getString(R.string.spDefaultReordering));
-        if (defaultReorderingMethod.equals(getString(R.string.spUpAndDownArrows))) {
+        if (defaultReorderingMethod.equals(getString(R.string.spDragAndDrop))) {
+            setDefaultReorderingMethod(DRAG_AND_DROP);
+            setReorderCategoryMethod(DRAG_AND_DROP);
+            setReorderStoreMethod(DRAG_AND_DROP);
+            setReorderItemMethod(DRAG_AND_DROP);
+        } else if (defaultReorderingMethod.equals(getString(R.string.spUpAndDownArrows))) {
             setDefaultReorderingMethod(UP_AND_DOWN_ARROWS);
             setReorderCategoryMethod(UP_AND_DOWN_ARROWS);
             setReorderStoreMethod(UP_AND_DOWN_ARROWS);
@@ -1384,11 +1390,6 @@ public class Shopping extends AppCompatActivity {
             setReorderCategoryMethod(WITH_NUMBERS);
             setReorderStoreMethod(WITH_NUMBERS);
             setReorderItemMethod(WITH_NUMBERS);
-        } else if (defaultReorderingMethod.equals(getString(R.string.spDragAndDrop))) {
-            setDefaultReorderingMethod(DRAG_AND_DROP);
-            setReorderCategoryMethod(DRAG_AND_DROP);
-            setReorderStoreMethod(DRAG_AND_DROP);
-            setReorderItemMethod(DRAG_AND_DROP);
         }
 
         String colorScheme = sharedPref.getString(getString(R.string.sp_color_scheme), getString(R.string.spDefaultColorScheme));

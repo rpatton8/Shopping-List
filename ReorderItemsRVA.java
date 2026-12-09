@@ -157,7 +157,11 @@ class ReorderItemsRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
-        if (holder instanceof ReorderItemsRVH) {
+        if (holder instanceof ReorderItemsHeaderRVH) {
+            ReorderItemsHeaderRVH itemHolder = (ReorderItemsHeaderRVH) holder;
+            // to do
+
+        } else if (holder instanceof ReorderItemsRVH) {
             ReorderItemsRVH itemHolder = (ReorderItemsRVH) holder;
             int itemIndex = position - 1;
 

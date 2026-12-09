@@ -18,6 +18,20 @@
         android:text="@string/name"
         android:textSize="24sp" />
 
+    <!--Drag and Drop-->
+
+    <TextView
+        android:id="@+id/dragAndDropEmoji"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:text="😀"
+        android:textSize="28sp"
+        android:translationY="4dp"
+        android:translationX="25dp"
+        app:layout_constraintRight_toRightOf="parent"
+        android:contentDescription="@string/dragAndDropEmojis"
+        android:visibility="gone" />
+
     <!--Up/Down Arrows-->
 
     <ImageView
@@ -37,19 +51,6 @@
         app:layout_constraintRight_toRightOf="parent"
         android:contentDescription="@string/triangleUp"
         android:visibility="visible" />
-
-    <!--Drag and Drop-->
-
-    <TextView
-        android:id="@+id/dragAndDropEmoji"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:text="😀"
-        android:textSize="28sp"
-        android:translationY="4dp"
-        app:layout_constraintRight_toRightOf="parent"
-        android:contentDescription="@string/dragAndDropEmojis"
-        android:visibility="gone" />
 
     <!--With Numbers-->
 
