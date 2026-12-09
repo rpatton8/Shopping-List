@@ -46,6 +46,7 @@ public class FullInventory extends Fragment {
     private static final String MENU_NONE = ShoppingApp.getStringRes(R.string.cvMenuNone);
 
     private TextView editDataBreak;
+    private LinearLayout popupLayout;
     private Button addPopup;
     private Button editPopup;
     private Button removePopup;
@@ -221,6 +222,14 @@ public class FullInventory extends Fragment {
 
     private void setEditDataBreak(TextView editDataBreak) {
         getThis().editDataBreak = editDataBreak;
+    }
+
+    private LinearLayout getPopupLayout() {
+        return getThis().popupLayout;
+    }
+
+    private void setPopupLayout(LinearLayout popupLayout) {
+        getThis().popupLayout = popupLayout;
     }
 
     private Button getAddPopup() {
@@ -618,35 +627,35 @@ public class FullInventory extends Fragment {
     }
 
     private int getFullInventoryHeight() {
-        return fullInventoryHeight;
+        return getThis().fullInventoryHeight;
     }
 
     private void setFullInventoryHeight(int fullInventoryHeight) {
-        this.fullInventoryHeight = fullInventoryHeight;
+        getThis().fullInventoryHeight = fullInventoryHeight;
     }
 
     private int getSearchInventoryHeight() {
-        return searchInventoryHeight;
+        return getThis().searchInventoryHeight;
     }
 
     private void setSearchInventoryHeight(int searchInventoryHeight) {
-        this.searchInventoryHeight = searchInventoryHeight;
+        getThis().searchInventoryHeight = searchInventoryHeight;
     }
 
     private int getIndividualCategoriesHeight() {
-        return individualCategoriesHeight;
+        return getThis().individualCategoriesHeight;
     }
 
     private void setIndividualCategoriesHeight(int individualCategoriesHeight) {
-        this.individualCategoriesHeight = individualCategoriesHeight;
+        getThis().individualCategoriesHeight = individualCategoriesHeight;
     }
 
     private int getIndividualStoresHeight() {
-        return individualStoresHeight;
+        return getThis().individualStoresHeight;
     }
 
     private void setIndividualStoresHeight(int individualStoresHeight) {
-        this.individualStoresHeight = individualStoresHeight;
+        getThis().individualStoresHeight = individualStoresHeight;
     }
 
     private Button getSortAlphabetical() {
@@ -834,6 +843,7 @@ public class FullInventory extends Fragment {
         setAddEditItem(getView().findViewById(R.id.addEditItem));
         setAddRemoveStore(getView().findViewById(R.id.addRemoveStore));
         setEditDataBreak(getView().findViewById(R.id.editDataBreak));
+        setPopupLayout(getView().findViewById(R.id.popupLayout));
         setAddPopup(getView().findViewById(R.id.addPopup));
         setEditPopup(getView().findViewById(R.id.editPopup));
         setRemovePopup(getView().findViewById(R.id.removePopup));
@@ -953,10 +963,7 @@ public class FullInventory extends Fragment {
                 if (getCurrentBottomMenu().equals(MENU_NONE)) {
                     getEditDataBreak().setText(getString(R.string.category));
                     getEditDataBreak().setVisibility(View.VISIBLE);
-                    getAddPopup().setVisibility(View.VISIBLE);
-                    getEditPopup().setVisibility(View.VISIBLE);
-                    getRemovePopup().setVisibility(View.VISIBLE);
-                    getReorderPopup().setVisibility(View.VISIBLE);
+                    getPopupLayout().setVisibility(View.VISIBLE);
                     setCurrentBottomMenu(MENU_CATEGORY);
                     setEditControlsExpanded(true);
 
@@ -968,10 +975,7 @@ public class FullInventory extends Fragment {
 
                 } else if (getCurrentBottomMenu().equals(MENU_CATEGORY)) {
                     getEditDataBreak().setVisibility(View.GONE);
-                    getAddPopup().setVisibility(View.GONE);
-                    getEditPopup().setVisibility(View.GONE);
-                    getRemovePopup().setVisibility(View.GONE);
-                    getReorderPopup().setVisibility(View.GONE);
+                    getPopupLayout().setVisibility(View.GONE);
                     setCurrentBottomMenu(MENU_NONE);
                     setEditControlsExpanded(false);
 
@@ -993,10 +997,7 @@ public class FullInventory extends Fragment {
                 if (getCurrentBottomMenu().equals(MENU_NONE)) {
                     getEditDataBreak().setText(getString(R.string.item));
                     getEditDataBreak().setVisibility(View.VISIBLE);
-                    getAddPopup().setVisibility(View.VISIBLE);
-                    getEditPopup().setVisibility(View.VISIBLE);
-                    getRemovePopup().setVisibility(View.VISIBLE);
-                    getReorderPopup().setVisibility(View.VISIBLE);
+                    getPopupLayout().setVisibility(View.VISIBLE);
                     setCurrentBottomMenu(MENU_ITEM);
                     setEditControlsExpanded(true);
 
@@ -1008,10 +1009,7 @@ public class FullInventory extends Fragment {
 
                 } else if (getCurrentBottomMenu().equals(MENU_ITEM)) {
                     getEditDataBreak().setVisibility(View.GONE);
-                    getAddPopup().setVisibility(View.GONE);
-                    getEditPopup().setVisibility(View.GONE);
-                    getRemovePopup().setVisibility(View.GONE);
-                    getReorderPopup().setVisibility(View.GONE);
+                    getPopupLayout().setVisibility(View.GONE);
                     setCurrentBottomMenu(MENU_NONE);
                     setEditControlsExpanded(false);
 
@@ -1033,10 +1031,7 @@ public class FullInventory extends Fragment {
                 if (getCurrentBottomMenu().equals(MENU_NONE)) {
                     getEditDataBreak().setText(getString(R.string.store));
                     getEditDataBreak().setVisibility(View.VISIBLE);
-                    getAddPopup().setVisibility(View.VISIBLE);
-                    getEditPopup().setVisibility(View.VISIBLE);
-                    getRemovePopup().setVisibility(View.VISIBLE);
-                    getReorderPopup().setVisibility(View.VISIBLE);
+                    getPopupLayout().setVisibility(View.VISIBLE);
                     setCurrentBottomMenu(MENU_STORE);
                     setEditControlsExpanded(true);
 
@@ -1048,10 +1043,7 @@ public class FullInventory extends Fragment {
 
                 } else if (getCurrentBottomMenu().equals(MENU_STORE)) {
                     getEditDataBreak().setVisibility(View.GONE);
-                    getAddPopup().setVisibility(View.GONE);
-                    getEditPopup().setVisibility(View.GONE);
-                    getRemovePopup().setVisibility(View.GONE);
-                    getReorderPopup().setVisibility(View.GONE);
+                    getPopupLayout().setVisibility(View.GONE);
                     setCurrentBottomMenu(MENU_NONE);
                     setEditControlsExpanded(false);
 

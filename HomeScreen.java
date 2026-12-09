@@ -636,11 +636,11 @@ public class HomeScreen extends Fragment {
                     } else if (Shopping.SORT_BY_STORE.equals(getShopping().getDefaultSortBy())) {
                         getSortByStore().setChecked(true);
                     }
-                    if (Shopping.DRAG_AND_DROP.equals(getShopping().getReorderingMethod())) {
+                    if (Shopping.DRAG_AND_DROP.equals(getShopping().getDefaultReorderingMethod())) {
                         getDragAndDrop().setChecked(true);
-                    } else if (Shopping.UP_AND_DOWN_ARROWS.equals(getShopping().getReorderingMethod())) {
+                    } else if (Shopping.UP_AND_DOWN_ARROWS.equals(getShopping().getDefaultReorderingMethod())) {
                         getUpAndDownArrows().setChecked(true);
-                    } else if (Shopping.WITH_NUMBERS.equals(getShopping().getReorderingMethod())) {
+                    } else if (Shopping.WITH_NUMBERS.equals(getShopping().getDefaultReorderingMethod())) {
                         getWithNumbers().setChecked(true);
                     }
 
@@ -811,30 +811,30 @@ public class HomeScreen extends Fragment {
 
         getDragAndDrop().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                getShopping().setReorderingMethod(Shopping.DRAG_AND_DROP);
+                getShopping().setDefaultReorderingMethod(Shopping.DRAG_AND_DROP);
                 SharedPreferences sharedPref = getContext().getSharedPreferences(getString(R.string.spPreferencesFile), Context.MODE_PRIVATE);
                 SharedPreferences.Editor editor = sharedPref.edit();
-                editor.putString(getString(R.string.sp_reorder_method), getString(R.string.spDragAndDrop));
+                editor.putString(getString(R.string.sp_default_reorder_method), getString(R.string.spDragAndDrop));
                 editor.apply();
             }
         });
 
         getUpAndDownArrows().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                getShopping().setReorderingMethod(Shopping.UP_AND_DOWN_ARROWS);
+                getShopping().setDefaultReorderingMethod(Shopping.UP_AND_DOWN_ARROWS);
                 SharedPreferences sharedPref = getContext().getSharedPreferences(getString(R.string.spPreferencesFile), Context.MODE_PRIVATE);
                 SharedPreferences.Editor editor = sharedPref.edit();
-                editor.putString(getString(R.string.sp_reorder_method), getString(R.string.spUpAndDownArrows));
+                editor.putString(getString(R.string.sp_default_reorder_method), getString(R.string.spUpAndDownArrows));
                 editor.apply();
             }
         });
 
         getWithNumbers().setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                getShopping().setReorderingMethod(Shopping.WITH_NUMBERS);
+                getShopping().setDefaultReorderingMethod(Shopping.WITH_NUMBERS);
                 SharedPreferences sharedPref = getContext().getSharedPreferences(getString(R.string.spPreferencesFile), Context.MODE_PRIVATE);
                 SharedPreferences.Editor editor = sharedPref.edit();
-                editor.putString(getString(R.string.sp_reorder_method), getString(R.string.spWithNumbers));
+                editor.putString(getString(R.string.sp_default_reorder_method), getString(R.string.spWithNumbers));
                 editor.apply();
             }
         });
@@ -963,10 +963,10 @@ public class HomeScreen extends Fragment {
                 SharedPreferences.Editor editor = sharedPref.edit();
                 if (getShopping().getOptionalDataQuantity().equals(Shopping.OPTIONAL_DATA_ON)) {
                     getShopping().setOptionalDataQuantity(Shopping.OPTIONAL_DATA_OFF);
-                    editor.putString(getString(R.string.sp_optional_data_quantity), getString(R.string.spOptionalDataOff));
+                    editor.putString(getString(R.string.sp_optional_data_quantity), getString(R.string.spOptionalDataQuantityOff));
                 } else if (getShopping().getOptionalDataQuantity().equals(Shopping.OPTIONAL_DATA_OFF)) {
                     getShopping().setOptionalDataQuantity(Shopping.OPTIONAL_DATA_ON);
-                    editor.putString(getString(R.string.sp_optional_data_quantity), getString(R.string.spOptionalDataOn));
+                    editor.putString(getString(R.string.sp_optional_data_quantity), getString(R.string.spOptionalDataQuantityOn));
                 }
                 editor.apply();
             }
@@ -978,10 +978,10 @@ public class HomeScreen extends Fragment {
                 SharedPreferences.Editor editor = sharedPref.edit();
                 if (getShopping().getOptionalDataPrice().equals(Shopping.OPTIONAL_DATA_ON)) {
                     getShopping().setOptionalDataPrice(Shopping.OPTIONAL_DATA_OFF);
-                    editor.putString(getString(R.string.sp_optional_data_price), getString(R.string.spOptionalDataOff));
+                    editor.putString(getString(R.string.sp_optional_data_price), getString(R.string.spOptionalDataPriceOff));
                 } else if (getShopping().getOptionalDataPrice().equals(Shopping.OPTIONAL_DATA_OFF)) {
                     getShopping().setOptionalDataPrice(Shopping.OPTIONAL_DATA_ON);
-                    editor.putString(getString(R.string.sp_optional_data_price), getString(R.string.spOptionalDataOn));
+                    editor.putString(getString(R.string.sp_optional_data_price), getString(R.string.spOptionalDataPriceOn));
                 }
                 editor.apply();
             }
@@ -993,10 +993,10 @@ public class HomeScreen extends Fragment {
                 SharedPreferences.Editor editor = sharedPref.edit();
                 if (getShopping().getOptionalDataLocation().equals(Shopping.OPTIONAL_DATA_ON)) {
                     getShopping().setOptionalDataLocation(Shopping.OPTIONAL_DATA_OFF);
-                    editor.putString(getString(R.string.sp_optional_data_location), getString(R.string.spOptionalDataOff));
+                    editor.putString(getString(R.string.sp_optional_data_location), getString(R.string.spOptionalDataLocationOff));
                 } else if (getShopping().getOptionalDataLocation().equals(Shopping.OPTIONAL_DATA_OFF)) {
                     getShopping().setOptionalDataLocation(Shopping.OPTIONAL_DATA_ON);
-                    editor.putString(getString(R.string.sp_optional_data_location), getString(R.string.spOptionalDataOn));
+                    editor.putString(getString(R.string.sp_optional_data_location), getString(R.string.spOptionalDataLocationOn));
                 }
                 editor.apply();
             }
@@ -1008,10 +1008,10 @@ public class HomeScreen extends Fragment {
                 SharedPreferences.Editor editor = sharedPref.edit();
                 if (getShopping().getOptionalDataNote().equals(Shopping.OPTIONAL_DATA_ON)) {
                     getShopping().setOptionalDataNote(Shopping.OPTIONAL_DATA_OFF);
-                    editor.putString(getString(R.string.sp_optional_data_note), getString(R.string.spOptionalDataOff));
+                    editor.putString(getString(R.string.sp_optional_data_note), getString(R.string.spOptionalDataNoteOff));
                 } else if (getShopping().getOptionalDataNote().equals(Shopping.OPTIONAL_DATA_OFF)) {
                     getShopping().setOptionalDataNote(Shopping.OPTIONAL_DATA_ON);
-                    editor.putString(getString(R.string.sp_optional_data_note), getString(R.string.spOptionalDataOn));
+                    editor.putString(getString(R.string.sp_optional_data_note), getString(R.string.spOptionalDataNoteOn));
                 }
                 editor.apply();
             }

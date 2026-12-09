@@ -263,9 +263,12 @@ class ReorderItemsRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             setStoreData(storeData);
 
             setCategoryLayout(getView().findViewById(R.id.categoryLayout));
-            setStoreLayout(getView().findViewById(R.id.storeLayout));
             setCategoryRadioButton(getView().findViewById(R.id.categoryRadioButton));
+            setCategorySpinner(getView().findViewById(R.id.categorySpinner));
+
+            setStoreLayout(getView().findViewById(R.id.storeLayout));
             setStoreRadioButton(getView().findViewById(R.id.storeRadioButton));
+            setStoreSpinner(getView().findViewById(R.id.storeSpinner));
 
             getCategoryRadioButton().setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
@@ -478,8 +481,8 @@ class ReorderItemsRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         public void onClick(View v) {
             int id = v.getId();
             int position = getBindingAdapterPosition();
-        }
 
+        }
     }
 
     //-------------------------------------Reorder Items--------------------------------------------
@@ -496,7 +499,7 @@ class ReorderItemsRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         private TextView itemName;
         private ImageView triangleDown;
         private ImageView triangleUp;
-        private ImageView dragAndDropEmoji;
+        private TextView dragAndDropEmoji;
         private EditText withNumbersEditText;
         private ImageView withNumbersRefreshButton;
 
@@ -598,11 +601,11 @@ class ReorderItemsRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             getThis().triangleUp = triangleUp;
         }
 
-        private ImageView getDragAndDropEmoji() {
+        private TextView getDragAndDropEmoji() {
             return getThis().dragAndDropEmoji;
         }
 
-        private void setDragAndDropEmoji(ImageView dragAndDropEmoji) {
+        private void setDragAndDropEmoji(TextView dragAndDropEmoji) {
             getThis().dragAndDropEmoji = dragAndDropEmoji;
         }
 
@@ -665,13 +668,13 @@ class ReorderItemsRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int position = getBindingAdapterPosition();
             int itemIndex = position - 1;
 
-            if (getShopping().getReorderingMethod().equals(Shopping.DRAG_AND_DROP)) {
+            if (getShopping().getDefaultReorderingMethod().equals(Shopping.DRAG_AND_DROP)) {
 
                 if (id == getDragAndDropEmoji().getId()) {
 
                 }
 
-            } else if (getShopping().getReorderingMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
+            } else if (getShopping().getDefaultReorderingMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
 
                 if (getAdapter().getReorderBy().equals(REORDER_BY_CATEGORY)) {
                     if (id == getTriangleDown().getId()) {
@@ -717,7 +720,7 @@ class ReorderItemsRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
 
-            } else if (getShopping().getReorderingMethod().equals(Shopping.WITH_NUMBERS)) {
+            } else if (getShopping().getDefaultReorderingMethod().equals(Shopping.WITH_NUMBERS)) {
 
                 if (id == getWithNumbersEditText().getId()) {
 

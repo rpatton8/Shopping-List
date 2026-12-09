@@ -110,7 +110,7 @@ class ReorderCategoriesRVA extends RecyclerView.Adapter<ReorderCategoriesRVA.Reo
         private TextView categoryName;
         private ImageView triangleDown;
         private ImageView triangleUp;
-        private ImageView dragAndDropEmoji;
+        private TextView dragAndDropEmoji;
         private EditText withNumbersEditText;
         private ImageView withNumbersRefreshButton;
 
@@ -137,7 +137,7 @@ class ReorderCategoriesRVA extends RecyclerView.Adapter<ReorderCategoriesRVA.Reo
             getWithNumbersEditText().setOnClickListener(getThis());
             getWithNumbersRefreshButton().setOnClickListener(getThis());
 
-            if (getShopping().getReorderingMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
+            if (getShopping().getReorderCategoryMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
 
                 getTriangleDown().setVisibility(View.VISIBLE);
                 getTriangleUp().setVisibility(View.VISIBLE);
@@ -145,7 +145,7 @@ class ReorderCategoriesRVA extends RecyclerView.Adapter<ReorderCategoriesRVA.Reo
                 getWithNumbersEditText().setVisibility(View.GONE);
                 getWithNumbersRefreshButton().setVisibility(View.GONE);
 
-            } else if (getShopping().getReorderingMethod().equals(Shopping.DRAG_AND_DROP)) {
+            } else if (getShopping().getReorderCategoryMethod().equals(Shopping.DRAG_AND_DROP)) {
 
                 getTriangleDown().setVisibility(View.GONE);
                 getTriangleUp().setVisibility(View.GONE);
@@ -153,7 +153,7 @@ class ReorderCategoriesRVA extends RecyclerView.Adapter<ReorderCategoriesRVA.Reo
                 getWithNumbersEditText().setVisibility(View.GONE);
                 getWithNumbersRefreshButton().setVisibility(View.GONE);
 
-            } else if (getShopping().getReorderingMethod().equals(Shopping.WITH_NUMBERS)) {
+            } else if (getShopping().getReorderCategoryMethod().equals(Shopping.WITH_NUMBERS)) {
 
                 getTriangleDown().setVisibility(View.GONE);
                 getTriangleUp().setVisibility(View.GONE);
@@ -232,11 +232,11 @@ class ReorderCategoriesRVA extends RecyclerView.Adapter<ReorderCategoriesRVA.Reo
             getThis().triangleUp = triangleUp;
         }
 
-        private ImageView getDragAndDropEmoji() {
+        private TextView getDragAndDropEmoji() {
             return getThis().dragAndDropEmoji;
         }
 
-        private void setDragAndDropEmoji(ImageView dragAndDropEmoji) {
+        private void setDragAndDropEmoji(TextView dragAndDropEmoji) {
             getThis().dragAndDropEmoji = dragAndDropEmoji;
         }
 
@@ -279,7 +279,7 @@ class ReorderCategoriesRVA extends RecyclerView.Adapter<ReorderCategoriesRVA.Reo
             int id = v.getId();
             int position = getBindingAdapterPosition();
 
-            if (getShopping().getReorderingMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
+            if (getShopping().getReorderCategoryMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
 
                 System.out.println("UP_AND_DOWN_ARROWS reordering");
 
@@ -339,11 +339,11 @@ class ReorderCategoriesRVA extends RecyclerView.Adapter<ReorderCategoriesRVA.Reo
                     getShopping().loadFragment(new ReorderCategories());
                 }
 
-            } else if (getShopping().getReorderingMethod().equals(Shopping.DRAG_AND_DROP)) {
+            } else if (getShopping().getReorderCategoryMethod().equals(Shopping.DRAG_AND_DROP)) {
 
                 System.out.println("DRAG_AND_DROP reordering");
 
-            } else if (getShopping().getReorderingMethod().equals(Shopping.WITH_NUMBERS)) {
+            } else if (getShopping().getReorderCategoryMethod().equals(Shopping.WITH_NUMBERS)) {
 
                 System.out.println("WITH_NUMBERS reordering");
 

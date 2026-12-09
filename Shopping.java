@@ -127,7 +127,10 @@ public class Shopping extends AppCompatActivity {
     static final String ITEMS_EXPANDED = ShoppingApp.getStringRes(R.string.cvItemsExpanded);
     static final String ITEMS_CONTRACTED = ShoppingApp.getStringRes(R.string.cvItemsContracted);
 
-    private String reorderingMethod;
+    private String reorderCategoryMethod;
+    private String reorderStoreMethod;
+    private String reorderItemMethod;
+    private String defaultReorderingMethod;
     static final String DRAG_AND_DROP = ShoppingApp.getStringRes(R.string.cvDragAndDrop);
     static final String UP_AND_DOWN_ARROWS = ShoppingApp.getStringRes(R.string.cvUpAndDownArrows);
     static final String WITH_NUMBERS = ShoppingApp.getStringRes(R.string.cvWithNumbers);
@@ -852,12 +855,36 @@ public class Shopping extends AppCompatActivity {
         getThis().itemExpansion = itemExpansion;
     }
 
-    String getReorderingMethod() {
-        return getThis().reorderingMethod;
+    String getReorderCategoryMethod() {
+        return getThis().reorderCategoryMethod;
     }
 
-    void setReorderingMethod(String reorderingMethod) {
-        getThis().reorderingMethod = reorderingMethod;
+    void setReorderCategoryMethod(String reorderCategoryMethod) {
+        getThis().reorderCategoryMethod = reorderCategoryMethod;
+    }
+
+    String getReorderStoreMethod() {
+        return getThis().reorderStoreMethod;
+    }
+
+    void setReorderStoreMethod(String reorderStoreMethod) {
+        getThis().reorderStoreMethod = reorderStoreMethod;
+    }
+
+    String getReorderItemMethod() {
+        return getThis().reorderItemMethod;
+    }
+
+    void setReorderItemMethod(String reorderItemMethod) {
+        getThis().reorderItemMethod = reorderItemMethod;
+    }
+
+    String getDefaultReorderingMethod() {
+        return getThis().defaultReorderingMethod;
+    }
+
+    void setDefaultReorderingMethod(String defaultReorderingMethod) {
+        getThis().defaultReorderingMethod = defaultReorderingMethod;
     }
 
     String getColorScheme() {
@@ -1304,7 +1331,10 @@ public class Shopping extends AppCompatActivity {
         setDefaultStoreTitles(STORE_TITLES_EXPANDED);
         setInventoryView(VIEW_ALL);
         setItemExpansion(ITEMS_CONTRACTED);
-        setReorderingMethod(UP_AND_DOWN_ARROWS);
+        setDefaultReorderingMethod(UP_AND_DOWN_ARROWS);
+        setReorderCategoryMethod(getDefaultReorderingMethod());
+        setReorderStoreMethod(getDefaultReorderingMethod());
+        setReorderItemMethod(getDefaultReorderingMethod());
         setSwipingOption(SWIPING_ON);
         setPicturesOption(PICTURES_ON);
         setOptionalDataQuantity(OPTIONAL_DATA_OFF);
@@ -1343,63 +1373,72 @@ public class Shopping extends AppCompatActivity {
             setDefaultStoreTitles(STORE_TITLES_EXPANDED);
         }
 
-        String reorderingMethod = sharedPref.getString(getString(R.string.sp_reorder_method), getString(R.string.spDefaultReordering));
-        if (reorderingMethod.equals(getString(R.string.spUpAndDownArrows))) {
-            setReorderingMethod(UP_AND_DOWN_ARROWS);
-        } else if (reorderingMethod.equals(getString(R.string.spWithNumbers))) {
-            setReorderingMethod(WITH_NUMBERS);
-        } else {
-            setReorderingMethod(DRAG_AND_DROP);
+        String defaultReorderingMethod = sharedPref.getString(getString(R.string.sp_default_reorder_method), getString(R.string.spDefaultReordering));
+        if (defaultReorderingMethod.equals(getString(R.string.spUpAndDownArrows))) {
+            setDefaultReorderingMethod(UP_AND_DOWN_ARROWS);
+            setReorderCategoryMethod(UP_AND_DOWN_ARROWS);
+            setReorderStoreMethod(UP_AND_DOWN_ARROWS);
+            setReorderItemMethod(UP_AND_DOWN_ARROWS);
+        } else if (defaultReorderingMethod.equals(getString(R.string.spWithNumbers))) {
+            setDefaultReorderingMethod(WITH_NUMBERS);
+            setReorderCategoryMethod(WITH_NUMBERS);
+            setReorderStoreMethod(WITH_NUMBERS);
+            setReorderItemMethod(WITH_NUMBERS);
+        } else if (defaultReorderingMethod.equals(getString(R.string.spDragAndDrop))) {
+            setDefaultReorderingMethod(DRAG_AND_DROP);
+            setReorderCategoryMethod(DRAG_AND_DROP);
+            setReorderStoreMethod(DRAG_AND_DROP);
+            setReorderItemMethod(DRAG_AND_DROP);
         }
 
         String colorScheme = sharedPref.getString(getString(R.string.sp_color_scheme), getString(R.string.spDefaultColorScheme));
-        if (colorScheme.equals(getString(R.string.spColorScheme2))) {
+        if (colorScheme.equals(getString(R.string.spColorScheme1))) {
+            setColorScheme(COLOR_SCHEME_1);
+        } else if (colorScheme.equals(getString(R.string.spColorScheme2))) {
             setColorScheme(COLOR_SCHEME_2);
         } else if (colorScheme.equals(getString(R.string.spColorScheme3))) {
             setColorScheme(COLOR_SCHEME_3);
-        } else {
-            setColorScheme(COLOR_SCHEME_1);
         }
 
         String swipingOption = sharedPref.getString(getString(R.string.sp_swiping_option), getString(R.string.spDefaultSwipingOption));
         if (swipingOption.equals(getString(R.string.spSwipingOff))) {
             setSwipingOption(SWIPING_OFF);
-        } else {
+        } else if (swipingOption.equals(getString(R.string.spSwipingOn))) {
             setSwipingOption(SWIPING_ON);
         }
 
         String picturesOption = sharedPref.getString(getString(R.string.sp_pictures_option), getString(R.string.spDefaultPicturesOption));
         if (picturesOption.equals(getString(R.string.spPicturesOff))) {
             setPicturesOption(PICTURES_OFF);
-        } else {
+        } else if (picturesOption.equals(getString(R.string.spPicturesOn))) {
             setPicturesOption(PICTURES_ON);
         }
 
         String optionalDataQuantity = sharedPref.getString(getString(R.string.sp_optional_data_quantity), getString(R.string.spDefaultOptionalDataQuantity));
-        if (optionalDataQuantity.equals(getString(R.string.spOptionalDataOff))) {
+        if (optionalDataQuantity.equals(getString(R.string.spOptionalDataQuantityOff))) {
             setOptionalDataQuantity(OPTIONAL_DATA_OFF);
-        } else {
+        } else if (optionalDataQuantity.equals(getString(R.string.spOptionalDataQuantityOn))) {
             setOptionalDataQuantity(OPTIONAL_DATA_ON);
         }
 
         String optionalDataPrice = sharedPref.getString(getString(R.string.sp_optional_data_price), getString(R.string.spDefaultOptionalDataPrice));
-        if (optionalDataPrice.equals(getString(R.string.spOptionalDataOff))) {
+        if (optionalDataPrice.equals(getString(R.string.spOptionalDataPriceOff))) {
             setOptionalDataPrice(OPTIONAL_DATA_OFF);
-        } else {
+        } else if (optionalDataPrice.equals(getString(R.string.spOptionalDataPriceOn))) {
             setOptionalDataPrice(OPTIONAL_DATA_ON);
         }
 
         String optionalDataLocation = sharedPref.getString(getString(R.string.sp_optional_data_location), getString(R.string.spDefaultOptionalDataLocation));
-        if (optionalDataLocation.equals(getString(R.string.spOptionalDataOff))) {
+        if (optionalDataLocation.equals(getString(R.string.spOptionalDataLocationOff))) {
             setOptionalDataLocation(OPTIONAL_DATA_OFF);
-        } else {
+        } else if (optionalDataLocation.equals(getString(R.string.spOptionalDataLocationOn))) {
             setOptionalDataLocation(OPTIONAL_DATA_ON);
         }
 
         String optionalDataNote = sharedPref.getString(getString(R.string.sp_optional_data_note), getString(R.string.spDefaultOptionalDataNote));
-        if (optionalDataNote.equals(getString(R.string.spOptionalDataOff))) {
+        if (optionalDataNote.equals(getString(R.string.spOptionalDataNoteOff))) {
             setOptionalDataNote(OPTIONAL_DATA_OFF);
-        } else {
+        } else if (optionalDataNote.equals(getString(R.string.spOptionalDataNoteOn))) {
             setOptionalDataNote(OPTIONAL_DATA_ON);
         }
 

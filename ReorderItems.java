@@ -1,11 +1,11 @@
 package ryan.android.shopping;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,6 +18,13 @@ public class ReorderItems extends Fragment {
     private ItemData itemData;
     private CategoryData categoryData;
     private StoreData storeData;
+
+    private ImageView reorderItemsButton;
+    private boolean reorderOptionsVisible;
+    private Button dragAndDrop;
+    private Button UpAndDownArrows;
+    private Button withNumbers;
+
     private RecyclerView recyclerView;
     private ReorderItemsRVA rvAdapter;
     private Button finishReorderingButton;
@@ -36,8 +43,6 @@ public class ReorderItems extends Fragment {
     private void setView(View view) {
         getThis().view = view;
     }
-
-
 
     private Shopping getShopping() {
         return getThis().shopping;
@@ -77,6 +82,46 @@ public class ReorderItems extends Fragment {
 
     private void setStoreData(StoreData storeData) {
         getThis().storeData = storeData;
+    }
+
+    private ImageView getReorderItemsButton() {
+        return getThis().reorderItemsButton;
+    }
+
+    private void setReorderItemsButton(ImageView reorderItemsButton) {
+        getThis().reorderItemsButton = reorderItemsButton;
+    }
+
+    private boolean reorderOptionsVisible() {
+        return getThis().reorderOptionsVisible;
+    }
+
+    private void setReorderOptionsVisible(boolean reorderOptionsVisible) {
+        getThis().reorderOptionsVisible = reorderOptionsVisible;
+    }
+
+    private Button getDragAndDrop() {
+        return getThis().dragAndDrop;
+    }
+
+    private void setDragAndDrop(Button dragAndDrop) {
+        getThis().dragAndDrop = dragAndDrop;
+    }
+
+    private Button getUpAndDownArrows() {
+        return getThis().UpAndDownArrows;
+    }
+
+    private void setUpAndDownArrows(Button upAndDownArrows) {
+        getThis().UpAndDownArrows = upAndDownArrows;
+    }
+
+    private Button getWithNumbers() {
+        return getThis().withNumbers;
+    }
+
+    private void setWithNumbers(Button withNumbers) {
+        getThis().withNumbers = withNumbers;
     }
 
     private RecyclerView getRecyclerView() {
@@ -120,6 +165,61 @@ public class ReorderItems extends Fragment {
         setCategoryData(getShopping().getCategoryData());
         setStoreData(getShopping().getStoreData());
         setDbItemHelper(new DBItemHelper(getActivity()));
+
+        setReorderOptionsVisible(false);
+        setReorderItemsButton(getView().findViewById(R.id.reorderItemsButton));
+        setDragAndDrop(getView().findViewById(R.id.dragAndDrop));
+        setUpAndDownArrows(getView().findViewById(R.id.upAndDownArrows));
+        setWithNumbers(getView().findViewById(R.id.withNumbers));
+
+        getReorderItemsButton().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (reorderOptionsVisible()) {
+                    setReorderOptionsVisible(false);
+                    getDragAndDrop().setVisibility(View.GONE);
+                    getUpAndDownArrows().setVisibility(View.GONE);
+                    getWithNumbers().setVisibility(View.GONE);
+                } else {
+                    setReorderOptionsVisible(true);
+                    getDragAndDrop().setVisibility(View.VISIBLE);
+                    getUpAndDownArrows().setVisibility(View.VISIBLE);
+                    getWithNumbers().setVisibility(View.VISIBLE);
+                }
+            }
+        });
+
+        getDragAndDrop().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getShopping().setReorderStoreMethod(Shopping.DRAG_AND_DROP);
+                getDragAndDrop().setVisibility(View.GONE);
+                getUpAndDownArrows().setVisibility(View.GONE);
+                getWithNumbers().setVisibility(View.GONE);
+                setReorderOptionsVisible(false);
+                getRvAdapter().notifyDataSetChanged();
+            }
+        });
+
+        getUpAndDownArrows().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getShopping().setReorderStoreMethod(Shopping.UP_AND_DOWN_ARROWS);
+                getDragAndDrop().setVisibility(View.GONE);
+                getUpAndDownArrows().setVisibility(View.GONE);
+                getWithNumbers().setVisibility(View.GONE);
+                setReorderOptionsVisible(false);
+                getRvAdapter().notifyDataSetChanged();
+            }
+        });
+
+        getWithNumbers().setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                getShopping().setReorderStoreMethod(Shopping.WITH_NUMBERS);
+                getDragAndDrop().setVisibility(View.GONE);
+                getUpAndDownArrows().setVisibility(View.GONE);
+                getWithNumbers().setVisibility(View.GONE);
+                setReorderOptionsVisible(false);
+                getRvAdapter().notifyDataSetChanged();
+            }
+        });
 
         setRecyclerView(getView().findViewById(R.id.reorderItemsRecyclerView));
         getRecyclerView().setHasFixedSize(false);
