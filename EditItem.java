@@ -1,7 +1,5 @@
 package ryan.android.shopping;
 
-import androidx.camera.view.PreviewView;
-import androidx.fragment.app.Fragment;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,6 +12,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
+import androidx.camera.view.PreviewView;
+import androidx.fragment.app.Fragment;
 import java.util.ArrayList;
 
 public class EditItem extends Fragment {
@@ -643,7 +643,7 @@ public class EditItem extends Fragment {
         setNoteLabel(getView().findViewById(R.id.noteLabel));
         setNoteInput(getView().findViewById(R.id.noteInput));
 
-        // to do: set optional data
+        // to do: set optional data from database
         getQuantityInput().setText("test1");
         getPriceInput().setText("test2");
         getLocationInput().setText("test3");

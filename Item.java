@@ -1,7 +1,6 @@
 package ryan.android.shopping;
 
 import android.content.Context;
-import java.util.ArrayList;
 import java.util.LinkedList;
 
 class Item implements Comparable<Item> {
@@ -14,8 +13,7 @@ class Item implements Comparable<Item> {
     private Store store;
     private Status status;
     private Optional optionals;
-    private Picture picture;
-    //private LinkedList<Picture> pictures;
+    private LinkedList<Picture> pictures;
     private int categoryOrder;
     private int storeOrder;
 
@@ -26,6 +24,9 @@ class Item implements Comparable<Item> {
         setBrandType(brandType);
         setCategory(new Category(getContext(), getShopping(), category, this));
         setStore(new Store(getContext(), getShopping(), store, this));
+        setPictures(new LinkedList<>());
+        setCategoryOrder(0);
+        setStoreOrder(0);
     }
     
     private Item getThis() {
@@ -99,21 +100,21 @@ class Item implements Comparable<Item> {
         getThis().optionals = optionals;
     }
 
-    public Picture getPicture() {
-        return getThis().picture;
-    }
-
-    public void setPicture(Picture picture) {
-        getThis().picture = picture;
-    }
-
-    /*ArrayList<Picture> getPictures() {
+    LinkedList<Picture> getPictures() {
         return getThis().pictures;
     }
 
-    void setPictures(ArrayList<Picture> pictures) {
+    void setPictures(LinkedList<Picture> pictures) {
         getThis().pictures = pictures;
-    }*/
+    }
+
+    void addPicture(Picture picture) {
+        getPictures().add(picture);
+    }
+
+    void removePicture(Picture picture) {
+        getPictures().remove(picture);
+    }
 
     int getCategoryOrder() {
         return getThis().categoryOrder;

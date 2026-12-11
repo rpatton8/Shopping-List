@@ -1,9 +1,8 @@
 package ryan.android.shopping;
 
-import androidx.fragment.app.Fragment;
-import android.os.Bundle;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
@@ -14,6 +13,7 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.TextView;
+import androidx.fragment.app.Fragment;
 
 public class HomeScreen extends Fragment {
 
