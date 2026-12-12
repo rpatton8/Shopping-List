@@ -166,7 +166,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             } else if (viewType == R.layout.sort_by_category_rv_item) {
                 return new SortByCategoryItemRVH(getView(), getContext(), getShopping(), getThis(), getItemData(), getCategoryData(), getDbStatusHelper(), getDbCategoryHelper());
             } else if (viewType == R.layout.sort_by_category_rv_no_items) {
-                return new SortByCategoryNoItemsRVH(getView(), getContext(), getShopping(), getThis());
+                return new SortByCategoryNoItemsRVH(getView(), getShopping());
             } else return new RecyclerView.ViewHolder(getView()) {};
 
 
@@ -177,7 +177,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             } else if (viewType == R.layout.sort_by_store_rv_item) {
                 return new SortByStoreItemRVH(getView(), getContext(), getShopping(), getThis(), getItemData(), getStoreData(), getDbStatusHelper(), getDbStoreHelper());
             } else if (viewType == R.layout.sort_by_store_rv_no_items) {
-                return new SortByStoreNoItemsRVH(getView(), getContext(), getShopping(), getThis());
+                return new SortByStoreNoItemsRVH(getView(), getShopping());
             } else return new RecyclerView.ViewHolder(getView()) {};
 
         } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
@@ -209,6 +209,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         Item thisItem = null;
         String category = null;
         boolean isTitle = false;
+        boolean noItemCategory = false;
         int adjustedPosition;
 
         if (position < 0) return;
@@ -223,8 +224,10 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 int numItemsInCategory;
                 if (getItemData().getCategoryMap().get(category) == null) {
                     numItemsInCategory = 0;
+                    noItemCategory = true;
                 } else {
                     numItemsInCategory = getItemData().getCategoryMap().get(category).getCategoryItemsList().size();
+                    if (numItemsInCategory == 0) noItemCategory = true;
                 }
                 index += numItemsInCategory;
                 adjustedPosition--;
@@ -247,10 +250,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             SortByCategoryTitleRVH categoryTitleHolder = (SortByCategoryTitleRVH) holder;
             categoryTitleHolder.setCategory(category);
             categoryTitleHolder.getCategoryTitleText().setText(category);
-            //Category thisCategory = getItemData().getCategoryMap().get(category);
-
             categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.VISIBLE);
-            categoryTitleHolder.getNoItems().setVisibility(View.GONE);
 
             int numViewAllCategory = getCategoryData().getCategoryViewAllMap().get(category);
             int numViewInStockCategory = getCategoryData().getCategoryViewInStockMap().get(category);
@@ -258,13 +258,20 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int numViewPausedCategory = getCategoryData().getCategoryViewPausedMap().get(category);
 
             if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL) && numViewAllCategory == 0) {
-                categoryTitleHolder.getNoItems().setVisibility(View.VISIBLE);
+                categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
             } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK) && numViewInStockCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
             } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED) && numViewNeededCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
             } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED) && numViewPausedCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
+            }
+
+            SortByCategoryNoItemsRVH noItemsHolder = (SortByCategoryNoItemsRVH) holder;
+            if (noItemCategory) {
+                noItemsHolder.getNoItems().setVisibility(View.VISIBLE);
+            } else {
+                noItemsHolder.getNoItems().setVisibility(View.GONE);
             }
 
         } else {  // item data
@@ -481,6 +488,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         Item thisItem = null;
         String store = null;
         boolean isTitle = false;
+        boolean noItemStore = false;
         int adjustedPosition;
 
         if (position < 0) return;
@@ -495,8 +503,10 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 int numItemsInStore;
                 if (getItemData().getStoreMap().get(store) == null) {
                     numItemsInStore = 0;
+                    noItemStore = true;
                 } else {
                     numItemsInStore = getItemData().getStoreMap().get(store).getStoreItemsList().size();
+                    if (numItemsInStore == 0) noItemStore = true;
                 }
                 index += numItemsInStore;
                 adjustedPosition--;
@@ -519,10 +529,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             SortByStoreTitleRVH storeTitleHolder = (SortByStoreTitleRVH) holder;
             storeTitleHolder.setStore(store);
             storeTitleHolder.getStoreTitleText().setText(store);
-            //Store thisStore = getItemData().getStoreMap().get(store);
-
             storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.VISIBLE);
-            storeTitleHolder.getNoItems().setVisibility(View.GONE);
 
             int numViewAllStore = getStoreData().getStoreViewAllMap().get(store);
             int numViewInStockStore = getStoreData().getStoreViewInStockMap().get(store);
@@ -530,13 +537,20 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int numViewPausedStore = getStoreData().getStoreViewPausedMap().get(store);
 
             if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL) && numViewAllStore == 0) {
-                storeTitleHolder.getNoItems().setVisibility(View.VISIBLE);
+                storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
             } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK) && numViewInStockStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
             } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED) && numViewNeededStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
             } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED) && numViewPausedStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
+            }
+
+            SortByStoreNoItemsRVH noItemsHolder = (SortByStoreNoItemsRVH) holder;
+            if (noItemStore) {
+                noItemsHolder.getNoItems().setVisibility(View.VISIBLE);
+            } else {
+                noItemsHolder.getNoItems().setVisibility(View.GONE);
             }
 
         } else {  // item data
@@ -973,7 +987,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         private ImageView plusIconLeft;
         private ImageView minusIconRight;
         private ImageView plusIconRight;
-        private TextView noItems;
 
         private SortByCategoryTitleRVH(View view, Shopping shopping, FullInventoryRVA adapter, ItemData itemData) {
 
@@ -989,7 +1002,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             setMinusIconRight(getView().findViewById(R.id.minusIconRight));
             setPlusIconLeft(getView().findViewById(R.id.plusIconLeft));
             setPlusIconRight(getView().findViewById(R.id.plusIconRight));
-            setNoItems(getView().findViewById(R.id.noItems));
 
             getSortByCategoryRvLayout().setOnClickListener(getThis());
             getCategoryTitleText().setOnClickListener(getThis());
@@ -997,7 +1009,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             getMinusIconRight().setOnClickListener(getThis());
             getPlusIconLeft().setOnClickListener(getThis());
             getPlusIconRight().setOnClickListener(getThis());
-            getNoItems().setOnClickListener(getThis());
 
         }
 
@@ -1085,14 +1096,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             getThis().plusIconRight = plusIconRight;
         }
 
-        public TextView getNoItems() {
-            return getThis().noItems;
-        }
-
-        private void setNoItems(TextView noItems) {
-            getThis().noItems = noItems;
-        }
-
         public String getCategory() {
             return getThis().category;
         }
@@ -1108,51 +1111,21 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             Category thisCategory = getItemData().getCategoryMap().get(getCategory());
             if (thisCategory == null) return;
 
-            if (thisCategory.getCategoryItemsList().isEmpty()) {
-                System.out.println("Category List is Empty");
-                getNoItems().setVisibility(View.VISIBLE);
-            } else {
-                System.out.println("Category List is NOT Empty");
-                getNoItems().setVisibility(View.GONE);
-            }
-
             if (id == getCategoryTitleText().getId() || id == getSortByCategoryRvLayout().getId()) {
-                System.out.println("Category is " + thisCategory);
+
                 if (thisCategory.categoryIsExpanded()) {
                     contractTitle();
                     thisCategory.setCategoryAsContracted();
-                    //getNoItems().setVisibility(View.GONE);
                 } else if (thisCategory.categoryIsContracted()) {
                     expandTitle();
                     thisCategory.setCategoryAsExpanded();
-                    /*if (thisCategory.getCategoryItemsList().isEmpty()) {
-                        getNoItems().setVisibility(View.VISIBLE);
-                    } else {
-                        getNoItems().setVisibility(View.GONE);
-                    }*/
-                    if (getShopping().getCategoryData().getCategoryViewAllMap().get(getCategory()).equals(0)) {
-                        getNoItems().setVisibility(View.VISIBLE);
-                    } else {
-                        getNoItems().setVisibility(View.GONE);
-                    }
                 }
             } else if (id == getMinusIconLeft().getId() || id == getMinusIconRight().getId()) {
                 contractTitle();
                 thisCategory.setCategoryAsContracted();
-                //getNoItems().setVisibility(View.GONE);
             } else if (id == getPlusIconLeft().getId() || id == getPlusIconRight().getId()) {
                 expandTitle();
                 thisCategory.setCategoryAsExpanded();
-                /*if (thisCategory.getCategoryItemsList().isEmpty()) {
-                    getNoItems().setVisibility(View.VISIBLE);
-                } else {
-                    getNoItems().setVisibility(View.GONE);
-                }*/
-                if (getShopping().getCategoryData().getCategoryViewAllMap().get(getCategory()).equals(0)) {
-                    getNoItems().setVisibility(View.VISIBLE);
-                } else {
-                    getNoItems().setVisibility(View.GONE);
-                }
             }
 
             getAdapter().notifyDataSetChanged();
@@ -1164,7 +1137,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             getMinusIconRight().setVisibility(View.VISIBLE);
             getPlusIconLeft().setVisibility(View.GONE);
             getPlusIconRight().setVisibility(View.GONE);
-            //getNoItems().setVisibility(View.VISIBLE);
         }
 
         private void contractTitle() {
@@ -1173,7 +1145,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             getMinusIconRight().setVisibility(View.GONE);
             getPlusIconLeft().setVisibility(View.VISIBLE);
             getPlusIconRight().setVisibility(View.VISIBLE);
-            //getNoItems().setVisibility(View.GONE);
         }
     }
 
@@ -1869,11 +1840,50 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
 //--------------------------------------No Items (category)-----------------------------------------
 
-    private static class SortByCategoryNoItemsRVH extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener {
+    private static class SortByCategoryNoItemsRVH extends RecyclerView.ViewHolder {
 
         private View view;
-        private Context context;
         private Shopping shopping;
+        private TextView noItems;
+
+        private SortByCategoryNoItemsRVH(View view, Shopping shopping) {
+
+            super(view);
+            setView(view);
+            setShopping(shopping);
+            setNoItems(getView().findViewById(R.id.noItems));
+
+        }
+
+        private SortByCategoryNoItemsRVH getThis() {
+            return this;
+        }
+
+        private View getView() {
+            return getThis().view;
+        }
+
+        public void setView(View view) {
+            getThis().view = view;
+        }
+
+        private Shopping getShopping() {
+            return getThis().shopping;
+        }
+
+        private void setShopping(Shopping shopping) {
+            getThis().shopping = shopping;
+        }
+
+        public TextView getNoItems() {
+            return getThis().noItems;
+        }
+
+        private void setNoItems(TextView noItems) {
+            getThis().noItems = noItems;
+        }
+
+    }
 
 //------------------------------------------Store Titles--------------------------------------------
 
@@ -1890,7 +1900,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         private ImageView plusIconLeft;
         private ImageView minusIconRight;
         private ImageView plusIconRight;
-        private TextView noItems;
 
         private SortByStoreTitleRVH(View view, Shopping shopping, FullInventoryRVA adapter, ItemData itemData) {
 
@@ -1906,7 +1915,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             setMinusIconRight(getView().findViewById(R.id.minusIconRight));
             setPlusIconLeft(getView().findViewById(R.id.plusIconLeft));
             setPlusIconRight(getView().findViewById(R.id.plusIconRight));
-            setNoItems(getView().findViewById(R.id.noItems));
 
             getSortByStoreRvLayout().setOnClickListener(getThis());
             getStoreTitleText().setOnClickListener(getThis());
@@ -1914,7 +1922,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             getMinusIconRight().setOnClickListener(getThis());
             getPlusIconLeft().setOnClickListener(getThis());
             getPlusIconRight().setOnClickListener(getThis());
-            getNoItems().setOnClickListener(getThis());
 
         }
 
@@ -2000,14 +2007,6 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         private void setPlusIconRight(ImageView plusIconRight) {
             getThis().plusIconRight = plusIconRight;
-        }
-
-        public TextView getNoItems() {
-            return getThis().noItems;
-        }
-
-        private void setNoItems(TextView noItems) {
-            getThis().noItems = noItems;
         }
 
         public String getStore() {
@@ -2752,11 +2751,50 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
 //--------------------------------------No Items (store)-----------------------------------------
 
-    private static class SortByStoreNoItemsRVH extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener {
+    private static class SortByStoreNoItemsRVH extends RecyclerView.ViewHolder {
 
         private View view;
-        private Context context;
         private Shopping shopping;
+        private TextView noItems;
+
+        private SortByStoreNoItemsRVH(View view, Shopping shopping) {
+
+            super(view);
+            setView(view);
+            setShopping(shopping);
+            setNoItems(getView().findViewById(R.id.noItems));
+
+        }
+
+        private SortByStoreNoItemsRVH getThis() {
+            return this;
+        }
+
+        private View getView() {
+            return getThis().view;
+        }
+
+        public void setView(View view) {
+            getThis().view = view;
+        }
+
+        private Shopping getShopping() {
+            return getThis().shopping;
+        }
+
+        private void setShopping(Shopping shopping) {
+            getThis().shopping = shopping;
+        }
+
+        public TextView getNoItems() {
+            return getThis().noItems;
+        }
+
+        private void setNoItems(TextView noItems) {
+            getThis().noItems = noItems;
+        }
+
+    }
 
 //---------------------------------------Alphabetical Items-----------------------------------------
 
