@@ -36,16 +36,16 @@ class StatusData {
     void readStatus(String itemName, String status, String checked) {
         if (getStatusMap().containsKey(itemName)) {
             Status thisStatus = getStatusMap().get(itemName);
-            if (status.equals(getContext().getString(R.string.instock))) {
+            if (getContext().getString(R.string.instock).equals(status)) {
                 thisStatus.setAsInStock();
-            } else if (status.equals(getContext().getString(R.string.needed))) {
+            } else if (getContext().getString(R.string.needed).equals(status)) {
                 thisStatus.setAsNeeded();
-            } else if (status.equals(getContext().getString(R.string.paused))) {
+            } else if (getContext().getString(R.string.paused).equals(status)) {
                 thisStatus.setAsPaused();
             }
-            if (checked.equals(getContext().getString(R.string.checked))) {
+            if (getContext().getString(R.string.checked).equals(checked)) {
                 thisStatus.setAsChecked();
-            } else if (checked.equals(getContext().getString(R.string.unchecked))) {
+            } else if (getContext().getString(R.string.unchecked).equals(checked)) {
                 thisStatus.setAsUnchecked();
             }
         } else {

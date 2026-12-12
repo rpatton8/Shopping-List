@@ -13,6 +13,7 @@ class Item implements Comparable<Item> {
     private Store store;
     private Status status;
     private Optional optionals;
+    private Picture picture;
     private LinkedList<Picture> pictures;
     private int categoryOrder;
     private int storeOrder;
@@ -98,6 +99,14 @@ class Item implements Comparable<Item> {
 
     public void setOptionals(Optional optionals) {
         getThis().optionals = optionals;
+    }
+
+    public Picture getPicture() {
+        return getThis().picture;
+    }
+
+    public void setPicture(Picture picture) {
+        getThis().picture = picture;
     }
 
     LinkedList<Picture> getPictures() {

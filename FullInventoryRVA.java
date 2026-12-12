@@ -165,7 +165,10 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 return new SortByCategoryTitleRVH(getView(), getShopping(), getThis(), getItemData());
             } else if (viewType == R.layout.sort_by_category_rv_item) {
                 return new SortByCategoryItemRVH(getView(), getContext(), getShopping(), getThis(), getItemData(), getCategoryData(), getDbStatusHelper(), getDbCategoryHelper());
+            } else if (viewType == R.layout.sort_by_category_rv_no_items) {
+                return new SortByCategoryNoItemsRVH(getView(), getContext(), getShopping(), getThis());
             } else return new RecyclerView.ViewHolder(getView()) {};
+
 
         } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
 
@@ -173,6 +176,8 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 return new SortByStoreTitleRVH(getView(), getShopping(), getThis(), getItemData());
             } else if (viewType == R.layout.sort_by_store_rv_item) {
                 return new SortByStoreItemRVH(getView(), getContext(), getShopping(), getThis(), getItemData(), getStoreData(), getDbStatusHelper(), getDbStoreHelper());
+            } else if (viewType == R.layout.sort_by_store_rv_no_items) {
+                return new SortByStoreNoItemsRVH(getView(), getContext(), getShopping(), getThis());
             } else return new RecyclerView.ViewHolder(getView()) {};
 
         } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
@@ -1862,6 +1867,14 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
+//--------------------------------------No Items (category)-----------------------------------------
+
+    private static class SortByCategoryNoItemsRVH extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener {
+
+        private View view;
+        private Context context;
+        private Shopping shopping;
+
 //------------------------------------------Store Titles--------------------------------------------
 
     private static class SortByStoreTitleRVH extends RecyclerView.ViewHolder implements View.OnClickListener {
@@ -2736,6 +2749,14 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
         }
     }
+
+//--------------------------------------No Items (store)-----------------------------------------
+
+    private static class SortByStoreNoItemsRVH extends RecyclerView.ViewHolder implements View.OnClickListener, View.OnLongClickListener {
+
+        private View view;
+        private Context context;
+        private Shopping shopping;
 
 //---------------------------------------Alphabetical Items-----------------------------------------
 

@@ -1218,8 +1218,7 @@ public class Shopping extends AppCompatActivity {
                     getPictureDialogImage().setVisibility(View.VISIBLE);
                     getPreviewView().setVisibility(View.GONE);
                     Picture picture = new Picture(itemName, savedUri.toString());
-                    //item.getPictures().add(picture);
-                    item.setPicture(picture);
+                    item.addPicture(picture);
                     getDbPictureHelper().addNewPictureData(itemName, savedUri.toString());
                 }
                 System.out.println("Image Saved");
@@ -1326,66 +1325,49 @@ public class Shopping extends AppCompatActivity {
         setPictureDialogInIndividualStores(false);
         setPictureDialogInShoppingList(false);
 
-        setDefaultSortBy(SORT_BY_CATEGORY);
-        setInventorySortBy(getDefaultSortBy());
-        setDefaultCategoryTitles(CATEGORY_TITLES_EXPANDED);
-        setDefaultStoreTitles(STORE_TITLES_EXPANDED);
-        setInventoryView(VIEW_ALL);
-        setItemExpansion(ITEMS_CONTRACTED);
-        setDefaultReorderingMethod(UP_AND_DOWN_ARROWS);
-        setReorderCategoryMethod(getDefaultReorderingMethod());
-        setReorderStoreMethod(getDefaultReorderingMethod());
-        setReorderItemMethod(getDefaultReorderingMethod());
-        setSwipingOption(SWIPING_ON);
-        setPicturesOption(PICTURES_ON);
-        setOptionalDataQuantity(OPTIONAL_DATA_OFF);
-        setOptionalDataPrice(OPTIONAL_DATA_OFF);
-        setOptionalDataLocation(OPTIONAL_DATA_OFF);
-        setOptionalDataNote(OPTIONAL_DATA_OFF);
-
     }
 
     void loadSharedPreferences() {
         SharedPreferences sharedPref = getSharedPreferences(getString(R.string.spPreferencesFile), Context.MODE_PRIVATE);
 
         String defaultSortBy = sharedPref.getString(getString(R.string.sp_default_sort_by), getString(R.string.spDefaultSortBy));
-        if (defaultSortBy.equals(getString(R.string.spSortByCategory))) {
+        if (getString(R.string.spSortByCategory).equals(defaultSortBy)) {
             setDefaultSortBy(SORT_BY_CATEGORY);
             setInventorySortBy(SORT_BY_CATEGORY);
-        } else if (defaultSortBy.equals(getString(R.string.spSortByStore))) {
+        } else if (getString(R.string.spSortByStore).equals(defaultSortBy)) {
             setDefaultSortBy(SORT_BY_STORE);
             setInventorySortBy(SORT_BY_STORE);
-        } else if (defaultSortBy.equals(getString(R.string.spSortAlphabetically))) {
+        } else if (getString(R.string.spSortAlphabetically).equals(defaultSortBy)) {
             setDefaultSortBy(SORT_ALPHABETICAL);
             setInventorySortBy(SORT_ALPHABETICAL);
         }
 
         String defaultCategoryTitles = sharedPref.getString(getString(R.string.sp_default_category_titles), getString(R.string.spDefaultCategoryTitles));
-        if (defaultCategoryTitles.equals(getString(R.string.spCategoryTitlesContracted))) {
+        if (getString(R.string.spCategoryTitlesContracted).equals(defaultCategoryTitles)) {
             setDefaultCategoryTitles(CATEGORY_TITLES_CONTRACTED);
-        } else if (defaultCategoryTitles.equals(getString(R.string.spCategoryTitlesExpanded))) {
+        } else if (getString(R.string.spCategoryTitlesExpanded).equals(defaultCategoryTitles)) {
             setDefaultCategoryTitles(CATEGORY_TITLES_EXPANDED);
         }
 
         String defaultStoreTitles = sharedPref.getString(getString(R.string.sp_default_store_titles), getString(R.string.spDefaultStoreTitles));
-        if (defaultStoreTitles.equals(getString(R.string.spStoreTitlesContracted))) {
+        if (getString(R.string.spStoreTitlesContracted).equals(defaultStoreTitles)) {
             setDefaultStoreTitles(STORE_TITLES_CONTRACTED);
-        } else if (defaultStoreTitles.equals(getString(R.string.spStoreTitlesExpanded))) {
+        } else if (getString(R.string.spStoreTitlesExpanded).equals(defaultStoreTitles)) {
             setDefaultStoreTitles(STORE_TITLES_EXPANDED);
         }
 
         String defaultReorderingMethod = sharedPref.getString(getString(R.string.sp_default_reorder_method), getString(R.string.spDefaultReordering));
-        if (defaultReorderingMethod.equals(getString(R.string.spDragAndDrop))) {
+        if (getString(R.string.spDragAndDrop).equals(defaultReorderingMethod)) {
             setDefaultReorderingMethod(DRAG_AND_DROP);
             setReorderCategoryMethod(DRAG_AND_DROP);
             setReorderStoreMethod(DRAG_AND_DROP);
             setReorderItemMethod(DRAG_AND_DROP);
-        } else if (defaultReorderingMethod.equals(getString(R.string.spUpAndDownArrows))) {
+        } else if (getString(R.string.spUpAndDownArrows).equals(defaultReorderingMethod)) {
             setDefaultReorderingMethod(UP_AND_DOWN_ARROWS);
             setReorderCategoryMethod(UP_AND_DOWN_ARROWS);
             setReorderStoreMethod(UP_AND_DOWN_ARROWS);
             setReorderItemMethod(UP_AND_DOWN_ARROWS);
-        } else if (defaultReorderingMethod.equals(getString(R.string.spWithNumbers))) {
+        } else if (getString(R.string.spWithNumbers).equals(defaultReorderingMethod)) {
             setDefaultReorderingMethod(WITH_NUMBERS);
             setReorderCategoryMethod(WITH_NUMBERS);
             setReorderStoreMethod(WITH_NUMBERS);
@@ -1393,53 +1375,53 @@ public class Shopping extends AppCompatActivity {
         }
 
         String colorScheme = sharedPref.getString(getString(R.string.sp_color_scheme), getString(R.string.spDefaultColorScheme));
-        if (colorScheme.equals(getString(R.string.spColorScheme1))) {
+        if (getString(R.string.spColorScheme1).equals(colorScheme)) {
             setColorScheme(COLOR_SCHEME_1);
-        } else if (colorScheme.equals(getString(R.string.spColorScheme2))) {
+        } else if (getString(R.string.spColorScheme2).equals(colorScheme)) {
             setColorScheme(COLOR_SCHEME_2);
-        } else if (colorScheme.equals(getString(R.string.spColorScheme3))) {
+        } else if (getString(R.string.spColorScheme3).equals(colorScheme)) {
             setColorScheme(COLOR_SCHEME_3);
         }
 
         String swipingOption = sharedPref.getString(getString(R.string.sp_swiping_option), getString(R.string.spDefaultSwipingOption));
-        if (swipingOption.equals(getString(R.string.spSwipingOff))) {
+        if (getString(R.string.spSwipingOff).equals(swipingOption)) {
             setSwipingOption(SWIPING_OFF);
-        } else if (swipingOption.equals(getString(R.string.spSwipingOn))) {
+        } else if (getString(R.string.spSwipingOn).equals(swipingOption)) {
             setSwipingOption(SWIPING_ON);
         }
 
         String picturesOption = sharedPref.getString(getString(R.string.sp_pictures_option), getString(R.string.spDefaultPicturesOption));
-        if (picturesOption.equals(getString(R.string.spPicturesOff))) {
+        if (getString(R.string.spPicturesOff).equals(picturesOption)) {
             setPicturesOption(PICTURES_OFF);
-        } else if (picturesOption.equals(getString(R.string.spPicturesOn))) {
+        } else if (getString(R.string.spPicturesOn).equals(picturesOption)) {
             setPicturesOption(PICTURES_ON);
         }
 
         String optionalDataQuantity = sharedPref.getString(getString(R.string.sp_optional_data_quantity), getString(R.string.spDefaultOptionalDataQuantity));
-        if (optionalDataQuantity.equals(getString(R.string.spOptionalDataQuantityOff))) {
+        if (getString(R.string.spOptionalDataQuantityOff).equals(optionalDataQuantity)) {
             setOptionalDataQuantity(OPTIONAL_DATA_OFF);
-        } else if (optionalDataQuantity.equals(getString(R.string.spOptionalDataQuantityOn))) {
+        } else if (getString(R.string.spOptionalDataQuantityOn).equals(optionalDataQuantity)) {
             setOptionalDataQuantity(OPTIONAL_DATA_ON);
         }
 
         String optionalDataPrice = sharedPref.getString(getString(R.string.sp_optional_data_price), getString(R.string.spDefaultOptionalDataPrice));
-        if (optionalDataPrice.equals(getString(R.string.spOptionalDataPriceOff))) {
+        if (getString(R.string.spOptionalDataPriceOff).equals(optionalDataPrice)) {
             setOptionalDataPrice(OPTIONAL_DATA_OFF);
-        } else if (optionalDataPrice.equals(getString(R.string.spOptionalDataPriceOn))) {
+        } else if (getString(R.string.spOptionalDataPriceOn).equals(optionalDataPrice)) {
             setOptionalDataPrice(OPTIONAL_DATA_ON);
         }
 
         String optionalDataLocation = sharedPref.getString(getString(R.string.sp_optional_data_location), getString(R.string.spDefaultOptionalDataLocation));
-        if (optionalDataLocation.equals(getString(R.string.spOptionalDataLocationOff))) {
+        if (getString(R.string.spOptionalDataLocationOff).equals(optionalDataLocation)) {
             setOptionalDataLocation(OPTIONAL_DATA_OFF);
-        } else if (optionalDataLocation.equals(getString(R.string.spOptionalDataLocationOn))) {
+        } else if (getString(R.string.spOptionalDataLocationOn).equals(optionalDataLocation)) {
             setOptionalDataLocation(OPTIONAL_DATA_ON);
         }
 
         String optionalDataNote = sharedPref.getString(getString(R.string.sp_optional_data_note), getString(R.string.spDefaultOptionalDataNote));
-        if (optionalDataNote.equals(getString(R.string.spOptionalDataNoteOff))) {
+        if (getString(R.string.spOptionalDataNoteOff).equals(optionalDataNote)) {
             setOptionalDataNote(OPTIONAL_DATA_OFF);
-        } else if (optionalDataNote.equals(getString(R.string.spOptionalDataNoteOn))) {
+        } else if (getString(R.string.spOptionalDataNoteOn).equals(optionalDataNote)) {
             setOptionalDataNote(OPTIONAL_DATA_ON);
         }
 

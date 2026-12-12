@@ -30,17 +30,17 @@ class Status {
 
         setContext(context);
 
-        if (status.equals(getContext().getString(R.string.instock))) {
+        if (getContext().getString(R.string.instock).equals(status)) {
             setAsInStock();
-        } else if (status.equals(getContext().getString(R.string.paused))) {
+        } else if (getContext().getString(R.string.paused).equals(status)) {
             setAsPaused();
-        } else if (status.equals(getContext().getString(R.string.needed))) {
+        } else if (getContext().getString(R.string.needed).equals(status)) {
             setAsNeeded();
         }
 
-        if (checked.equals(getContext().getString(R.string.checked))) {
+        if (getContext().getString(R.string.checked).equals(checked)) {
             setAsChecked();
-        } else if (checked.equals(getContext().getString(R.string.unchecked))) {
+        } else if (getContext().getString(R.string.unchecked).equals(checked)) {
             setAsUnchecked();
         }
 

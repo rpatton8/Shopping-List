@@ -19,9 +19,9 @@ class Store {
         setStoreItems(new ArrayList<>());
         getStoreItems().add(item);
 
-        if (getShopping().getDefaultStoreTitles().equals(Shopping.STORE_TITLES_EXPANDED)) {
+        if (Shopping.STORE_TITLES_EXPANDED.equals(getShopping().getDefaultStoreTitles())) {
             setStoreAsExpanded();
-        } else if (getShopping().getDefaultStoreTitles().equals(Shopping.STORE_TITLES_CONTRACTED)) {
+        } else if (Shopping.STORE_TITLES_CONTRACTED.equals(getShopping().getDefaultStoreTitles())) {
             setStoreAsContracted();
         }
     }

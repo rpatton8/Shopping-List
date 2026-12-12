@@ -629,74 +629,74 @@ public class HomeScreen extends Fragment {
                     setLastMainTitle(getHomeScreenTitle().getText().toString());
                     getHomeScreenTitle().setText(getString(R.string.settings));
 
-                    if (getShopping().getDefaultSortBy().equals(Shopping.SORT_ALPHABETICAL)) {
+                    if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getDefaultSortBy())) {
                         getSortAlphabetical().setChecked(true);
-                    } else if (getShopping().getDefaultSortBy().equals(Shopping.SORT_BY_CATEGORY)) {
+                    } else if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getDefaultSortBy())) {
                         getSortByCategory().setChecked(true);
-                    } else if (getShopping().getDefaultSortBy().equals(Shopping.SORT_BY_STORE)) {
+                    } else if (Shopping.SORT_BY_STORE.equals(getShopping().getDefaultSortBy())) {
                         getSortByStore().setChecked(true);
                     }
-                    if (getShopping().getDefaultReorderingMethod().equals(Shopping.DRAG_AND_DROP)) {
+                    if (Shopping.DRAG_AND_DROP.equals(getShopping().getDefaultReorderingMethod())) {
                         getDragAndDrop().setChecked(true);
-                    } else if (getShopping().getDefaultReorderingMethod().equals(Shopping.UP_AND_DOWN_ARROWS)) {
+                    } else if (Shopping.UP_AND_DOWN_ARROWS.equals(getShopping().getDefaultReorderingMethod())) {
                         getUpAndDownArrows().setChecked(true);
-                    } else if (getShopping().getDefaultReorderingMethod().equals(Shopping.WITH_NUMBERS)) {
+                    } else if (Shopping.WITH_NUMBERS.equals(getShopping().getDefaultReorderingMethod())) {
                         getWithNumbers().setChecked(true);
                     }
 
-                    if (getShopping().getColorScheme().equals(Shopping.COLOR_SCHEME_1)) {
+                    if (Shopping.COLOR_SCHEME_1.equals(getShopping().getColorScheme())) {
                         getColorScheme1().setChecked(true);
-                    } else if (getShopping().getColorScheme().equals(Shopping.COLOR_SCHEME_2)) {
+                    } else if (Shopping.COLOR_SCHEME_2.equals(getShopping().getColorScheme())) {
                         getColorScheme2().setChecked(true);
-                    } else if (getShopping().getColorScheme().equals(Shopping.COLOR_SCHEME_3)) {
+                    } else if (Shopping.COLOR_SCHEME_3.equals(getShopping().getColorScheme())) {
                         getColorScheme3().setChecked(true);
                     }
 
-                    if (getShopping().getDefaultCategoryTitles().equals(Shopping.CATEGORY_TITLES_EXPANDED)) {
+                    if (Shopping.CATEGORY_TITLES_EXPANDED.equals(getShopping().getDefaultCategoryTitles())) {
                         getCategoryTitlesExpanded().setChecked(true);
-                    } else if (getShopping().getDefaultCategoryTitles().equals(Shopping.CATEGORY_TITLES_CONTRACTED)) {
+                    } else if (Shopping.CATEGORY_TITLES_CONTRACTED.equals(getShopping().getDefaultCategoryTitles())) {
                         getCategoryTitlesContracted().setChecked(true);
                     }
 
-                    if (getShopping().getDefaultStoreTitles().equals(Shopping.STORE_TITLES_EXPANDED)) {
+                    if (Shopping.STORE_TITLES_EXPANDED.equals(getShopping().getDefaultStoreTitles())) {
                         getStoreTitlesExpanded().setChecked(true);
-                    } else if (getShopping().getDefaultStoreTitles().equals(Shopping.STORE_TITLES_CONTRACTED)) {
+                    } else if (Shopping.STORE_TITLES_CONTRACTED.equals(getShopping().getDefaultStoreTitles())) {
                         getStoreTitlesContracted().setChecked(true);
                     }
 
-                    if (getShopping().getSwipingOption().equals(Shopping.SWIPING_ON)) {
+                    if (Shopping.SWIPING_ON.equals(getShopping().getSwipingOption())) {
                         getSwipingOn().setChecked(true);
-                    } else if (getShopping().getSwipingOption().equals(Shopping.SWIPING_OFF)) {
+                    } else if (Shopping.SWIPING_OFF.equals(getShopping().getSwipingOption())) {
                         getSwipingOff().setChecked(true);
                     }
 
-                    if (getShopping().getPicturesOption().equals(Shopping.PICTURES_ON)) {
+                    if (Shopping.PICTURES_ON.equals(getShopping().getPicturesOption())) {
                         getPicturesOn().setChecked(true);
-                    } else if (getShopping().getPicturesOption().equals(Shopping.PICTURES_OFF)) {
+                    } else if (Shopping.PICTURES_OFF.equals(getShopping().getPicturesOption())) {
                         getPicturesOff().setChecked(true);
                     }
 
-                    if (getShopping().getOptionalDataQuantity().equals(Shopping.OPTIONAL_DATA_ON)) {
+                    if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataQuantity())) {
                         getOptionalDataQuantity().setChecked(true);
-                    } else if (getShopping().getOptionalDataQuantity().equals(Shopping.OPTIONAL_DATA_OFF)) {
+                    } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataQuantity())) {
                         getOptionalDataQuantity().setChecked(false);
                     }
 
-                    if (getShopping().getOptionalDataPrice().equals(Shopping.OPTIONAL_DATA_ON)) {
+                    if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataPrice())) {
                         getOptionalDataPrice().setChecked(true);
-                    } else if (getShopping().getOptionalDataPrice().equals(Shopping.OPTIONAL_DATA_OFF)) {
+                    } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataPrice())) {
                         getOptionalDataPrice().setChecked(false);
                     }
 
-                    if (getShopping().getOptionalDataLocation().equals(Shopping.OPTIONAL_DATA_ON)) {
+                    if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataLocation())) {
                         getOptionalDataLocation().setChecked(true);
-                    } else if (getShopping().getOptionalDataLocation().equals(Shopping.OPTIONAL_DATA_OFF)) {
+                    } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataLocation())) {
                         getOptionalDataLocation().setChecked(false);
                     }
 
-                    if (getShopping().getOptionalDataNote().equals(Shopping.OPTIONAL_DATA_ON)) {
+                    if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataNote())) {
                         getOptionalDataNote().setChecked(true);
-                    } else if (getShopping().getOptionalDataNote().equals(Shopping.OPTIONAL_DATA_OFF)) {
+                    } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataNote())) {
                         getOptionalDataNote().setChecked(false);
                     }
 
@@ -961,10 +961,10 @@ public class HomeScreen extends Fragment {
             public void onClick(View v) {
                 SharedPreferences sharedPref = getContext().getSharedPreferences(getString(R.string.spPreferencesFile), Context.MODE_PRIVATE);
                 SharedPreferences.Editor editor = sharedPref.edit();
-                if (getShopping().getOptionalDataQuantity().equals(Shopping.OPTIONAL_DATA_ON)) {
+                if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataQuantity())) {
                     getShopping().setOptionalDataQuantity(Shopping.OPTIONAL_DATA_OFF);
                     editor.putString(getString(R.string.sp_optional_data_quantity), getString(R.string.spOptionalDataQuantityOff));
-                } else if (getShopping().getOptionalDataQuantity().equals(Shopping.OPTIONAL_DATA_OFF)) {
+                } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataQuantity())) {
                     getShopping().setOptionalDataQuantity(Shopping.OPTIONAL_DATA_ON);
                     editor.putString(getString(R.string.sp_optional_data_quantity), getString(R.string.spOptionalDataQuantityOn));
                 }
@@ -976,10 +976,10 @@ public class HomeScreen extends Fragment {
             public void onClick(View v) {
                 SharedPreferences sharedPref = getContext().getSharedPreferences(getString(R.string.spPreferencesFile), Context.MODE_PRIVATE);
                 SharedPreferences.Editor editor = sharedPref.edit();
-                if (getShopping().getOptionalDataPrice().equals(Shopping.OPTIONAL_DATA_ON)) {
+                if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataPrice())) {
                     getShopping().setOptionalDataPrice(Shopping.OPTIONAL_DATA_OFF);
                     editor.putString(getString(R.string.sp_optional_data_price), getString(R.string.spOptionalDataPriceOff));
-                } else if (getShopping().getOptionalDataPrice().equals(Shopping.OPTIONAL_DATA_OFF)) {
+                } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataPrice())) {
                     getShopping().setOptionalDataPrice(Shopping.OPTIONAL_DATA_ON);
                     editor.putString(getString(R.string.sp_optional_data_price), getString(R.string.spOptionalDataPriceOn));
                 }
@@ -991,10 +991,10 @@ public class HomeScreen extends Fragment {
             public void onClick(View v) {
                 SharedPreferences sharedPref = getContext().getSharedPreferences(getString(R.string.spPreferencesFile), Context.MODE_PRIVATE);
                 SharedPreferences.Editor editor = sharedPref.edit();
-                if (getShopping().getOptionalDataLocation().equals(Shopping.OPTIONAL_DATA_ON)) {
+                if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataLocation())) {
                     getShopping().setOptionalDataLocation(Shopping.OPTIONAL_DATA_OFF);
                     editor.putString(getString(R.string.sp_optional_data_location), getString(R.string.spOptionalDataLocationOff));
-                } else if (getShopping().getOptionalDataLocation().equals(Shopping.OPTIONAL_DATA_OFF)) {
+                } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataLocation())) {
                     getShopping().setOptionalDataLocation(Shopping.OPTIONAL_DATA_ON);
                     editor.putString(getString(R.string.sp_optional_data_location), getString(R.string.spOptionalDataLocationOn));
                 }
@@ -1006,10 +1006,10 @@ public class HomeScreen extends Fragment {
             public void onClick(View v) {
                 SharedPreferences sharedPref = getContext().getSharedPreferences(getString(R.string.spPreferencesFile), Context.MODE_PRIVATE);
                 SharedPreferences.Editor editor = sharedPref.edit();
-                if (getShopping().getOptionalDataNote().equals(Shopping.OPTIONAL_DATA_ON)) {
+                if (Shopping.OPTIONAL_DATA_ON.equals(getShopping().getOptionalDataNote())) {
                     getShopping().setOptionalDataNote(Shopping.OPTIONAL_DATA_OFF);
                     editor.putString(getString(R.string.sp_optional_data_note), getString(R.string.spOptionalDataNoteOff));
-                } else if (getShopping().getOptionalDataNote().equals(Shopping.OPTIONAL_DATA_OFF)) {
+                } else if (Shopping.OPTIONAL_DATA_OFF.equals(getShopping().getOptionalDataNote())) {
                     getShopping().setOptionalDataNote(Shopping.OPTIONAL_DATA_ON);
                     editor.putString(getString(R.string.sp_optional_data_note), getString(R.string.spOptionalDataNoteOn));
                 }
