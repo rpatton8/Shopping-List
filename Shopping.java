@@ -807,6 +807,9 @@ public class Shopping extends AppCompatActivity {
     }
 
     String getInventoryView() {
+        if (getThis().inventoryView == null) {
+            getThis().inventoryView = VIEW_ALL;
+        }
         return getThis().inventoryView;
     }
 
@@ -815,6 +818,9 @@ public class Shopping extends AppCompatActivity {
     }
 
     String getInventorySortBy() {
+        if (getThis().inventorySortBy == null) {
+            getThis().inventorySortBy = SORT_BY_CATEGORY;
+        }
         return getThis().inventorySortBy;
     }
 
@@ -1324,6 +1330,23 @@ public class Shopping extends AppCompatActivity {
         setPictureDialogInIndividualCategories(false);
         setPictureDialogInIndividualStores(false);
         setPictureDialogInShoppingList(false);
+
+        setDefaultSortBy(SORT_BY_CATEGORY);
+        setInventorySortBy(getDefaultSortBy());
+        setDefaultCategoryTitles(CATEGORY_TITLES_EXPANDED);
+        setDefaultStoreTitles(STORE_TITLES_EXPANDED);
+        setInventoryView(VIEW_ALL);
+        setItemExpansion(ITEMS_CONTRACTED);
+        setDefaultReorderingMethod(UP_AND_DOWN_ARROWS);
+        setReorderCategoryMethod(getDefaultReorderingMethod());
+        setReorderStoreMethod(getDefaultReorderingMethod());
+        setReorderItemMethod(getDefaultReorderingMethod());
+        setSwipingOption(SWIPING_ON);
+        setPicturesOption(PICTURES_ON);
+        setOptionalDataQuantity(OPTIONAL_DATA_OFF);
+        setOptionalDataPrice(OPTIONAL_DATA_OFF);
+        setOptionalDataLocation(OPTIONAL_DATA_OFF);
+        setOptionalDataNote(OPTIONAL_DATA_OFF);
 
     }
 

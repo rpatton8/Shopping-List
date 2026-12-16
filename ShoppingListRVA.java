@@ -625,7 +625,7 @@ class ShoppingListRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 getShopping().setPictureDialogInIndividualCategories(false);
                 getShopping().setPictureDialogInIndividualStores(false);
                 getShopping().setPictureDialogInShoppingList(true);
-                if (thisItem != null) getShopping().showPictureDialog(thisItem);
+                getShopping().showPictureDialog(thisItem);
             }
         }
 

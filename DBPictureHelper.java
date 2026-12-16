@@ -63,13 +63,13 @@ class DBPictureHelper extends SQLiteOpenHelper {
         db.close();
     }
 
-    void addNewPictureData(String pictureName, String pictuerURI) {
+    void addNewPictureData(String pictureName, String pictureURI) {
 
         SQLiteDatabase db = getThis().getWritableDatabase();
         ContentValues values = new ContentValues();
 
         values.put(PICTURE_NAME, pictureName);
-        values.put(PICTURE_URI, pictuerURI);
+        values.put(PICTURE_URI, pictureURI);
 
         db.insert(TABLE_NAME, null, values);
         db.close();

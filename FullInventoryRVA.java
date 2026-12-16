@@ -112,42 +112,87 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         getThis().dbStoreHelper = dbStoreHelper;
     }
 
+    Item getItemByCategoryPosition(int position) {
+        if (position < 0) return null;
+        if (getCategoryData() == null || getCategoryData().getCategoryList() == null) return null;
+        int index = 0;
+        for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
+            String category = getCategoryData().getCategoryList().get(i);
+            int numItemsInCategory = 0;
+            if (getItemData() != null && getItemData().getCategoryMap() != null && getItemData().getCategoryMap().get(category) != null) {
+                numItemsInCategory = getItemData().getCategoryMap().get(category).getCategoryItemsList().size();
+            }
+            if (position == index) {
+                return null;
+            } else if (position > index && position <= index + numItemsInCategory) {
+                return getItemData().getCategoryMap().get(category).getCategoryItemsList().get(position - index - 1);
+            }
+            index += numItemsInCategory + 1;
+        }
+        return null;
+    }
+
+    Item getItemByStorePosition(int position) {
+        if (position < 0) return null;
+        if (getStoreData() == null || getStoreData().getStoreList() == null) return null;
+        int index = 0;
+        for (int i = 0; i < getStoreData().getStoreList().size(); i++) {
+            String store = getStoreData().getStoreList().get(i);
+            int numItemsInStore = 0;
+            if (getItemData() != null && getItemData().getStoreMap() != null && getItemData().getStoreMap().get(store) != null) {
+                numItemsInStore = getItemData().getStoreMap().get(store).getStoreItemsList().size();
+            }
+            if (position == index) {
+                return null;
+            } else if (position > index && position <= index + numItemsInStore) {
+                return getItemData().getStoreMap().get(store).getStoreItemsList().get(position - index - 1);
+            }
+            index += numItemsInStore + 1;
+        }
+        return null;
+    }
+
     public int getItemViewType(int position) {
 
-        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
-            if (position == 0) return R.layout.sort_by_category_rv_title;
+        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
+            if (getCategoryData() == null || getCategoryData().getCategoryList() == null) return R.layout.sort_by_category_rv_item;
             int index = 0;
             for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
                 String category = getCategoryData().getCategoryList().get(i);
-                int numItemsInCategory;
-                if (getItemData().getCategoryMap().get(category) == null) {
-                    numItemsInCategory = 0;
-                } else {
+                int numItemsInCategory = 0;
+                if (getItemData() != null && getItemData().getCategoryMap() != null && getItemData().getCategoryMap().get(category) != null) {
                     numItemsInCategory = getItemData().getCategoryMap().get(category).getCategoryItemsList().size();
                 }
+                //if (numItemsInCategory == 0) return R.layout.sort_by_category_rv_no_items;
+                if (position == index) {
+                    return R.layout.sort_by_category_rv_title;
+                } else if (position > index && position <= index + numItemsInCategory) {
+                    return R.layout.sort_by_category_rv_item;
+                }
                 index += numItemsInCategory + 1;
-                if (position == index) return R.layout.sort_by_category_rv_title;
             }
             return R.layout.sort_by_category_rv_item;
 
-        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
-
-            if (position == 0) return R.layout.sort_by_store_rv_title;
+        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
+            if (getStoreData() == null || getStoreData().getStoreList() == null) return R.layout.sort_by_store_rv_item;
             int index = 0;
             for (int i = 0; i < getStoreData().getStoreList().size(); i++) {
                 String store = getStoreData().getStoreList().get(i);
-                int numItemsInStore;
-                if (getItemData().getStoreMap().get(store) == null) {
-                    numItemsInStore = 0;
-                } else {
+                int numItemsInStore = 0;
+                if (getItemData() != null && getItemData().getStoreMap() != null && getItemData().getStoreMap().get(store) != null) {
                     numItemsInStore = getItemData().getStoreMap().get(store).getStoreItemsList().size();
                 }
+                //if (numItemsInStore == 0) return R.layout.sort_by_store_rv_no_items;
+                if (position == index) {
+                    return R.layout.sort_by_store_rv_title;
+                } else if (position > index && position <= index + numItemsInStore) {
+                    return R.layout.sort_by_store_rv_item;
+                }
                 index += numItemsInStore + 1;
-                if (position == index) return R.layout.sort_by_store_rv_title;
             }
             return R.layout.sort_by_store_rv_item;
 
-        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
+        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
 
             return R.layout.sort_alphabetical_rv_item;
 
@@ -159,7 +204,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         setView(LayoutInflater.from(parent.getContext()).inflate(viewType, parent, false));
 
-        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
+        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
 
             if (viewType == R.layout.sort_by_category_rv_title) {
                 return new SortByCategoryTitleRVH(getView(), getShopping(), getThis(), getItemData());
@@ -170,7 +215,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             } else return new RecyclerView.ViewHolder(getView()) {};
 
 
-        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
+        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
 
             if (viewType == R.layout.sort_by_store_rv_title) {
                 return new SortByStoreTitleRVH(getView(), getShopping(), getThis(), getItemData());
@@ -180,7 +225,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 return new SortByStoreNoItemsRVH(getView(), getShopping());
             } else return new RecyclerView.ViewHolder(getView()) {};
 
-        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
+        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
 
             if (viewType == R.layout.sort_alphabetical_rv_item) {
                 return new SortAlphabeticalItemRVH(getView(), getContext(), getShopping(), getThis(), getItemData(), getDbStatusHelper());
@@ -192,11 +237,11 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
 
-        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
+        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
             onBindViewHolderByCategory(holder, position);
-        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
+        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
             onBindViewHolderByStore(holder, position);
-        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
+        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
             onBindViewHolderAlphabetical(holder, position);
         }
 
@@ -206,42 +251,31 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private void onBindViewHolderByCategory(RecyclerView.ViewHolder holder, int position) {
 
+        if (position < 0) return;
+
         Item thisItem = null;
         String category = null;
         boolean isTitle = false;
-        boolean noItemCategory = false;
-        int adjustedPosition;
 
-        if (position < 0) return;
-        if (position == 0) {
-            isTitle = true;
-            category = getCategoryData().getCategoryList().get(0);
-        } else {
+        if (getCategoryData() != null && getCategoryData().getCategoryList() != null) {
             int index = 0;
-            adjustedPosition = position;
             for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
-                category = getCategoryData().getCategoryList().get(i);
-                int numItemsInCategory;
-                if (getItemData().getCategoryMap().get(category) == null) {
-                    numItemsInCategory = 0;
-                    noItemCategory = true;
-                } else {
-                    numItemsInCategory = getItemData().getCategoryMap().get(category).getCategoryItemsList().size();
-                    if (numItemsInCategory == 0) noItemCategory = true;
+                String cat = getCategoryData().getCategoryList().get(i);
+                int numItemsInCategory = 0;
+                if (getItemData() != null && getItemData().getCategoryMap() != null && getItemData().getCategoryMap().get(cat) != null) {
+                    numItemsInCategory = getItemData().getCategoryMap().get(cat).getCategoryItemsList().size();
                 }
-                index += numItemsInCategory;
-                adjustedPosition--;
-                if (index == adjustedPosition) {
+                if (position == index) {
                     isTitle = true;
-                    if (i + 1 < getCategoryData().getCategoryList().size()) {
-                        category = getCategoryData().getCategoryList().get(i + 1);
-                    }
+                    category = cat;
                     break;
-                } else if (index >= adjustedPosition) {
+                } else if (position > index && position <= index + numItemsInCategory) {
                     isTitle = false;
-                    thisItem = getItemData().getCategoryMap().get(category).getCategoryItemsList().get(numItemsInCategory - index + adjustedPosition);
+                    category = cat;
+                    thisItem = getItemData().getCategoryMap().get(cat).getCategoryItemsList().get(position - index - 1);
                     break;
                 }
+                index += numItemsInCategory + 1;
             }
         }
 
@@ -252,26 +286,23 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             categoryTitleHolder.getCategoryTitleText().setText(category);
             categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.VISIBLE);
 
-            int numViewAllCategory = getCategoryData().getCategoryViewAllMap().get(category);
-            int numViewInStockCategory = getCategoryData().getCategoryViewInStockMap().get(category);
-            int numViewNeededCategory = getCategoryData().getCategoryViewNeededMap().get(category);
-            int numViewPausedCategory = getCategoryData().getCategoryViewPausedMap().get(category);
+            Integer numViewAllCategoryObj = getCategoryData().getCategoryViewAllMap().get(category);
+            int numViewAllCategory = numViewAllCategoryObj != null ? numViewAllCategoryObj : 0;
+            Integer numViewInStockCategoryObj = getCategoryData().getCategoryViewInStockMap().get(category);
+            int numViewInStockCategory = numViewInStockCategoryObj != null ? numViewInStockCategoryObj : 0;
+            Integer numViewNeededCategoryObj = getCategoryData().getCategoryViewNeededMap().get(category);
+            int numViewNeededCategory = numViewNeededCategoryObj != null ? numViewNeededCategoryObj : 0;
+            Integer numViewPausedCategoryObj = getCategoryData().getCategoryViewPausedMap().get(category);
+            int numViewPausedCategory = numViewPausedCategoryObj != null ? numViewPausedCategoryObj : 0;
 
-            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL) && numViewAllCategory == 0) {
+            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView()) && numViewAllCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK) && numViewInStockCategory == 0) {
+            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView()) && numViewInStockCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED) && numViewNeededCategory == 0) {
+            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView()) && numViewNeededCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED) && numViewPausedCategory == 0) {
+            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView()) && numViewPausedCategory == 0) {
                 categoryTitleHolder.getSortByCategoryRvLayout().setVisibility(View.GONE);
-            }
-
-            SortByCategoryNoItemsRVH noItemsHolder = (SortByCategoryNoItemsRVH) holder;
-            if (noItemCategory) {
-                noItemsHolder.getNoItems().setVisibility(View.VISIBLE);
-            } else {
-                noItemsHolder.getNoItems().setVisibility(View.GONE);
             }
 
         } else {  // item data
@@ -347,7 +378,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             }
             //--------------------------------By Category - All---------------------------------
-            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
+            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     categoryItemHolder.getItemSmall().setVisibility(View.GONE);
                     categoryItemHolder.getItemLarge().setVisibility(View.VISIBLE);
@@ -360,7 +391,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     categoryItemHolder.getTriangleDown().setVisibility(View.GONE);
                 }
             //--------------------------------By Category - In Stock----------------------------
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
+            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         categoryItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -399,7 +430,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
             //--------------------------------By Category - Needed------------------------------
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
+            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         categoryItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -439,7 +470,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
             //--------------------------------By Category - Paused------------------------------
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
+            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         categoryItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -485,72 +516,59 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private void onBindViewHolderByStore(RecyclerView.ViewHolder holder, int position) {
 
+        if (position < 0) return;
+
         Item thisItem = null;
         String store = null;
         boolean isTitle = false;
-        boolean noItemStore = false;
-        int adjustedPosition;
 
-        if (position < 0) return;
-        if (position == 0) {
-            isTitle = true;
-            store = getStoreData().getStoreList().get(0);
-        } else {
+        if (getStoreData() != null && getStoreData().getStoreList() != null) {
             int index = 0;
-            adjustedPosition = position;
             for (int i = 0; i < getStoreData().getStoreList().size(); i++) {
-                store = getStoreData().getStoreList().get(i);
-                int numItemsInStore;
-                if (getItemData().getStoreMap().get(store) == null) {
-                    numItemsInStore = 0;
-                    noItemStore = true;
-                } else {
-                    numItemsInStore = getItemData().getStoreMap().get(store).getStoreItemsList().size();
-                    if (numItemsInStore == 0) noItemStore = true;
+                String str = getStoreData().getStoreList().get(i);
+                int numItemsInStore = 0;
+                if (getItemData() != null && getItemData().getStoreMap() != null && getItemData().getStoreMap().get(str) != null) {
+                    numItemsInStore = getItemData().getStoreMap().get(str).getStoreItemsList().size();
                 }
-                index += numItemsInStore;
-                adjustedPosition--;
-                if (index == adjustedPosition) {
+                if (position == index) {
                     isTitle = true;
-                    if (i + 1 < getStoreData().getStoreList().size()) {
-                        store = getStoreData().getStoreList().get(i + 1);
-                    }
+                    store = str;
                     break;
-                } else if (index >= adjustedPosition) {
+                } else if (position > index && position <= index + numItemsInStore) {
                     isTitle = false;
-                    thisItem = getItemData().getStoreMap().get(store).getStoreItemsList().get(numItemsInStore - index + adjustedPosition);
+                    store = str;
+                    thisItem = getItemData().getStoreMap().get(str).getStoreItemsList().get(position - index - 1);
                     break;
                 }
+                index += numItemsInStore + 1;
             }
         }
 
         if (isTitle) { // titles
 
+            if (store == null) return;
             SortByStoreTitleRVH storeTitleHolder = (SortByStoreTitleRVH) holder;
             storeTitleHolder.setStore(store);
             storeTitleHolder.getStoreTitleText().setText(store);
             storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.VISIBLE);
 
-            int numViewAllStore = getStoreData().getStoreViewAllMap().get(store);
-            int numViewInStockStore = getStoreData().getStoreViewInStockMap().get(store);
-            int numViewNeededStore = getStoreData().getStoreViewNeededMap().get(store);
-            int numViewPausedStore = getStoreData().getStoreViewPausedMap().get(store);
+            Integer numViewAllStoreObj = getStoreData().getStoreViewAllMap().get(store);
+            int numViewAllStore = numViewAllStoreObj != null ? numViewAllStoreObj : 0;
+            Integer numViewInStockStoreObj = getStoreData().getStoreViewInStockMap().get(store);
+            int numViewInStockStore = numViewInStockStoreObj != null ? numViewInStockStoreObj : 0;
+            Integer numViewNeededStoreObj = getStoreData().getStoreViewNeededMap().get(store);
+            int numViewNeededStore = numViewNeededStoreObj != null ? numViewNeededStoreObj : 0;
+            Integer numViewPausedStoreObj = getStoreData().getStoreViewPausedMap().get(store);
+            int numViewPausedStore = numViewPausedStoreObj != null ? numViewPausedStoreObj : 0;
 
-            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL) && numViewAllStore == 0) {
+            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView()) && numViewAllStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK) && numViewInStockStore == 0) {
+            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView()) && numViewInStockStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED) && numViewNeededStore == 0) {
+            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView()) && numViewNeededStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED) && numViewPausedStore == 0) {
+            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView()) && numViewPausedStore == 0) {
                 storeTitleHolder.getSortByStoreRvLayout().setVisibility(View.GONE);
-            }
-
-            SortByStoreNoItemsRVH noItemsHolder = (SortByStoreNoItemsRVH) holder;
-            if (noItemStore) {
-                noItemsHolder.getNoItems().setVisibility(View.VISIBLE);
-            } else {
-                noItemsHolder.getNoItems().setVisibility(View.GONE);
             }
 
         } else {  // item data
@@ -625,7 +643,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             }
             //--------------------------------By Store - All------------------------------------
-            if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
+            if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     storeItemHolder.getItemSmall().setVisibility(View.GONE);
                     storeItemHolder.getItemLarge().setVisibility(View.VISIBLE);
@@ -638,7 +656,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     storeItemHolder.getTriangleDown().setVisibility(View.GONE);
                 }
             //--------------------------------By Store - In Stock-------------------------------
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
+            } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         storeItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -677,7 +695,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
             //--------------------------------By Store - Needed---------------------------------
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
+            } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         storeItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -717,7 +735,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
                 }
             //--------------------------------By Store - Paused---------------------------------
-            } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
+            } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
                 if (thisItem.getStatus().isInStock()) {
                     if (thisItem.getStatus().isExpandedInInventory()) {
                         storeItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -829,7 +847,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             }
         }
         //--------------------------------Alphabetical - All------------------------------------
-        if (getShopping().getInventoryView().equals(Shopping.VIEW_ALL)) {
+        if (Shopping.VIEW_ALL.equals(getShopping().getInventoryView())) {
             if (thisItem.getStatus().isExpandedInInventory()) {
                 alphabeticalItemHolder.getItemSmall().setVisibility(View.GONE);
                 alphabeticalItemHolder.getItemLarge().setVisibility(View.VISIBLE);
@@ -842,7 +860,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 alphabeticalItemHolder.getTriangleDown().setVisibility(View.GONE);
             }
         //--------------------------------Alphabetical - In Stock-------------------------------
-        } else if (getShopping().getInventoryView().equals(Shopping.VIEW_INSTOCK)) {
+        } else if (Shopping.VIEW_INSTOCK.equals(getShopping().getInventoryView())) {
             if (thisItem.getStatus().isInStock()) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     alphabeticalItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -881,7 +899,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             }
         //--------------------------------Alphabetical - Needed---------------------------------
-        } else if (getShopping().getInventoryView().equals(Shopping.VIEW_NEEDED)) {
+        } else if (Shopping.VIEW_NEEDED.equals(getShopping().getInventoryView())) {
             if (thisItem.getStatus().isInStock()) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     alphabeticalItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -921,7 +939,7 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             }
         //--------------------------------Alphabetical - Paused---------------------------------
-        } else if (getShopping().getInventoryView().equals(Shopping.VIEW_PAUSED)) {
+        } else if (Shopping.VIEW_PAUSED.equals(getShopping().getInventoryView())) {
             if (thisItem.getStatus().isInStock()) {
                 if (thisItem.getStatus().isExpandedInInventory()) {
                     alphabeticalItemHolder.getItemSmall().setVisibility(View.GONE);
@@ -963,11 +981,11 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     public int getItemCount() {
-        if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_CATEGORY)) {
+        if (Shopping.SORT_BY_CATEGORY.equals(getShopping().getInventorySortBy())) {
             return (getItemData().getItemListByCategory().size() + getCategoryData().getCategoryList().size());
-        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_BY_STORE)) {
+        } else if (Shopping.SORT_BY_STORE.equals(getShopping().getInventorySortBy())) {
             return (getItemData().getItemListByStore().size() + getStoreData().getStoreList().size());
-        } else if (getShopping().getInventorySortBy().equals(Shopping.SORT_ALPHABETICAL)) {
+        } else if (Shopping.SORT_ALPHABETICAL.equals(getShopping().getInventorySortBy())) {
             return (getItemData().getItemListAZ().size());
         } else return -1;
     }
@@ -1480,106 +1498,50 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         private void selectOrUnselectItem(int position) {
 
-            String category;
-            Item thisItem = null;
-            boolean isTitle = false;
-            int adjustedPosition;
+            Item thisItem = getAdapter().getItemByCategoryPosition(position);
+            if (thisItem == null || thisItem.getStatus() == null) return;
 
-            if (position < 0) return;
-            if (position == 0) {
-                isTitle = true;
+            if (thisItem.getStatus().isSelectedInInventory() || thisItem == getShopping().getSelectedItemInInventory()) {
+                // selected item is this item
+                thisItem.getStatus().setAsUnselectedInInventory();
+                getItemSmall().setBackgroundResource(R.drawable.list_outline_unselected);
+                getItemLarge().setBackgroundResource(R.drawable.list_outline_unselected);
+
+                getShopping().setItemIsSelectedInInventory(false);
+                getShopping().setSelectedItemInInventory(null);
             } else {
-                int index = 0;
-                adjustedPosition = position;
-                for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
-                    category = getCategoryData().getCategoryList().get(i);
-                    int numItemsInCategory;
-                    if (getItemData().getCategoryMap().get(category) == null) {
-                        numItemsInCategory = 0;
-                    } else {
-                        numItemsInCategory = getItemData().getCategoryMap().get(category).getCategoryItemsList().size();
-                    }
-                    index += numItemsInCategory;
-                    adjustedPosition--;
-                    if (index == adjustedPosition) {
-                        isTitle = true;
-                        break;
-                    } else if (index >= adjustedPosition) {
-                        isTitle = false;
-                        thisItem = getItemData().getCategoryMap().get(category).getCategoryItemsList().get(numItemsInCategory - index + adjustedPosition);
-                        break;
-                    }
-                }
-            }
+                if (getShopping().itemIsSelectedInInventory()) {
+                    // selected item is another item
+                    int currentlySelected = getShopping().getSelectedItemPositionInInventory();
+                    thisItem.getStatus().setAsSelectedInInventory();
+                    getItemSmall().setBackgroundResource(R.drawable.list_outline_selected);
+                    getItemLarge().setBackgroundResource(R.drawable.list_outline_selected);
 
-            if (!isTitle) {
+                    getShopping().setSelectedItemPositionInInventory(position);
+                    getShopping().setItemIsSelectedInInventory(true);
+                    getShopping().setSelectedItemInInventory(thisItem);
 
-                if (thisItem == null || thisItem.getStatus() == null) return;
-
-                if (thisItem.getStatus().isSelectedInInventory() || thisItem == getShopping().getSelectedItemInInventory()) {
-                    // selected item is this item
-                    thisItem.getStatus().setAsUnselectedInInventory();
-                    getItemSmall().setBackgroundResource(R.drawable.list_outline_unselected);
-                    getItemLarge().setBackgroundResource(R.drawable.list_outline_unselected);
-
-                    getShopping().setItemIsSelectedInInventory(false);
-                    getShopping().setSelectedItemInInventory(null);
-                } else {
-                    if (getShopping().itemIsSelectedInInventory()) {
-                        // selected item is another item
-                        int currentlySelected = getShopping().getSelectedItemPositionInInventory();
-                        thisItem.getStatus().setAsSelectedInInventory();
-                        getItemSmall().setBackgroundResource(R.drawable.list_outline_selected);
-                        getItemLarge().setBackgroundResource(R.drawable.list_outline_selected);
-
-                        getShopping().setSelectedItemPositionInInventory(position);
-                        getShopping().setItemIsSelectedInInventory(true);
-                        getShopping().setSelectedItemInInventory(thisItem);
-
-                        Item lastItem = getItemWithCategories(currentlySelected);
+                    Item lastItem = getItemWithCategories(currentlySelected);
+                    if (lastItem != null && lastItem.getStatus() != null) {
                         lastItem.getStatus().setAsUnselectedInInventory();
-                        getAdapter().notifyItemChanged(currentlySelected);
-
-                    } else {
-                        // nothing is selected
-                        thisItem.getStatus().setAsSelectedInInventory();
-                        getItemSmall().setBackgroundResource(R.drawable.list_outline_selected);
-                        getItemLarge().setBackgroundResource(R.drawable.list_outline_selected);
-
-                        getShopping().setSelectedItemPositionInInventory(position);
-                        getShopping().setItemIsSelectedInInventory(true);
-                        getShopping().setSelectedItemInInventory(thisItem);
                     }
+                    getAdapter().notifyItemChanged(currentlySelected);
+
+                } else {
+                    // nothing is selected
+                    thisItem.getStatus().setAsSelectedInInventory();
+                    getItemSmall().setBackgroundResource(R.drawable.list_outline_selected);
+                    getItemLarge().setBackgroundResource(R.drawable.list_outline_selected);
+
+                    getShopping().setSelectedItemPositionInInventory(position);
+                    getShopping().setItemIsSelectedInInventory(true);
+                    getShopping().setSelectedItemInInventory(thisItem);
                 }
             }
         }
 
         private Item getItemWithCategories(int position) {
-
-            String category;
-            Item thisItem = null;
-            int adjustedPosition;
-
-            int index = 0;
-            adjustedPosition = position;
-            for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
-                category = getCategoryData().getCategoryList().get(i);
-                int numItemsInCategory;
-                if (getItemData().getCategoryMap().get(category) == null) {
-                    numItemsInCategory = 0;
-                } else {
-                    numItemsInCategory = getItemData().getCategoryMap().get(category).getCategoryItemsList().size();
-                }
-                index += numItemsInCategory;
-                adjustedPosition--;
-                if (index == adjustedPosition) {
-                    break;
-                } else if (index >= adjustedPosition && adjustedPosition >= 0) {
-                    thisItem = getItemData().getCategoryMap().get(category).getCategoryItemsList().get(numItemsInCategory - index + adjustedPosition);
-                    break;
-                }
-            }
-            return thisItem;
+            return getAdapter().getItemByCategoryPosition(position);
         }
 
         public boolean onLongClick(View v) {
@@ -1607,31 +1569,9 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             int position = getBindingAdapterPosition();
             if (position == RecyclerView.NO_POSITION) return;
-            if (position == 0) return;
 
-            String category;
-            Item thisItem = null;
-            int adjustedPosition;
+            Item thisItem = getAdapter().getItemByCategoryPosition(position);
 
-            int index = 0;
-            adjustedPosition = position;
-            for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
-                category = getCategoryData().getCategoryList().get(i);
-                int numItemsInCategory;
-                if (getItemData().getCategoryMap().get(category) == null) {
-                    numItemsInCategory = 0;
-                } else {
-                    numItemsInCategory = getItemData().getCategoryMap().get(category).getCategoryItemsList().size();
-                }
-                index += numItemsInCategory;
-                adjustedPosition--;
-                if (index == adjustedPosition) {
-                    break;
-                } else if (index >= adjustedPosition && adjustedPosition >= 0) {
-                    thisItem = getItemData().getCategoryMap().get(category).getCategoryItemsList().get(numItemsInCategory - index + adjustedPosition);
-                    break;
-                }
-            }
             getShopping().setPictureDialogInInventory(true);
             getShopping().setPictureDialogInSearchResults(false);
             getShopping().setPictureDialogInIndividualCategories(false);
@@ -1646,38 +1586,9 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int position = getBindingAdapterPosition();
             if (position == RecyclerView.NO_POSITION) return;
 
-            String category;
-            Item thisItem = null;
-            boolean isTitle = false;
-            int adjustedPosition;
+            Item thisItem = getAdapter().getItemByCategoryPosition(position);
 
-            if (position == 0) {
-                isTitle = true;
-            } else {
-                int index = 0;
-                adjustedPosition = position;
-                for (int i = 0; i < getCategoryData().getCategoryList().size(); i++) {
-                    category = getCategoryData().getCategoryList().get(i);
-                    int numItemsInCategory;
-                    if (getItemData().getCategoryMap().get(category) == null) {
-                        numItemsInCategory = 0;
-                    } else {
-                        numItemsInCategory = getItemData().getCategoryMap().get(category).getCategoryItemsList().size();
-                    }
-                    index += numItemsInCategory;
-                    adjustedPosition--;
-                    if (index == adjustedPosition) {
-                        isTitle = true;
-                        break;
-                    } else if (index >= adjustedPosition && adjustedPosition >= 0) {
-                        isTitle = false;
-                        thisItem = getItemData().getCategoryMap().get(category).getCategoryItemsList().get(numItemsInCategory - index + adjustedPosition);
-                        break;
-                    }
-                }
-            }
-
-            if (!isTitle && thisItem != null) {
+            if (thisItem != null) {
 
                 if (id == getItemSmallName().getId()) {
                     selectOrUnselectItem(position);
@@ -2390,106 +2301,50 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         private void selectOrUnselectItem(int position) {
 
-            String store;
-            Item thisItem = null;
-            boolean isTitle = false;
-            int adjustedPosition;
+            Item thisItem = getAdapter().getItemByStorePosition(position);
+            if (thisItem == null || thisItem.getStatus() == null) return;
 
-            if (position < 0) return;
-            if (position == 0) {
-                isTitle = true;
+            if (thisItem.getStatus().isSelectedInInventory() || thisItem == getShopping().getSelectedItemInInventory()) {
+                // selected item is this item
+                thisItem.getStatus().setAsUnselectedInInventory();
+                getItemSmall().setBackgroundResource(R.drawable.list_outline_unselected);
+                getItemLarge().setBackgroundResource(R.drawable.list_outline_unselected);
+
+                getShopping().setItemIsSelectedInInventory(false);
+                getShopping().setSelectedItemInInventory(null);
             } else {
-                int index = 0;
-                adjustedPosition = position;
-                for (int i = 0; i < getStoreData().getStoreList().size(); i++) {
-                    store = getStoreData().getStoreList().get(i);
-                    int numItemsInStore;
-                    if (getItemData().getStoreMap().get(store) == null) {
-                        numItemsInStore = 0;
-                    } else {
-                        numItemsInStore = getItemData().getStoreMap().get(store).getStoreItemsList().size();
-                    }
-                    index += numItemsInStore;
-                    adjustedPosition--;
-                    if (index == adjustedPosition) {
-                        isTitle = true;
-                        break;
-                    } else if (index >= adjustedPosition) {
-                        isTitle = false;
-                        thisItem = getItemData().getStoreMap().get(store).getStoreItemsList().get(numItemsInStore - index + adjustedPosition);
-                        break;
-                    }
-                }
-            }
+                if (getShopping().itemIsSelectedInInventory()) {
+                    // selected item is another item
+                    int currentlySelected = getShopping().getSelectedItemPositionInInventory();
+                    thisItem.getStatus().setAsSelectedInInventory();
+                    getItemSmall().setBackgroundResource(R.drawable.list_outline_selected);
+                    getItemLarge().setBackgroundResource(R.drawable.list_outline_selected);
 
-            if (!isTitle) {
+                    getShopping().setSelectedItemPositionInInventory(position);
+                    getShopping().setItemIsSelectedInInventory(true);
+                    getShopping().setSelectedItemInInventory(thisItem);
 
-                if (thisItem == null || thisItem.getStatus() == null) return;
-
-                if (thisItem.getStatus().isSelectedInInventory() || thisItem == getShopping().getSelectedItemInInventory()) {
-                    // selected item is this item
-                    thisItem.getStatus().setAsUnselectedInInventory();
-                    getItemSmall().setBackgroundResource(R.drawable.list_outline_unselected);
-                    getItemLarge().setBackgroundResource(R.drawable.list_outline_unselected);
-
-                    getShopping().setItemIsSelectedInInventory(false);
-                    getShopping().setSelectedItemInInventory(null);
-                } else {
-                    if (getShopping().itemIsSelectedInInventory()) {
-                        // selected item is another item
-                        int currentlySelected = getShopping().getSelectedItemPositionInInventory();
-                        thisItem.getStatus().setAsSelectedInInventory();
-                        getItemSmall().setBackgroundResource(R.drawable.list_outline_selected);
-                        getItemLarge().setBackgroundResource(R.drawable.list_outline_selected);
-
-                        getShopping().setSelectedItemPositionInInventory(position);
-                        getShopping().setItemIsSelectedInInventory(true);
-                        getShopping().setSelectedItemInInventory(thisItem);
-
-                        Item lastItem = getItemWithStores(currentlySelected);
+                    Item lastItem = getItemWithStores(currentlySelected);
+                    if (lastItem != null && lastItem.getStatus() != null) {
                         lastItem.getStatus().setAsUnselectedInInventory();
-                        getAdapter().notifyItemChanged(currentlySelected);
-
-                    } else {
-                        // nothing is selected
-                        thisItem.getStatus().setAsSelectedInInventory();
-                        getItemSmall().setBackgroundResource(R.drawable.list_outline_selected);
-                        getItemLarge().setBackgroundResource(R.drawable.list_outline_selected);
-
-                        getShopping().setSelectedItemPositionInInventory(position);
-                        getShopping().setItemIsSelectedInInventory(true);
-                        getShopping().setSelectedItemInInventory(thisItem);
                     }
+                    getAdapter().notifyItemChanged(currentlySelected);
+
+                } else {
+                    // nothing is selected
+                    thisItem.getStatus().setAsSelectedInInventory();
+                    getItemSmall().setBackgroundResource(R.drawable.list_outline_selected);
+                    getItemLarge().setBackgroundResource(R.drawable.list_outline_selected);
+
+                    getShopping().setSelectedItemPositionInInventory(position);
+                    getShopping().setItemIsSelectedInInventory(true);
+                    getShopping().setSelectedItemInInventory(thisItem);
                 }
             }
         }
 
         private Item getItemWithStores(int position) {
-
-            String store;
-            Item thisItem = null;
-            int adjustedPosition;
-
-            int index = 0;
-            adjustedPosition = position;
-            for (int i = 0; i < getStoreData().getStoreList().size(); i++) {
-                store = getStoreData().getStoreList().get(i);
-                int numItemsInStore;
-                if (getItemData().getStoreMap().get(store) == null) {
-                    numItemsInStore = 0;
-                } else {
-                    numItemsInStore = getItemData().getStoreMap().get(store).getStoreItemsList().size();
-                }
-                index += numItemsInStore;
-                adjustedPosition--;
-                if (index == adjustedPosition) {
-                    break;
-                } else if (index >= adjustedPosition && adjustedPosition >= 0) {
-                    thisItem = getItemData().getStoreMap().get(store).getStoreItemsList().get(numItemsInStore - index + adjustedPosition);
-                    break;
-                }
-            }
-            return thisItem;
+            return getAdapter().getItemByStorePosition(position);
         }
 
         public boolean onLongClick(View v) {
@@ -2517,31 +2372,9 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
             int position = getBindingAdapterPosition();
             if (position == RecyclerView.NO_POSITION) return;
-            if (position == 0) return;
 
-            String store;
-            Item thisItem = null;
-            int adjustedPosition;
+            Item thisItem = getAdapter().getItemByStorePosition(position);
 
-            int index = 0;
-            adjustedPosition = position;
-            for (int i = 0; i < getStoreData().getStoreList().size(); i++) {
-                store = getStoreData().getStoreList().get(i);
-                int numItemsInStore;
-                if (getItemData().getStoreMap().get(store) == null) {
-                    numItemsInStore = 0;
-                } else {
-                    numItemsInStore = getItemData().getStoreMap().get(store).getStoreItemsList().size();
-                }
-                index += numItemsInStore;
-                adjustedPosition--;
-                if (index == adjustedPosition) {
-                    break;
-                } else if (index >= adjustedPosition && adjustedPosition >= 0) {
-                    thisItem = getItemData().getStoreMap().get(store).getStoreItemsList().get(numItemsInStore - index + adjustedPosition);
-                    break;
-                }
-            }
             getShopping().setPictureDialogInInventory(true);
             getShopping().setPictureDialogInSearchResults(false);
             getShopping().setPictureDialogInIndividualCategories(false);
@@ -2556,38 +2389,9 @@ class FullInventoryRVA extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int position = getBindingAdapterPosition();
             if (position == RecyclerView.NO_POSITION) return;
 
-            String store;
-            Item thisItem = null;
-            boolean isTitle = false;
-            int adjustedPosition;
+            Item thisItem = getAdapter().getItemByStorePosition(position);
 
-            if (position == 0) {
-                isTitle = true;
-            } else {
-                int index = 0;
-                adjustedPosition = position;
-                for (int i = 0; i < getStoreData().getStoreList().size(); i++) {
-                    store = getStoreData().getStoreList().get(i);
-                    int numItemsInStore;
-                    if (getItemData().getStoreMap().get(store) == null) {
-                        numItemsInStore = 0;
-                    } else {
-                        numItemsInStore = getItemData().getStoreMap().get(store).getStoreItemsList().size();
-                    }
-                    index += numItemsInStore;
-                    adjustedPosition--;
-                    if (index == adjustedPosition) {
-                        isTitle = true;
-                        break;
-                    } else if (index >= adjustedPosition && adjustedPosition >= 0) {
-                        isTitle = false;
-                        thisItem = getItemData().getStoreMap().get(store).getStoreItemsList().get(numItemsInStore - index + adjustedPosition);
-                        break;
-                    }
-                }
-            }
-
-            if (!isTitle && thisItem != null) {
+            if (thisItem != null) {
 
                 if (id == getItemSmallName().getId()) {
                     selectOrUnselectItem(position);
